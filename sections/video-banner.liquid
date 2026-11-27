@@ -515,7 +515,7 @@
         <video
           class="video-banner__video"
           data-video-native
-          {% if section.settings.autoplay %}data-autoplay="true"{% else %}controls{% endif %}
+          {% if section.settings.autoplay %}data-autoplay="true"{% endif %}
           loop
           muted
           playsinline
@@ -611,7 +611,13 @@
       <div class="video-banner__overlay"></div>
     {%- endif -%}
 
-    {%- if has_native_video and section.settings.autoplay -%}
+    {%- comment -%}
+      Lecture et pause par ce bouton du theme, toujours present (video muette en
+      boucle) : la video n'a pas de commandes natives, elle n'est donc pas un
+      arret de tabulation plus haut que l'ecran (mesure 1.9.11-45b807a : focus
+      visible a 67 % a 1440 en Maj+Tab et a 400 %).
+    {%- endcomment -%}
+    {%- if has_native_video -%}
       <div class="video-banner__controls video-banner__controls--corner" data-video-controls>
         <button
           type="button"
@@ -676,14 +682,6 @@
        démarrer une lecture chez un visiteur qui réduit les animations. */
     var video = root.querySelector('[data-video-native]');
     if (video) {
-      // Focus clavier sur la video (commandes natives) : elle defile en entier
-      // dans l'ecran, sous l'en-tete (scroll-padding-top), au lieu de rester a
-      // moitie cachee en Maj+Tab (mesure 1.9.11-b0b43ea : 67 % visible a 1440).
-      video.addEventListener('focus', function () {
-        // « instant » : le defilement doux du site (scroll-behavior) laissait
-        // la video a mi-course au moment ou le focus se lit.
-        if (video.matches(':focus-visible')) video.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      });
       var toggle = root.querySelector('[data-video-toggle]');
       var iconPlay = toggle ? toggle.querySelector('[data-icon-play]') : null;
       var iconPause = toggle ? toggle.querySelector('[data-icon-pause]') : null;
@@ -707,11 +705,9 @@
             syncToggle();
           });
         }
-      } else if (video.hasAttribute('data-autoplay')) {
-        video.setAttribute('controls', '');
-        var corner = root.querySelector('[data-video-controls]');
-        if (corner) corner.hidden = true;
       }
+      // Mouvement reduit ou lecture automatique coupee : la video reste en
+      // pause et le bouton du theme propose « Lecture ».
 
       if (toggle) {
         toggle.addEventListener('click', function () {
@@ -719,7 +715,6 @@
             var reprise = video.play();
             if (reprise && typeof reprise.catch === 'function') {
               reprise.catch(function () {
-                video.setAttribute('controls', '');
                 syncToggle();
               });
             }
