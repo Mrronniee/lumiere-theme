@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.10.1 — 2026-11-27
+
+### Fixed
+- Newsletter: the email field no longer runs past the screen edge on small
+  phones (320px).
+- Product cards: the sale and sold out badges wrap before the wishlist button
+  instead of running under it.
+- Product page: in one-column layouts (zoomed pages, phones held sideways) the
+  gallery fits the visible screen, so the focused image stays entirely on
+  screen. Its focus ring is a two-tone ring that stays visible on any image.
+- Small secondary texts use the text color: the product description, pickup
+  availability, the selected value of the variant picker and the privacy notice
+  of forms. The privacy notice link has a two-tone focus ring.
+- Tabs: the eyebrow keeps its accent color, darkened to stay readable on every
+  background.
+
 ## 1.10.0 — 2026-11-27
 
 ### Added

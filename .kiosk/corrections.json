@@ -2228,6 +2228,199 @@
       "ou": "templates/product.json:6",
       "commit": "b0b43ea",
       "raison": "Point code-referentiel-ref-editeur-de-theme-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans templates/product.json : sections/main-product.liquid:554, 562, 597, 602, 741, 850 T1118 (ref_editeur_de_theme_1) et :1013, 554, 550 T0291 (ref_architecture_du_theme_2) : éléments de la fiche codés en dur, aucun bloc à réordonner. Correction (b0b43ea) : le gabarit produit livré reçoit les blocs de la fiche dans l'ordre par défaut (vendeur, titre, prix, sélecteur, quantité, boutons, description). Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans templates/product.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "mesure-168f92ac@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "sections/newsletter.liquid:169",
+      "commit": "8954418",
+      "raison": "Accueil en 320, anglais et français : elementsHorsCadre 1 → 0. Le champ #NewsletterEmail allait de 24 à 322 px dans un écran de 320 (a11y.cjs, debordement.elements, mesure du 27/11 avant correction) : flex-wrap: wrap, ajouté en 1.10.0 pour le libellé visible, donnait en colonne la largeur naturelle du champ (298 px) au lieu de celle du formulaire (272). Règle mobile en flex-wrap: nowrap. Mesure ciblée après correction (accueil en,fr 320) : 0 élément hors cadre ; Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE."
+    },
+    {
+      "id": "mesure-7c8c2288@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Total des textes sous le seuil, page par page, avant (relevé) → après (mesure entière db13f8c) : collections/all fr 390 2 → 0, fr 400 % 2 → 0 (pastille « En promotion » sous le bouton liste d'envies, theme.css:705) ; products/field-jacket en 320 1 → 0 (description, theme.css:2022), en 200 % 1 → 0 et fr 200 % 1 → 0 (retrait en magasin, theme.css:2748) ; article en 400 % 1 → 0, contact en et fr 400 % 2 → 0 (mention de confidentialité, theme.css:3095) ; toutes les sections en et fr 400 % 1 → 0 (surtitre des onglets, sections/tabs.liquid:81). Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/product-card.liquid",
+        "snippets/product-info-bloc.liquid",
+        "snippets/pickup-availability.liquid",
+        "snippets/privacy-notice.liquid",
+        "sections/main-contact.liquid",
+        "sections/main-article.liquid",
+        "sections/tabs.liquid"
+      ]
+    },
+    {
+      "id": "mesure-7e8134c4@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Contraste minimum, avant (relevé) → après (mesure entière db13f8c) : collections/all fr 390 1,05 → 4,64 et fr 400 % 1,05 → 4,64 ; products/field-jacket en 320 4,33 → 4,64, en et fr 200 % 4,29 → 4,64 ; article en 400 % 4,48 → 4,64 ; contact en et fr 400 % 4,14 → 5,17 ; toutes les sections en et fr 400 % 4,46 → 4,74. Mêmes causes et mêmes corrections que le point mesure-7c8c2288 (pastille bornée avant le bouton, encre du texte pour les textes secondaires, accent du surtitre assombri). Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/product-card.liquid",
+        "snippets/product-info-bloc.liquid",
+        "snippets/pickup-availability.liquid",
+        "snippets/privacy-notice.liquid",
+        "sections/main-contact.liquid",
+        "sections/main-article.liquid",
+        "sections/tabs.liquid"
+      ]
+    },
+    {
+      "id": "mesure-afdfe85c@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:184",
+      "commit": "8954418",
+      "raison": "Fiche produit en et fr, 200 % et 400 % : arretsMasques 1 → 0. La diapositive #ProductSlide (role tabpanel, tabindex 0 depuis la 1.10.0, contrôle T0373) faisait 960 px de haut pour un écran de 450 à 200 % : visible au tiers au focus (visible 0,33). En une colonne, la galerie est bornée à l'écran visible sous l'en-tête collé (100svh moins --header-height moins 1rem), image entière à l'écran couché. Mesure ciblée et mesure entière : visible 1 aux quatre cas ; Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE."
+    },
+    {
+      "id": "mesure-9dea0924@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:705",
+      "commit": "db13f8c",
+      "raison": "Collection fr 390, 320 et 400 %, cartes 4 et 5 : « En promotion » 1,05:1 → plus relevé. Encre #fff sur l'aplat #c0392b, mais à 390 le texte allait jusqu'à x = 324 et le bouton liste d'envies (40 px, fond blanc, à 1rem du bord) commençait vers 310 : la fin du texte passait dessous (boîtes relues au navigateur). Pastille bornée à 100 % moins 2rem, 40 px et 0,5rem quand la carte porte le bouton : elle passe à la ligne. Mesure ciblée (collection fr 390, 320, 400 %) : 0 texte sous le seuil ; Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/product-card.liquid"
+      ]
+    },
+    {
+      "id": "mesure-00945044@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:2944",
+      "commit": "db13f8c",
+      "raison": "Fiche produit en 1440, 390, 320 et fr 390, 320 : anneau de #ProductSlide sous 3:1 (côté bas 1,05 à 1,11:1, deuxTonsCss absent) → anneau reconnu en deux tons, deuxTonsCss 17,4:1 (#1a1a1a 3 px, #fff 2 px), cAvAp de 7,16 à 17,36:1 par côté. Les trois bandes étaient en ombres inset, qu'a11y.cjs ne lit pas comme C40 : le bas se jugeait au pixel, bande blanche contre la page blanche. Mêmes bandes en ombres pleines vers l'extérieur depuis le ::after posé à 7 px du bord (rendu identique), et de même pour la vidéo du composant. Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "sections/main-product.liquid",
+        "sections/video-banner.liquid"
+      ]
+    },
+    {
+      "id": "mesure-77a8559c@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:2022",
+      "commit": "db13f8c",
+      "raison": "Fiche produit en 320 : description (div.product-details__content.rte > p) 4,33:1 → plus relevée (contraste minimum de la page 4,64). --color-text-light vise 4,6:1 sur le fond CSS (#717170 sur #faf9f7, 4,64:1), et le fond réel sous la ligne, un peu plus sombre, le faisait passer sous 4,5. Description à l'encre du texte. Mesure ciblée (fiche produit, 10 formats, en et fr) : 0 texte sous le seuil ; Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/product-info-bloc.liquid"
+      ]
+    },
+    {
+      "id": "mesure-d49ecbcf@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:2748",
+      "commit": "db13f8c",
+      "raison": "Fiche produit en 200 % : p.pickup-availability__store-state « Available · Usually ready in 24 hours » 4,29:1 (CSS 4,64) → plus relevé. Textes du retrait en magasin (heure, état, adresse) à l'encre du texte au lieu de --color-text-light. Mesure ciblée (fiche produit en et fr, 200 % et 400 %) : 0 texte sous le seuil ; Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/pickup-availability.liquid"
+      ]
+    },
+    {
+      "id": "mesure-2e6baf56@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:2748",
+      "commit": "db13f8c",
+      "raison": "Fiche produit en 400 % : p.pickup-availability__time « Usually ready in 24 hours » 4,44:1 (CSS 4,64) → plus relevé (contraste minimum de la page 4,64). Même règle corrigée que mesure-d49ecbcf : textes du retrait à l'encre du texte. Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/pickup-availability.liquid"
+      ]
+    },
+    {
+      "id": "mesure-e22e46f9@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:2748",
+      "commit": "db13f8c",
+      "raison": "Fiche produit fr 200 % : p.pickup-availability__store-state « Disponible · Habituellement prête en 24 heures » 4,29:1 → plus relevé (contraste minimum de la page 4,64). Même règle corrigée que mesure-d49ecbcf. Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/pickup-availability.liquid"
+      ]
+    },
+    {
+      "id": "mesure-4b0f5851@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Article (blogs/journal/the-two-minute-morning) en 400 % : p.form__privacy 4,48:1 (CSS 4,64) → plus relevé (contraste minimum 4,64). Mention de confidentialité à l'encre du texte, comme la note des champs obligatoires en 1.9.11 ; son lien a un anneau en deux tons fixes (theme.css:3114, le contour sombre touchait le mot précédent : 1,7:1 relevé par la mesure entière de 12bb630, 17,4:1 deux tons après). Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/privacy-notice.liquid",
+        "sections/main-article.liquid"
+      ]
+    },
+    {
+      "id": "mesure-1e03e6b5@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Contact en 400 % : p.form__privacy > a « Privacy policy » 4,14:1 (fond réel #f7f6f4) → plus relevé, contraste minimum de la page 5,17. Même règle que mesure-4b0f5851 ; anneau du lien en deux tons (17,4:1, cAvAp 16,54 sur chaque côté, contact en et fr 1440 et 200 %). Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/privacy-notice.liquid",
+        "sections/main-contact.liquid"
+      ]
+    },
+    {
+      "id": "mesure-0664d4ad@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Contact en 400 % : p.form__privacy « My Store uses your details only to answer your message » 4,14:1 → plus relevé, contraste minimum de la page 5,17. Mention à l'encre du texte. Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/privacy-notice.liquid",
+        "sections/main-contact.liquid"
+      ]
+    },
+    {
+      "id": "mesure-794bb560@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Contact fr 400 % : p.form__privacy > a « Politique de confidentialité » 4,14:1 → plus relevé, contraste minimum de la page 5,17 ; anneau du lien en deux tons (17,4:1). Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/privacy-notice.liquid",
+        "sections/main-contact.liquid"
+      ]
+    },
+    {
+      "id": "mesure-e2e6bb60@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "assets/theme.css:3095",
+      "commit": "db13f8c",
+      "raison": "Contact fr 400 % : p.form__privacy « My Store utilise vos coordonnées uniquement pour répondre à votre message » 4,14:1 → plus relevé, contraste minimum de la page 5,17. Mention à l'encre du texte. Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE.",
+      "mesure_sur": [
+        "snippets/privacy-notice.liquid",
+        "sections/main-contact.liquid"
+      ]
+    },
+    {
+      "id": "mesure-30de1b7d@1.10.0-e43bed7-202611272019",
+      "version": "1.10.1",
+      "etat": "corrige",
+      "ou": "sections/tabs.liquid:81",
+      "commit": "8954418",
+      "raison": "Toutes les sections en et fr 400 % : p.tabs__pretitle « Good to know » 4,46:1 (accent #8b6a34, CSS 4,99 sur #fff, fond réel #fbfbfb) → plus relevé, contraste minimum de la page 4,74. L'accent garde sa teinte, assombri par l'encre du texte (color-mix 70 % sous @supports). Mesure ciblée (toutes les sections en et fr 400 %) : 0 texte sous le seuil ; Après : mesure entière non-regression.py 1.10.0-db13f8c-essai-195172106566 sur la démo 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %, comparée à la référence 1.9.5) : complète, 0 défaut absolu, seule ligne restante la LCP de contact (point mesure-111e574f, pas un défaut) ; contrôle du code complet au commit db13f8c : 0 ÉCHEC, 0 ALERTE."
+    },
+    {
+      "id": "mesure-111e574f@1.10.0-e43bed7-202611272019",
+      "version": "1.10.0",
+      "etat": "pas_un_defaut",
+      "ou": "snippets/privacy-notice.liquid:21",
+      "commit": "e43bed7",
+      "raison": "La LCP de contact sur mobile change de balise, pas de nature ni de durée : référence 1.9.5 h1.contact__title, texte, 412 ms ; démo 1.10.0 p.form__privacy, texte, 328 ms (sonde perf.cjs mobile 412 du 27/11) ; mesure entière db13f8c : p.form__privacy, texte, 532 ms, CLS 0,0027, loin des 2 500 ms. Le paragraphe est la mention de confidentialité au point de collecte ajoutée en 1.10.0 (RGPD art. 13, contrôle T1197, rendue par sections/main-contact.liquid:314) : plus grand bloc de texte du premier écran mobile, il devient l'élément LCP. Sur bureau et en large, la LCP reste le h1 (320 et 372 ms). Le retirer ou le rétrécir pour rendre le titre plus grand ferait reculer l'information légale."
     }
   ]
 }

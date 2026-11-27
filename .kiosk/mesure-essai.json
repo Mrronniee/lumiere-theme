@@ -1,10 +1,10 @@
 {
  "slug": "lumiere",
- "version": "1.9.11",
- "commit": "82b5015",
+ "version": "1.10.0",
+ "commit": "db13f8c",
  "demo": "195172106566",
  "essai": true,
- "date": "2026-11-27T15:04:53",
+ "date": "2026-11-27T23:32:28",
  "pages": [
   "accueil",
   "collections/all",
@@ -39,8 +39,10 @@
  ],
  "complet": true,
  "incomplets": [],
- "reference": null,
- "regressions": [],
+ "reference": "lumiere",
+ "regressions": [
+  "perf pages/lumiere-contact mobile : élément LCP <h1> → <p> ([main] div.contact__header > h1.contact__title → [main] form#ContactForm-template--29089476346182__main > p.form__privacy)"
+ ],
  "absolus": [],
  "variantes": {
   "mesurees": 173,
