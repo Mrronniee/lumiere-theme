@@ -201,6 +201,10 @@
     max-width: var(--container-width);
     margin: 0 auto;
     aspect-ratio: 16 / 9;
+    /* Tient dans l'ecran visible sous l'en-tete : la video prend le focus et
+       son anneau doit rester entier (mesure 1.9.11-2b6b384 : 720 px a 1440,
+       bord bas hors ecran a 400 %). */
+    max-height: calc(100svh - var(--header-height, 71px) - 1rem);
   }
 
   .video-banner__media {
@@ -676,7 +680,9 @@
       // dans l'ecran, sous l'en-tete (scroll-padding-top), au lieu de rester a
       // moitie cachee en Maj+Tab (mesure 1.9.11-b0b43ea : 67 % visible a 1440).
       video.addEventListener('focus', function () {
-        if (video.matches(':focus-visible')) video.scrollIntoView({ block: 'nearest' });
+        // « instant » : le defilement doux du site (scroll-behavior) laissait
+        // la video a mi-course au moment ou le focus se lit.
+        if (video.matches(':focus-visible')) video.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       });
       var toggle = root.querySelector('[data-video-toggle]');
       var iconPlay = toggle ? toggle.querySelector('[data-icon-play]') : null;

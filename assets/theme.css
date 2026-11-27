@@ -2908,7 +2908,9 @@ textarea {
    l'anneau en deux tons se pose sur le parent, au-dessus de l'image. */
 /* Diapositive de la galerie (role tabpanel, tabindex) : posee en absolu dans
    un cadre qui masque, son anneau exterieur etait rogne (mesure 1.9.11-b0b43ea :
-   276 px, 0 px dans les palettes). Anneau en deux tons dessine dedans. */
+   276 px, 0 px dans les palettes). Anneau dessine dedans, en trois tons
+   (blanc, #1a1a1a, blanc) : la bande sombre garde 16:1 avec ses voisines meme
+   sur le noir d'une video (deux tons : 1,05:1, mesure 1.9.11-2b6b384). */
 .product-gallery__slide:focus-visible {
   /* Contour transparent : invisible ici, il devient visible en couleurs
      forcees (Contraste Windows), ou l'ombre interieure disparait. */
@@ -2923,7 +2925,7 @@ textarea {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px #1a1a1a;
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px #1a1a1a, inset 0 0 0 7px #fff;
 }
 
 :is(.product-gallery__slide, .video-banner__media-wrap) video:focus-visible {
@@ -2937,7 +2939,7 @@ textarea {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px #1a1a1a;
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px #1a1a1a, inset 0 0 0 7px #fff;
 }
 
 /* ===== DIALOGUE DE CONFIRMATION =====
