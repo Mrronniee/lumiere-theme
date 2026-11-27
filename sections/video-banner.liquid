@@ -58,6 +58,7 @@
     page des sections. Meme mecanique que sections/hero.liquid.
   endcomment
   assign vb_img_ratio = 1.78
+  assign vb_cover_top = section.settings.cover_image | default: section.settings.video.preview_image
   if section.settings.cover_image != blank and section.settings.cover_image.height > 0
     assign vb_img_ratio = section.settings.cover_image.width | times: 1.0 | divided_by: section.settings.cover_image.height
   endif
@@ -455,7 +456,7 @@
 >
   <div class="video-banner__media-wrap">
     <div
-      class="video-banner__media{% if has_native_video and section.settings.cover_image != blank %} video-banner__media--poster{% endif %}"
+      class="video-banner__media{% if has_native_video and vb_cover_top != blank %} video-banner__media--poster{% endif %}"
     >
       {%- if has_native_video -%}
         {%- comment -%}
@@ -470,6 +471,7 @@
           tournait faussait la mesure d'anneau du bouton rond ; a11y.cjs fige
           desormais les videos (kiosk-outils ac9872a) et la regle revient en 1.7.1.
         {%- endcomment -%}
+        {%- assign vb_cover = section.settings.cover_image | default: section.settings.video.preview_image -%}
         {%- if section.settings.cover_image != blank -%}
           {%- comment -%}
             POSTER RENDU EN BALISE IMG, PAS PAR L'ATTRIBUT poster.
@@ -511,7 +513,30 @@
               height="{{ section.settings.cover_image.height }}"
             >
           </picture>
+        {%- elsif vb_cover != blank -%}
+          {%- comment -%}
+            Sans couverture choisie, l'apercu de la video elle-meme tient ce
+            role, a plusieurs largeurs (image_tag ecrit le srcset) : iOS en
+            economie d'energie ne lance pas la video et montrait un cadre vide.
+          {%- endcomment -%}
+          {%- liquid
+            assign vb_cover_loading = 'eager'
+            if section.index > 3
+              assign vb_cover_loading = 'lazy'
+            endif
+            assign vb_cover_priority = 'auto'
+            if section.index == nil or section.index == 1
+              assign vb_cover_priority = 'high'
+            endif
+          -%}
+          {{ vb_cover | image_url: width: 1450 | image_tag: widths: '750, 1100, 1450, 1920', sizes: vb_sizes_d, alt: '', class: 'video-banner__cover', loading: vb_cover_loading, fetchpriority: vb_cover_priority }}
         {%- endif -%}
+        {%- comment -%}
+          Affiche : l'image d'apercu de la video quand aucune image de
+          couverture n'est choisie (la couverture, rendue en picture, en tient
+          lieu sinon) ; iOS en economie d'energie ne lance pas la video et
+          montrait un cadre vide.
+        {%- endcomment -%}
         <video
           class="video-banner__video"
           data-video-native
@@ -519,7 +544,8 @@
           loop
           muted
           playsinline
-          preload="{% if section.settings.cover_image != blank %}none{% else %}metadata{% endif %}"
+          {% if section.settings.cover_image == blank and vb_cover != blank %}poster="{{ vb_cover | image_url: width: 1450 }}"{% endif %}
+          preload="{% if vb_cover != blank %}none{% else %}metadata{% endif %}"
           {% if section.settings.video.alt != blank %}aria-label="{{ section.settings.video.alt | escape }}"{% endif %}
         >
           {%- for source in section.settings.video.sources -%}
