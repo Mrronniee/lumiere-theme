@@ -24,7 +24,7 @@
   newsletter and featured product sections.
 - **Search with no results** now suggests four products, the collections and
   the contact page.
-- **Swatch option names** setting: the option names shown as color swatches
+- **Color option names** setting: the product options shown as color swatches
   ("Color, Couleur" by default).
 
 ### Changed
@@ -36,9 +36,9 @@
   domain.
 - Empty Apps and Custom Liquid sections no longer leave a blank band in the
   store; the announcement bar can be added again from the editor once removed.
-- Countdown: the "Hide the section once expired" checkbox becomes "Show the
-  section once expired" (on by default). If you had ticked the old box, untick
-  the new one after the update.
+- Countdown: the checkbox that hid the section once expired is replaced by
+  "Show the section once expired" (on by default). If you had ticked the old
+  box, untick the new one after the update.
 - Editor labels follow Shopify's wording ("Show …" checkboxes, "Heading",
   "Eyebrow", sizes written as "600 x 200px recommended") and link to Shopify's
   help for Markets, the Shop app, languages and metafields.
