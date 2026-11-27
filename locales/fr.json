@@ -621,7 +621,6 @@
     "country": "Pays",
     "language": "Langue",
     "currency": "Devise",
-    "current_country": "Pays : {{ country }}",
     "current_language": "Langue : {{ language }}",
     "current_currency": "Devise : {{ currency }}",
     "apply": "Appliquer les choix"

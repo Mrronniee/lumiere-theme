@@ -176,8 +176,13 @@
     {%- if settings.show_country_selector and localization.available_countries.size > 1 -%}
       <div class="markets-selectors__group" data-market-dropdown>
         <button type="button" class="markets-selectors__toggle" aria-expanded="false" aria-controls="MarketsCountries-{{ ms_suffixe }}">
-          <span class="visually-hidden">{{ 'markets.current_country' | t: country: localization.country.name }}</span>
-          <span class="markets-selectors__current" aria-hidden="true">
+          {%- comment -%}
+            Le nom du bouton contient le texte visible (code et nom du pays,
+            WCAG 2.5.3) : « Pays » en texte masque, puis le texte visible lu tel
+            quel, au lieu d'un nom masque « Pays : France » sans le code.
+          {%- endcomment -%}
+          <span class="visually-hidden">{{ 'markets.country' | t }} </span>
+          <span class="markets-selectors__current">
             {%- if settings.show_country_flags -%}
               <span class="markets-selectors__code">{{ localization.country.iso_code }}</span>
             {%- endif -%}

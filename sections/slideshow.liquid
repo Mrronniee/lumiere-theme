@@ -591,6 +591,35 @@
       </button>
     {%- endif -%}
     <div class="slideshow__viewport">
+      {%- comment -%}
+        Fleches avant les diapositives dans le DOM : l'ordre de tabulation suit
+        l'ordre visuel (rotation en haut a gauche, fleches a mi-hauteur, puis le
+        bouton de la diapositive, plus bas). Mesure 1.9.11-b0b43ea : la fleche
+        precedente venait apres le bouton, 84 px plus haut (WCAG 2.4.3).
+      {%- endcomment -%}
+      {%- if has_controls and section.settings.show_arrows -%}
+        <div class="slideshow__arrows">
+          <button
+            type="button"
+            class="slideshow__arrow slideshow__arrow--prev"
+            data-slide-prev
+            aria-label="{{ previous_label }}"
+            aria-controls="SlideshowTrack-{{ section.id }}"
+          >
+            {% render 'icon', icon: 'arrow-left' %}
+          </button>
+
+          <button
+            type="button"
+            class="slideshow__arrow slideshow__arrow--next"
+            data-slide-next
+            aria-label="{{ next_label }}"
+            aria-controls="SlideshowTrack-{{ section.id }}"
+          >
+            {% render 'icon', icon: 'arrow-right' %}
+          </button>
+        </div>
+      {%- endif -%}
       <div
         class="slideshow__track"
         id="SlideshowTrack-{{ section.id }}"
@@ -839,29 +868,6 @@
         {%- endfor -%}
       </div>
 
-      {%- if has_controls and section.settings.show_arrows -%}
-        <div class="slideshow__arrows">
-          <button
-            type="button"
-            class="slideshow__arrow slideshow__arrow--prev"
-            data-slide-prev
-            aria-label="{{ previous_label }}"
-            aria-controls="SlideshowTrack-{{ section.id }}"
-          >
-            {% render 'icon', icon: 'arrow-left' %}
-          </button>
-
-          <button
-            type="button"
-            class="slideshow__arrow slideshow__arrow--next"
-            data-slide-next
-            aria-label="{{ next_label }}"
-            aria-controls="SlideshowTrack-{{ section.id }}"
-          >
-            {% render 'icon', icon: 'arrow-right' %}
-          </button>
-        </div>
-      {%- endif -%}
 
       {%- if has_controls and section.settings.show_dots -%}
         <ul class="slideshow__dots">

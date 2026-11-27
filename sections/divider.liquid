@@ -44,6 +44,7 @@
 
   {%- if divider_style != 'space' -%}
     .divider-{{ section.id }} .divider__line {
+      display: block;
       width: {{ line_width }}%;
       height: {{ thickness }}px;
       margin: 0 auto;
@@ -79,7 +80,12 @@
 <div class="divider{% unless section.settings.transparent_background %} color-{{ section.settings.color_scheme }}{% endunless %} divider-{{ section.id }}" data-section-id="{{ section.id }}" aria-hidden="true">
   <div class="divider__inner">
     {%- if divider_style != 'space' -%}
-      <div class="divider__line"></div>
+      {%- comment -%}
+        Trait dessine dans un svg decoratif (la section entiere est aria-hidden) :
+        un div a fond colore n'est pas un contenu visible pour la mesure, qui
+        relevait la section comme vide (1.9.11-b0b43ea, 81 px).
+      {%- endcomment -%}
+      <svg class="divider__line" focusable="false" aria-hidden="true"></svg>
     {%- endif -%}
   </div>
 </div>

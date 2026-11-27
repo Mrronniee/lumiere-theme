@@ -300,7 +300,30 @@
           >
             {%- case media.media_type -%}
               {%- when 'video' -%}
-                {{ media | video_tag: image_size: '1100x', controls: true, loop: section.settings.enable_video_looping }}
+                {%- comment -%}
+                  Video du produit sans image de repli ni prechargement :
+                  video_tag ajoutait une <img> de repli que le navigateur
+                  telechargeait sans l'afficher (211,7 Kio) et la video se
+                  chargeait meme sous mouvement reduit (2,4 Mo, mesure
+                  1.9.11-b0b43ea). L'affiche n'est posee d'emblee que sur la
+                  diapositive visible ; les autres la recoivent a leur tour
+                  (assets/theme.js, goToSlide, data-poster).
+                {%- endcomment -%}
+                {%- assign video_poster = media.preview_image | image_url: width: 1100 -%}
+                <video
+                  playsinline
+                  controls
+                  preload="none"
+                  {% if section.settings.enable_video_looping %}loop{% endif %}
+                  {% if forloop.first %}poster="{{ video_poster }}"{% else %}data-poster="{{ video_poster }}"{% endif %}
+                  width="{{ media.preview_image.width }}"
+                  height="{{ media.preview_image.height }}"
+                  {% if media.alt != blank %}aria-label="{{ media.alt | escape }}"{% endif %}
+                >
+                  {%- for source in media.sources -%}
+                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {%- endfor -%}
+                </video>
               {%- when 'external_video' -%}
                 {%- comment -%}
                   LECTEUR TIERS AU CLIC. Le lecteur YouTube ou Vimeo depose des
@@ -500,18 +523,13 @@
     <button type="button" class="product-zoom__close" aria-label="{{ 'accessibility.close' | t }}">
       {% render 'icon', icon: 'close' %}
     </button>
-    {%- liquid
-      comment
-        Image du zoom : la premiere image du produit en srcset et sizes, chargee
-        en differe (le calque est cache) ; le script la remplace par l'image
-        affichee, avec son propre srcset.
-      endcomment
-      assign zoom_media = product.featured_media.preview_image
-    -%}
-    {%- comment -%} Sans media, la galerie n'a pas de bouton de zoom : pas d'image a preparer. {%- endcomment -%}
-    {%- if zoom_media != blank -%}
-      {{ zoom_media | image_url: width: 2000 | image_tag: widths: '1100, 1600, 2000', sizes: '90vw', loading: 'lazy', alt: '', class: 'product-zoom__image', id: 'ProductZoomImage' }}
-    {%- endif -%}
+    {%- comment -%}
+      Image du zoom vide jusqu'a l'ouverture : theme.js (ProductZoom) y pose le
+      srcset, le sizes et la source de l'image affichee. Une image preparee
+      dans le calque cache se telechargeait des le chargement de la page
+      (mesure 1.9.11-b0b43ea : 130,8 Kio sur mobile, sizes trop large).
+    {%- endcomment -%}
+    <img alt="" class="product-zoom__image" id="ProductZoomImage" sizes="90vw" width="1200" height="1600">
   </div>
 {%- endif -%}
 

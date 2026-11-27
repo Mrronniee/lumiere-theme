@@ -613,7 +613,6 @@
     "country": "Country",
     "language": "Language",
     "currency": "Currency",
-    "current_country": "Country: {{ country }}",
     "current_language": "Language: {{ language }}",
     "current_currency": "Currency: {{ currency }}",
     "apply": "Apply changes"

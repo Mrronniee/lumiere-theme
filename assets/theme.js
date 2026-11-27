@@ -2002,6 +2002,14 @@
         // Panneau d'onglet : seul le panneau visible recoit le focus (Tab sort
         // de l'onglet vers son panneau).
         if (slide.getAttribute('role') === 'tabpanel') slide.setAttribute('tabindex', active ? '0' : '-1');
+        // Affiche de la video posee quand sa diapositive s'affiche : rien n'est
+        // telecharge pour une diapositive cachee.
+        if (active) {
+          slide.querySelectorAll('video[data-poster]').forEach((video) => {
+            video.setAttribute('poster', video.dataset.poster);
+            video.removeAttribute('data-poster');
+          });
+        }
       });
       thumbs.forEach((thumb, i) => {
         const actif = i === index;
@@ -2159,19 +2167,21 @@
       }
       return false;
     },
+    /** Montre le bouton quand la banniere de Shopify est chargee (lu a chaque appel). */
+    reveler() {
+      const dispo = !!(window.privacyBanner && typeof window.privacyBanner.showPreferences === 'function');
+      document.querySelectorAll('[data-cookie-preferences-item]').forEach((item) => {
+        item.hidden = !dispo;
+      });
+    },
     init() {
-      const items = document.querySelectorAll('[data-cookie-preferences-item]');
-      if (!items.length) return;
-      const reveler = () => {
-        const dispo = !!(window.privacyBanner && typeof window.privacyBanner.showPreferences === 'function');
-        items.forEach((item) => {
-          item.hidden = !dispo;
-        });
-      };
-      reveler();
-      window.addEventListener('load', reveler, { once: true });
+      this.reveler();
+      // Ecouteurs poses une seule fois : init() repasse a chaque rendu de
+      // section (editeur, API de rendu) ; un « load » par rendu s'empilait
+      // (mesure 1.9.11-b0b43ea, ecouteurs empiles).
       if (this.bound) return;
       this.bound = true;
+      window.addEventListener('load', () => this.reveler(), { once: true });
       document.addEventListener('click', (e) => {
         if (e.target.closest('[data-cookie-preferences]')) this.ouvrir();
       });

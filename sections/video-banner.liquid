@@ -174,7 +174,10 @@
     align-items: center;
     justify-content: center;
     min-height: {{ section.settings.height }}vh;
-    min-height: calc({{ section.settings.height }} * 1svh);
+    /* Jamais plus haute que l'ecran visible sous l'en-tete : la video, avec
+       ses commandes, prend le focus et son anneau doit tenir a l'ecran
+       (mesure 1.9.11-b0b43ea : 67 % visible a 400 %, bord bas hors ecran). */
+    min-height: min(calc({{ section.settings.height }} * 1svh), calc(100svh - var(--header-height, 71px)));
     overflow: hidden;
   }
 
@@ -393,7 +396,7 @@
   @media screen and (max-width: 749px) {
     .video-banner--background {
       min-height: {{ section.settings.height_mobile }}vh;
-      min-height: calc({{ section.settings.height_mobile }} * 1svh);
+      min-height: min(calc({{ section.settings.height_mobile }} * 1svh), calc(100svh - var(--header-height, 71px)));
     }
     .video-banner--inline .video-banner__media-wrap {
       aspect-ratio: 4 / 3;
@@ -669,6 +672,12 @@
        démarrer une lecture chez un visiteur qui réduit les animations. */
     var video = root.querySelector('[data-video-native]');
     if (video) {
+      // Focus clavier sur la video (commandes natives) : elle defile en entier
+      // dans l'ecran, sous l'en-tete (scroll-padding-top), au lieu de rester a
+      // moitie cachee en Maj+Tab (mesure 1.9.11-b0b43ea : 67 % visible a 1440).
+      video.addEventListener('focus', function () {
+        if (video.matches(':focus-visible')) video.scrollIntoView({ block: 'nearest' });
+      });
       var toggle = root.querySelector('[data-video-toggle]');
       var iconPlay = toggle ? toggle.querySelector('[data-icon-play]') : null;
       var iconPause = toggle ? toggle.querySelector('[data-icon-pause]') : null;

@@ -367,6 +367,14 @@
     }
     .collection-grid__sort {
       flex: 1 1 8rem;
+      min-width: 0;
+    }
+    /* Le formulaire de tri prend la ligne et peut retrecir : a 320 px en
+       francais, le select gardait sa largeur de contenu et poussait le bouton
+       « Trier » hors de l'ecran (mesure 1.9.11-b0b43ea : 33 % visible). */
+    .collection-grid__sort-form {
+      flex: 1 1 100%;
+      min-width: 0;
     }
   }
 {%- endstyle -%}
