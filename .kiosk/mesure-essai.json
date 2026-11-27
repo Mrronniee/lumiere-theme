@@ -1,15 +1,16 @@
 {
  "slug": "lumiere",
- "version": "1.9.9",
- "commit": "d97148f",
+ "version": "1.9.11",
+ "commit": "82b5015",
  "demo": "195172106566",
  "essai": true,
- "date": "2026-11-15T02:03:30",
+ "date": "2026-11-27T15:04:53",
  "pages": [
   "accueil",
   "collections/all",
   "collections",
   "products/field-jacket",
+  "products/canvas-market-bag",
   "cart",
   "blogs/journal",
   "blogs/journal/the-two-minute-morning",
@@ -22,6 +23,7 @@
   "collections/all",
   "collections",
   "products/field-jacket",
+  "products/canvas-market-bag",
   "cart",
   "search?q=*&type=product",
   "blogs/journal",
@@ -41,7 +43,7 @@
  "regressions": [],
  "absolus": [],
  "variantes": {
-  "mesurees": 163,
+  "mesurees": 173,
   "non_reproductibles": 2,
   "refusees": 0
  }

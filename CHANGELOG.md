@@ -1,5 +1,79 @@
 # Changelog
 
+## 1.10.0 — 2026-11-27
+
+### Added
+- **Product page blocks.** Vendor, title, price, variant picker, quantity,
+  buy buttons and description are now blocks you can reorder or remove in the
+  theme editor. Product templates made before this version keep the default
+  order.
+- **Subscriptions.** The product page, the quick view and the featured product
+  section offer the product's selling plans, with each plan's price, its unit
+  price when the product has one, and the subscription terms. A product sold
+  only by subscription is no longer offered as a one-click add on product
+  cards.
+- **Legal links in the footer bottom bar.** An online withdrawal link
+  ("Withdraw from contract here", required in the EU), an accessibility
+  statement link and a "Manage cookies" button that reopens Shopify's cookie
+  banner. The withdrawal link can also be shown in the customer account.
+- **Omnibus price.** When the variant metafield `pricing.prior_price` is set,
+  the lowest price of the 30 days before a discount is shown next to the
+  struck-through price.
+- **App and Custom Liquid blocks** in the collection banner and the collection
+  product grid; Custom Liquid blocks in the header, footer, article,
+  newsletter and featured product sections.
+- **Search with no results** now suggests four products, the collections and
+  the contact page.
+- **Swatch option names** setting: the option names shown as color swatches
+  ("Color, Couleur" by default).
+
+### Changed
+- The quick view is rendered by Shopify (Section Rendering API): price,
+  availability, quantity rules and the add button always match the selected
+  variant.
+- Third-party videos (YouTube, Vimeo) load only after a click, or once the
+  visitor has accepted marketing cookies; YouTube uses its privacy-enhanced
+  domain.
+- Empty Apps and Custom Liquid sections no longer leave a blank band in the
+  store; the announcement bar can be added again from the editor once removed.
+- Countdown: the "Hide the section once expired" checkbox becomes "Show the
+  section once expired" (on by default). If you had ticked the old box, untick
+  the new one after the update.
+- Editor labels follow Shopify's wording ("Show …" checkboxes, "Heading",
+  "Eyebrow", sizes written as "600 x 200px recommended") and link to Shopify's
+  help for Markets, the Shop app, languages and metafields.
+- French storefront and editor texts: one term per notion (paiement,
+  expédition, promotion, carte-cadeau, adresse électronique), French spacing
+  before punctuation, and no "solde" outside legal sales periods.
+- The demo content of the theme no longer contains invented customer reviews,
+  environmental claims or prices written in euros.
+- Video banner: an uploaded video (muted, looping) is played and paused with
+  the theme's own button, now shown for every uploaded video, instead of the
+  browser's controls. Without a cover image, the video's preview image is
+  shown under it and used as its poster.
+- Slideshow: the arrows come before the slides in the keyboard order, which
+  now follows the visual order.
+
+### Fixed
+- Error messages of customer forms give the expected format with an example.
+- The cart and the cart drawer read each line's quantity rules
+  (minimum, maximum, increment) and announce bundle lines with their parent
+  product.
+- Mobile heights of the hero, slideshow and video banner follow the visible
+  screen (svh) instead of hiding under the browser toolbar.
+- The hero video falls back on the video's own preview image when no image is
+  set; the zoom image and video previews load at the right size.
+- Average rating stars keep a 3:1 contrast against the section background;
+  color swatches have a 3:1 border.
+- Product page: the focused gallery slide shows a visible focus ring, also on a
+  dark video; unavailable option values stay readable (struck through, dashed
+  border); product videos no longer download their file or a hidden fallback
+  image before they are played.
+- Country selector: the button's name includes the country code and name you
+  see. The "Sort" button of collections stays on screen at 320px. The note on
+  required fields uses the text color.
+- License: termination clause added in English and French.
+
 ## 1.9.11 — 2026-11-15
 
 ### Fixed

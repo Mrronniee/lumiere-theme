@@ -11,7 +11,7 @@ contact — running this exact theme. No signup, nothing to install.
 
 **[kioskthemes.com](https://kioskthemes.com)** · [All themes](https://kioskthemes.com/themes/) · [Setup guide](https://kioskthemes.com/docs/lumiere/) · [Support](https://kioskthemes.com/support/)
 
-- **Version**: 1.9.11
+- **Version**: 1.10.0
 - **Author**: Kiosk
 - **License**: see [LICENSE.md](LICENSE.md)
 - **Languages**: English (default) and French

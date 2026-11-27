@@ -275,14 +275,6 @@
       "raison": "--color-overlay, --icon-stroke, --icon-size et --section-spacing retires, --section-gap retire de theme.css ; le reglage layout_section_spacing, lu nulle part, retire du schema et des deux locales d'editeur (icon_stroke_width et icon_size restent : snippets/icon.liquid les lit)."
     },
     {
-      "id": "code-aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee",
-      "version": "1.8.2",
-      "etat": "corrige",
-      "ou": "sections/blog-posts.liquid:250",
-      "commit": "fc7a3c4",
-      "raison": "Faux billets du blog sous {% elsif request.design_mode %} ; message d'editeur (.editor-empty, cles EN et FR) quand l'annonce, le diaporama, les onglets ou la reassurance sont vides."
-    },
-    {
       "id": "code-aucune-balise-rendue-quand-son-reglage-est-vide",
       "version": "1.8.2",
       "etat": "corrige",
@@ -321,14 +313,6 @@
       "ou": "INSTALLATION.md:59",
       "commit": "fc7a3c4",
       "raison": "« Theme settings → Color swatches », le nom du groupe dans l'editeur."
-    },
-    {
-      "id": "code-police-prechargee-par-preload-tag-panneaux-en-dvh-sizes-des",
-      "version": "1.8.2",
-      "etat": "corrige",
-      "ou": "sections/hero.liquid:338",
-      "commit": "fc7a3c4",
-      "raison": "Le <link rel=\"preload\"> ecrit a la main est remplace par image_tag preload: true sur l'<img> du poster (meme srcset et sizes)."
     },
     {
       "id": "connu-8009666e",
@@ -1108,6 +1092,686 @@
       "ou": "assets/theme.js:739",
       "commit": "085d55f",
       "raison": "Focus après le retrait d'un favori. Lu dans le code de main (5a87ff2, theme_version 1.9.11) : assets/theme.js:737-740, render() pose le focus sur le lien nommé de la carte (.product-card__link, snippets/product-card.liquid:242) et non plus sur le premier lien du DOM, a.product-card__media-link (aria-hidden=\"true\", tabindex=\"-1\", product-card.liquid:62) ; :534-535 et :659, le sélecteur FOCUSABLE_SHOWN écarte tout élément aria-hidden ou hors tabulation des cibles de focus du script. Même mesure que l'audit (son script comp-favoris-1910b.cjs, Tab et Entrée réels, /en/pages/lumiere-wishlist et /pages/lumiere-wishlist, 1440 et 390, démo 195172106566 portant ce code) : après le retrait d'un favori quand il en reste (2 -> 1), document.activeElement = a.product-card__link dans les 4 vues (a.product-card__media-link avant) ; après le retrait du dernier et après « Vider les favoris », a.btn.btn--primary du bloc vide (8 vues) ; annonces « Removed from wishlist » / « Retiré des favoris » et « Wishlist cleared » / « Favoris vidés » dans les 12 gestes. Mesure ciblée seulement, à la demande de Ronnie le 15/11/2026 : pas de mesure complète non-regression.py sur ce commit."
+    },
+    {
+      "id": "code-aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/apps.liquid:71",
+      "commit": "b0b43ea",
+      "raison": "Point aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee du relevé 1.9.11, corrigé à la source (sections/apps.liquid:71) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-reglage-global-de-style-lu-par-toutes-les-regles-de-sa-famil",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-cart-items.liquid:222",
+      "commit": "b0b43ea",
+      "raison": "Point reglage-global-de-style-lu-par-toutes-les-regles-de-sa-famil du relevé 1.9.11, corrigé à la source (sections/main-cart-items.liquid:222) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-police-prechargee-par-preload-tag-panneaux-en-dvh-sizes-des",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-404.liquid:7",
+      "commit": "b0b43ea",
+      "raison": "Point police-prechargee-par-preload-tag-panneaux-en-dvh-sizes-des du relevé 1.9.11, corrigé à la source (sections/main-404.liquid:7) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-article.liquid:117",
+      "commit": "b0b43ea",
+      "raison": "Point champs-obligatoires-annonces-required-aria-required-indicati du relevé 1.9.11, corrigé à la source (sections/main-article.liquid:117) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-collection-banner.liquid:96",
+      "commit": "b0b43ea",
+      "raison": "Point ref-accessibilite-1 du relevé 1.9.11, corrigé à la source (sections/main-collection-banner.liquid:96) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/blog-posts.liquid:237",
+      "commit": "b0b43ea",
+      "raison": "Point ref-accessibilite-2 du relevé 1.9.11, corrigé à la source (sections/blog-posts.liquid:237) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/header.liquid:88",
+      "commit": "b0b43ea",
+      "raison": "Point ref-accessibilite-3 du relevé 1.9.11, corrigé à la source (sections/header.liquid:88) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.schema.json:1216",
+      "commit": "b0b43ea",
+      "raison": "Point ref-anglais-grammaire-et-style-1 du relevé 1.9.11, corrigé à la source (locales/en.default.schema.json:1216) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:33",
+      "commit": "2b6b384",
+      "raison": "Point ref-anglais-grammaire-et-style-2 du relevé 1.9.11, corrigé à la source (locales/en.default.json:33) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/footer.liquid:228",
+      "commit": "b0b43ea",
+      "raison": "Point ref-anglais-grammaire-et-style-3 du relevé 1.9.11, corrigé à la source (sections/footer.liquid:228) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-4",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:1025",
+      "commit": "2b6b384",
+      "raison": "Point ref-anglais-grammaire-et-style-4 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:1025) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-mots-confondus-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.schema.json:162",
+      "commit": "b0b43ea",
+      "raison": "Point ref-anglais-mots-confondus-1 du relevé 1.9.11, corrigé à la source (locales/en.default.schema.json:162) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:442",
+      "commit": "2b6b384",
+      "raison": "Point ref-anglais-vocabulaire-du-commerce-2 du relevé 1.9.11, corrigé à la source (locales/en.default.json:442) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:273",
+      "commit": "2b6b384",
+      "raison": "Point ref-anglais-vocabulaire-du-commerce-3 du relevé 1.9.11, corrigé à la source (locales/en.default.json:273) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/product-card-view.liquid:1",
+      "commit": "b0b43ea",
+      "raison": "Point ref-architecture-du-theme-1 du relevé 1.9.11, corrigé à la source (sections/product-card-view.liquid:1) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:1013",
+      "commit": "2b6b384",
+      "raison": "Point ref-architecture-du-theme-2 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:1013) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-boutons-taille-et-espacement-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.css:1669",
+      "commit": "45b807a",
+      "raison": "Point ref-boutons-taille-et-espacement-1 du relevé 1.9.11, corrigé à la source (assets/theme.css:1669) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.js:2226",
+      "commit": "2b6b384",
+      "raison": "Point ref-cas-limites-1 du relevé 1.9.11, corrigé à la source (assets/theme.js:2226) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:564",
+      "commit": "2b6b384",
+      "raison": "Point ref-cas-limites-2 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:564) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:743",
+      "commit": "2b6b384",
+      "raison": "Point ref-cas-limites-3 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:743) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-consentement-et-droit-pays-anglophones-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:224",
+      "commit": "2b6b384",
+      "raison": "Point ref-consentement-et-droit-pays-anglophones-1 du relevé 1.9.11, corrigé à la source (locales/en.default.json:224) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-consentement-et-droit-pays-anglophones-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/comparison.liquid:577",
+      "commit": "b0b43ea",
+      "raison": "Point ref-consentement-et-droit-pays-anglophones-2 du relevé 1.9.11, corrigé à la source (sections/comparison.liquid:577) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-controle-qualite-de-la-langue-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/comparison.liquid:606",
+      "commit": "b0b43ea",
+      "raison": "Point ref-controle-qualite-de-la-langue-1 du relevé 1.9.11, corrigé à la source (sections/comparison.liquid:606) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-controle-qualite-de-la-langue-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:50",
+      "commit": "2b6b384",
+      "raison": "Point ref-controle-qualite-de-la-langue-2 du relevé 1.9.11, corrigé à la source (locales/fr.json:50) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-donnees-fictives-de-la-demo-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.schema.json:2326",
+      "commit": "b0b43ea",
+      "raison": "Point ref-donnees-fictives-de-la-demo-1 du relevé 1.9.11, corrigé à la source (locales/en.default.schema.json:2326) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "layout/password.liquid:13",
+      "commit": "b0b43ea",
+      "raison": "Point ref-editeur-de-theme-1 du relevé 1.9.11, corrigé à la source (layout/password.liquid:13) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/reviews.liquid:437",
+      "commit": "b0b43ea",
+      "raison": "Point ref-editeur-de-theme-2 du relevé 1.9.11, corrigé à la source (sections/reviews.liquid:437) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/slideshow.liquid:1071",
+      "commit": "2b6b384",
+      "raison": "Point ref-editeur-de-theme-3 du relevé 1.9.11, corrigé à la source (sections/slideshow.liquid:1071) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-ergonomie-e-commerce-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/header.liquid:336",
+      "commit": "b0b43ea",
+      "raison": "Point ref-ergonomie-e-commerce-1 du relevé 1.9.11, corrigé à la source (sections/header.liquid:336) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-ergonomie-e-commerce-4",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/header.liquid:85",
+      "commit": "b0b43ea",
+      "raison": "Point ref-ergonomie-e-commerce-4 du relevé 1.9.11, corrigé à la source (sections/header.liquid:85) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-ergonomie-e-commerce-5",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-collection-product-grid.liquid:464",
+      "commit": "2b6b384",
+      "raison": "Point ref-ergonomie-e-commerce-5 du relevé 1.9.11, corrigé à la source (sections/main-collection-product-grid.liquid:464) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-erreurs-des-traductions-par-ia-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:2523",
+      "commit": "b0b43ea",
+      "raison": "Point ref-erreurs-des-traductions-par-ia-1 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:2523) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-erreurs-des-traductions-par-ia-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:2416",
+      "commit": "b0b43ea",
+      "raison": "Point ref-erreurs-des-traductions-par-ia-2 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:2416) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/product-card-view.liquid:1",
+      "commit": "b0b43ea",
+      "raison": "Point ref-exigences-du-theme-store-1 du relevé 1.9.11, corrigé à la source (sections/product-card-view.liquid:1) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:801",
+      "commit": "2b6b384",
+      "raison": "Point ref-exigences-du-theme-store-2 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:801) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/logo-list.liquid:234",
+      "commit": "b0b43ea",
+      "raison": "Point ref-exigences-du-theme-store-3 du relevé 1.9.11, corrigé à la source (sections/logo-list.liquid:234) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/product-card-view.liquid:1",
+      "commit": "b0b43ea",
+      "raison": "Point ref-finition-premium-1 du relevé 1.9.11, corrigé à la source (sections/product-card-view.liquid:1) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.js:1466",
+      "commit": "2b6b384",
+      "raison": "Point ref-finition-premium-2 du relevé 1.9.11, corrigé à la source (assets/theme.js:1466) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/mini-cart.liquid:710",
+      "commit": "b0b43ea",
+      "raison": "Point ref-finition-premium-3 du relevé 1.9.11, corrigé à la source (sections/mini-cart.liquid:710) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-formats-prix-dates-pluriels-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:569",
+      "commit": "2b6b384",
+      "raison": "Point ref-formats-prix-dates-pluriels-1 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:569) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-formats-prix-dates-pluriels-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "templates/page.toutes-sections.json:289",
+      "commit": "b0b43ea",
+      "raison": "Point ref-formats-prix-dates-pluriels-2 du relevé 1.9.11, corrigé à la source (templates/page.toutes-sections.json:289) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/featured-product.liquid:150",
+      "commit": "b0b43ea",
+      "raison": "Point ref-formulaires-et-listes-deroulantes-1 du relevé 1.9.11, corrigé à la source (sections/featured-product.liquid:150) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-contact.liquid:315",
+      "commit": "b0b43ea",
+      "raison": "Point ref-formulaires-et-listes-deroulantes-2 du relevé 1.9.11, corrigé à la source (sections/main-contact.liquid:315) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-belgique-et-suisse-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:586",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-belgique-et-suisse-1 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:586) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-constructions-et-pleonasmes-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:1425",
+      "commit": "b0b43ea",
+      "raison": "Point ref-francais-constructions-et-pleonasmes-1 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:1425) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point hors l'exception proposée L1104 (libellé légal « Renoncer au contrat ici », exigé par T1209) dans .kiosk/referentiel-exceptions.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-france-quebec-belgique-suisse-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/markets-selectors.liquid:246",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-france-quebec-belgique-suisse-1 du relevé 1.9.11, corrigé à la source (snippets/markets-selectors.liquid:246) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-france-quebec-belgique-suisse-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:140",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-france-quebec-belgique-suisse-2 du relevé 1.9.11, corrigé à la source (locales/fr.json:140) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-grammaire-et-orthographe-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:339",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-grammaire-et-orthographe-1 du relevé 1.9.11, corrigé à la source (locales/fr.json:339) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/footer.liquid:228",
+      "commit": "b0b43ea",
+      "raison": "Point ref-francais-interface-1 du relevé 1.9.11, corrigé à la source (sections/footer.liquid:228) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:544",
+      "commit": "b0b43ea",
+      "raison": "Point ref-francais-interface-2 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:544) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-account.liquid:38",
+      "commit": "b0b43ea",
+      "raison": "Point ref-francais-interface-3 du relevé 1.9.11, corrigé à la source (sections/main-customers-account.liquid:38) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-obligations-legales-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/reviews.liquid:608",
+      "commit": "b0b43ea",
+      "raison": "Point ref-francais-obligations-legales-1 du relevé 1.9.11, corrigé à la source (sections/reviews.liquid:608) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-typographie-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:569",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-typographie-1 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:569) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-typographie-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:250",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-typographie-2 du relevé 1.9.11, corrigé à la source (locales/fr.json:250) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-vocabulaire-du-commerce-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:225",
+      "commit": "2b6b384",
+      "raison": "Point ref-francais-vocabulaire-du-commerce-1 du relevé 1.9.11, corrigé à la source (locales/fr.json:225) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-francais-vocabulaire-du-commerce-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:428",
+      "commit": "b0b43ea",
+      "raison": "Point ref-francais-vocabulaire-du-commerce-2 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:428) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-glossaire-bilingue-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:150",
+      "commit": "b0b43ea",
+      "raison": "Point ref-glossaire-bilingue-1 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:150) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-langues-vue-shopify-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:576",
+      "commit": "2b6b384",
+      "raison": "Point ref-langues-vue-shopify-1 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:576) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-langues-vue-shopify-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/markets-selectors.liquid:158",
+      "commit": "2b6b384",
+      "raison": "Point ref-langues-vue-shopify-2 du relevé 1.9.11, corrigé à la source (snippets/markets-selectors.liquid:158) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point hors l'exception proposée T0454 (facteur du calc() de sizes, jamais affiché) dans .kiosk/referentiel-exceptions.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:586",
+      "commit": "2b6b384",
+      "raison": "Point ref-legal-et-confiance-1 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:586) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-article.liquid:94",
+      "commit": "b0b43ea",
+      "raison": "Point ref-legal-et-confiance-2 du relevé 1.9.11, corrigé à la source (sections/main-article.liquid:94) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-lignes-de-panier-composees-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-cart-items.liquid:285",
+      "commit": "b0b43ea",
+      "raison": "Point ref-lignes-de-panier-composees-1 du relevé 1.9.11, corrigé à la source (sections/main-cart-items.liquid:285) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point hors l'exception proposée T1837 (tiroir fermé aria-hidden, nom du parent présent) dans .kiosk/referentiel-exceptions.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-mise-en-page-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/image-with-text.liquid:136",
+      "commit": "b0b43ea",
+      "raison": "Point ref-mise-en-page-1 du relevé 1.9.11, corrigé à la source (sections/image-with-text.liquid:136) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-mise-en-page-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.css:1670",
+      "commit": "45b807a",
+      "raison": "Point ref-mise-en-page-2 du relevé 1.9.11, corrigé à la source (assets/theme.css:1670) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-navigateurs-et-compatibilite-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.js:1472",
+      "commit": "2b6b384",
+      "raison": "Point ref-navigateurs-et-compatibilite-1 du relevé 1.9.11, corrigé à la source (assets/theme.js:1472) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-navigateurs-et-compatibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "layout/theme.liquid:6",
+      "commit": "b0b43ea",
+      "raison": "Point ref-navigateurs-et-compatibilite-2 du relevé 1.9.11, corrigé à la source (layout/theme.liquid:6) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-noms-propres-et-marques-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "CHANGELOG.md:661",
+      "commit": "b0b43ea",
+      "raison": "Point ref-noms-propres-et-marques-1 du relevé 1.9.11, corrigé à la source (CHANGELOG.md:661) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-outils-de-controle-de-la-langue-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:888",
+      "commit": "b0b43ea",
+      "raison": "Point ref-outils-de-controle-de-la-langue-1 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:888) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-outils-de-controle-de-la-langue-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.schema.json:53",
+      "commit": "b0b43ea",
+      "raison": "Point ref-outils-de-controle-de-la-langue-2 du relevé 1.9.11, corrigé à la source (locales/fr.schema.json:53) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-performance-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/footer.liquid:203",
+      "commit": "b0b43ea",
+      "raison": "Point ref-performance-1 du relevé 1.9.11, corrigé à la source (sections/footer.liquid:203) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point hors l'exception proposée T0718 (image du zoom remplie par le script avec srcset et sizes) dans .kiosk/referentiel-exceptions.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-performance-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "layout/password.liquid:23",
+      "commit": "b0b43ea",
+      "raison": "Point ref-performance-2 du relevé 1.9.11, corrigé à la source (layout/password.liquid:23) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-qualite-du-css-et-du-js-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.js:771",
+      "commit": "2b6b384",
+      "raison": "Point ref-qualite-du-css-et-du-js-1 du relevé 1.9.11, corrigé à la source (assets/theme.js:771) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-referencement-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "layout/theme.liquid:22",
+      "commit": "b0b43ea",
+      "raison": "Point ref-referencement-1 du relevé 1.9.11, corrigé à la source (layout/theme.liquid:22) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-referencement-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/meta-tags.liquid:33",
+      "commit": "b0b43ea",
+      "raison": "Point ref-referencement-2 du relevé 1.9.11, corrigé à la source (snippets/meta-tags.liquid:33) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-securite-du-code-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "layout/theme.liquid:101",
+      "commit": "b0b43ea",
+      "raison": "Point ref-securite-du-2 du relevé 1.9.11, corrigé à la source (layout/theme.liquid:101) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-tests-bilingues-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/markets-selectors.liquid:181",
+      "commit": "2b6b384",
+      "raison": "Point ref-tests-bilingues-1 du relevé 1.9.11, corrigé à la source (snippets/markets-selectors.liquid:181) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/form-errors.liquid:29",
+      "commit": "b0b43ea",
+      "raison": "Point ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1 du relevé 1.9.11, corrigé à la source (snippets/form-errors.liquid:29) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-article.liquid:13",
+      "commit": "b0b43ea",
+      "raison": "Point ref-texte-juste-dans-le-fichier-faux-a-l-ecr-2 du relevé 1.9.11, corrigé à la source (sections/main-article.liquid:13) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-textes-caches-alt-aria-meta-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "assets/theme.js:1473",
+      "commit": "2b6b384",
+      "raison": "Point ref-textes-caches-alt-aria-meta-1 du relevé 1.9.11, corrigé à la source (assets/theme.js:1473) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-tics-d-ecriture-des-ia-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/reviews.liquid:583",
+      "commit": "b0b43ea",
+      "raison": "Point ref-tics-d-ecriture-des-ia-1 du relevé 1.9.11, corrigé à la source (sections/reviews.liquid:583) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-tics-d-ecriture-des-ia-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/fr.json:489",
+      "commit": "2b6b384",
+      "raison": "Point ref-tics-d-ecriture-des-ia-2 du relevé 1.9.11, corrigé à la source (locales/fr.json:489) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-traduction-technique-shopify-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:160",
+      "commit": "2b6b384",
+      "raison": "Point ref-traduction-technique-shopify-1 du relevé 1.9.11, corrigé à la source (locales/en.default.json:160) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-traduction-technique-shopify-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-product.liquid:389",
+      "commit": "2b6b384",
+      "raison": "Point ref-traduction-technique-shopify-2 du relevé 1.9.11, corrigé à la source (sections/main-product.liquid:389) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-traduction-technique-shopify-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "locales/en.default.json:446",
+      "commit": "2b6b384",
+      "raison": "Point ref-traduction-technique-shopify-3 du relevé 1.9.11, corrigé à la source (locales/en.default.json:446) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-vente-hors-theme-store-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "LICENSE.md:1",
+      "commit": "b0b43ea",
+      "raison": "Point ref-vente-hors-theme-store-1 du relevé 1.9.11, corrigé à la source (LICENSE.md:1) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
     }
   ]
 }
