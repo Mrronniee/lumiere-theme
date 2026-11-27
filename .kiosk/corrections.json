@@ -1772,6 +1772,462 @@
       "ou": "LICENSE.md:1",
       "commit": "b0b43ea",
       "raison": "Point ref-vente-hors-theme-store-1 du relevé 1.9.11, corrigé à la source (LICENSE.md:1) et dans chaque fichier où le même défaut était relevé. Mesure : contrôle du code complet verifier-theme.py au commit 82b5015, 0 ÉCHEC, plus aucun relevé de ce point ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, pages client EN et FR, 1440, 390, 320, 200 % et 400 %, palettes, mouvement réduit, formulaires, réseau coupé) : « RÉFÉRENCE : première mesure de ce thème, rien à comparer ; la version suivante sera comparée à celle-ci. »."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "INSTALLATION.md:69",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-grammaire-et-style-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : INSTALLATION.md relevait, ligne 69, L0397 (documentation en graphie britannique « grey », en_US : gray) et L0357 (« grey » alors que « gray » s'écrit ailleurs dans le thème), règle ref_anglais_grammaire_et_style_2, niveau info. Dans le même passage, un défaut trouvé en corrigeant : le contrôle complet verif-3 (27/11/2026 09:48, après l'ajout des presets) relevait « INSTALLATION.md:73 « 28 sections » cite : le theme en a 57 (sections/*.liquid), dont 30 avec presets » (documents livrés à jour du code). Correction (b0b43ea) : « a neutral gray » et « LUMIERE ships 30 sections you can add ». Après : relevé des 28 sections absent dès verif-4 (10:01) ; contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », L0397 et L0357 absents de INSTALLATION.md."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/announcement-bar.liquid:30",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-architecture-du-theme-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/announcement-bar.liquid relevait T0209 lignes 30 (ref_architecture_du_theme_2, a corriger) : T0209 section « announcement-bar » placée dans un groupe (sections/header-group.json) sans presets : une fois retirée, le marchand ne peut plus la… ; T1113 lignes 30 (ref_editeur_de_theme_2, a corriger) : T1113 section announcement-bar sans preset, posée dans le groupe sections/header-group.json : une fois retirée, le marchand ne peut plus la rajouter…. Même passage pour les points code-referentiel-ref-editeur-de-theme-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/announcement-bar.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/announcement-bar.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/countdown.liquid:69",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/countdown.liquid relevait L0852 lignes 62, 66, 332, 333, 348 (ref_texte_juste_dans_le_fichier_faux_a_l_ecr_1, bloque) : L0852 « | escape » sur une valeur qui peut venir de « 'sections.countdown.summary' | t » (sections/countdown.liquid:62), déjà échappée par t : une… ; L0391 lignes 551 (ref_anglais_grammaire_et_style_3, a corriger) : L0391 bouton « … » : article « … » après le verbe ; l'enlever (Shop collection, Start return) ou choisir un libellé sans article — 6 endroits :… ; L0855 lignes 61 (ref_texte_juste_dans_le_fichier_faux_a_l_ecr_1, a corriger) : L0855 « … » : la clé est appelée avec t: minutes: (sections/countdown.liquid:61) mais sa valeur est une chaîne simple, sans formes one/other (seul… ; T1617 lignes 494 (ref_qualite_du_css_et_du_js_1, a corriger) : T1617 écouteur « … » anonyme posé sur document sans { signal } dans le code d'un composant (relancé pour chaque élément ou section rechargée) : il…. Même passage pour les points code-referentiel-ref-anglais-grammaire-et-style-3, code-referentiel-ref-qualite-du-css-et-du-js-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/countdown.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/countdown.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/custom-liquid.liquid:159",
+      "commit": "b0b43ea",
+      "raison": "Point code-aide-de-l-editeur-cachee-en-boutique-section-vide-expliquee du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/custom-liquid.liquid relevait alerte lignes 153 (aide de l editeur cachee en boutique, section vide expliquee, alerte) : section vide chez le client : le preset « t:sections.custom_liquid.presets.name », tel qu'ajouté (sans ressource ni bloc rempli), ne rend aucun texte…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/custom-liquid.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/custom-liquid.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "correction-1.10.0-divider-section-vide",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/divider.liquid:88",
+      "commit": "2b6b384",
+      "raison": "Défaut trouvé et mesuré en corrigeant : la mesure entière non-regression.py 1.9.11-b0b43ea (thème d'essai 195172106566, page /pages/lumiere-all-sections, 1440, 390, 320, 200 % et 400 %, EN et FR) relevait la section séparateur vide (9 relevés « section-vide », 81 px de hauteur sans contenu visible : le trait était un div à fond coloré). Correction : trait dessiné dans un svg décoratif (aria-hidden), display: block. Après : mesure entière 1.9.11-82b5015-essai-195172106566, même page, mêmes largeurs, mêmes langues : 0 relevé « section-vide », 0 défaut absolu, 0 régression ; contrôle complet au commit 2533bb1 : « 0 ECHEC, 0 ALERTE »."
+    },
+    {
+      "id": "code-referentiel-ref-navigateurs-et-compatibilite-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/faq.liquid:252",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-navigateurs-et-compatibilite-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/faq.liquid relevait T0788 lignes 81 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; T1034 lignes 250 (ref_navigateurs_et_compatibilite_1, a corriger) : T1034 défilement 'smooth' sans condition sur prefers-reduced-motion : il s'impose même avec reduce (l'option JS passe outre la règle CSS) ; écris… ; L0928 lignes 320 (ref_tics_d_ecriture_des_ia_2, info) : L0928 tiret cadratin « … » entouré d'espaces dans un texte anglais : l'anglais américain l'écrit collé (« … »), ou mieux une virgule ou deux phrases…. Même passage pour les points code-referentiel-ref-performance-2, code-referentiel-ref-tics-d-ecriture-des-ia-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/faq.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/faq.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/featured-collection.liquid:189",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/featured-collection.liquid relevait T0341 lignes 187 (ref_accessibilite_2, a corriger) : T0341 lien au libellé générique (« … ») sans le nom de ce qu'il ouvre : ajouter le titre de la destination en texte masqué (<span… ; T0788 lignes 98 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; T1172 lignes 290 (ref_editeur_de_theme_3, a corriger) : T1172 le réglage « … » n'agit que si la case « … » est cochée (il prolonge son nom « … »), sans visible_if ni info qui le dise : ajouter… ; T0978 lignes 98 (ref_mise_en_page_2, info) : T0978 « … » : transform: translateY(-2px) au survol hors de @media (hover: hover) : au doigt, l'état survolé reste collé après le toucher et décale… ; T1317 lignes 290 (ref_finition_premium_4, info) : T1317 le réglage « … » ne sert que si la case « … » est cochée, mais n'a pas de visible_if : ajouter \"visible_if\": \"{{ section.settings.show_view_all…. Même passage pour les points code-referentiel-ref-editeur-de-theme-3, code-referentiel-ref-mise-en-page-2, code-referentiel-ref-performance-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/featured-collection.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/featured-collection.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-performance-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/featured-collections.liquid:190",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-performance-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/featured-collections.liquid relevait T0788 lignes 190 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/featured-collections.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/featured-collections.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-performance-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/gallery.liquid:164",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-performance-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/gallery.liquid relevait T0788 lignes 164 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/gallery.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/gallery.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/hero.liquid:276",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/hero.liquid relevait L0852 lignes 427, 436, 439, 442, 447 (ref_texte_juste_dans_le_fichier_faux_a_l_ecr_1, bloque) : L0852 « | escape » sur une valeur qui peut venir de « 'sections.hero.default_pretitle' | t » (sections/hero.liquid:427), déjà échappée par t : une… ; T0335 lignes 269 (ref_accessibilite_1, bloque) : T0335 animation infinie sans commande Pause (« … ») : un arrêt au survol, au focus ou par un réglage du marchand ne suffit pas (2.2.2) ; ajouter un… ; T0341 lignes 466 (ref_accessibilite_2, a corriger) : T0341 lien au libellé générique (« … ») sans le nom de ce qu'il ouvre : ajouter le titre de la destination en texte masqué (<span… ; T0719 lignes 348, 401 (ref_performance_1, a corriger) : T0719 image forcée en eager quelle que soit la place de la section : placée après la 3e section, elle se charge quand même au départ ; réserve eager… ; T0772 lignes 349, 402 (ref_performance_1, a corriger) : T0772 fetchpriority high posé quelle que soit la place de la section : une seule image par page doit l'avoir, l'image LCP ; pose-le seulement si… ; T0788 lignes 165 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (3 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; et 5 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-accessibilite-2, code-referentiel-ref-editeur-de-theme-3, code-referentiel-ref-mise-en-page-2, code-referentiel-ref-navigateurs-et-compatibilite-1, code-referentiel-ref-performance-1, code-referentiel-ref-performance-2, code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/hero.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/hero.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/lookbook.liquid:301",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/lookbook.liquid relevait T0341 lignes 299 (ref_accessibilite_2, a corriger) : T0341 lien au libellé générique (« … ») sans le nom de ce qu'il ouvre : ajouter le titre de la destination en texte masqué (<span… ; T0788 lignes 171 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media…. Même passage pour les points code-referentiel-ref-performance-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/lookbook.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/lookbook.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-blog.liquid:43",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-blog.liquid relevait L0848 lignes 43 (ref_texte_juste_dans_le_fichier_faux_a_l_ecr_1, a corriger) : L0848 « … » sans second argument : Shopify ajoute « … » (trois points ASCII) ; écrire « … » (U+2026, collé au mot) ou couper en CSS (text-overflow:…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-blog.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-blog.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-cart-footer.liquid:202",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-exigences-du-theme-store-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-cart-footer.liquid relevait T0013 lignes 200 (ref_exigences_du_theme_store_1, bloque) : T0013 cart.total_discounts n'existe pas (la propriété est cart.total_discount) : la ligne de remise ne s'affiche jamais ; parcourir… ; L0471 lignes 214 (ref_anglais_vocabulaire_du_commerce_3, a corriger) : L0471 bouton « Checkout » commence par le nom « Checkout » : le verbe est « Check out » (sections/main-cart-footer.liquid:214) ; T0292 lignes 200 (ref_architecture_du_theme_2, a corriger) : T0292 seul le total des remises est affiché : cart.cart_level_discount_applications n'apparaît nulle part ; lister chaque remise de commande par son… ; T0788 lignes 104 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; T1116 lignes 252 (ref_editeur_de_theme_1, a corriger) : T1116 la section accepte les blocs @app mais aucun bloc à réglage liquid (Custom Liquid) : en ajouter un là où une app peut aller — 6 endroits :… ; T1225 lignes 200 (ref_finition_premium_1, a corriger) : T1225 cart.total_discounts n'existe pas sur cart (c'est cart.total_discount) et sans cart.cart_level_discount_applications : aucun titre de remise ;… ; et 3 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-anglais-vocabulaire-du-commerce-3, code-referentiel-ref-architecture-du-theme-2, code-referentiel-ref-cas-limites-1, code-referentiel-ref-cas-limites-3, code-referentiel-ref-editeur-de-theme-1, code-referentiel-ref-finition-premium-1, code-referentiel-ref-performance-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-cart-footer.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-cart-footer.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-activate_account.liquid:20",
+      "commit": "b0b43ea",
+      "raison": "Point code-champs-obligatoires-annonces-required-aria-required-indicati du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-customers-activate_account.liquid relevait alerte lignes 16, 29 (champs obligatoires annonces : required + aria-required + indication visible, alerte) : <input id=\"ActivatePassword\" required> : sans aria-required=\"true\" — liquid-theme-a11y : required + aria-required=\"true\" + indication visible ; T0522 lignes 38 (ref_formulaires_et_listes_deroulantes_1, a corriger) : T0522 l'explication de l'astérisque vient après le premier champ étoilé (ligne 14) : place la phrase « … » avant le formulaire — 2 endroits :…. Même passage pour les points code-referentiel-ref-formulaires-et-listes-deroulantes-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-customers-activate_account.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-customers-activate_account.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-addresses.liquid:111",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-vocabulaire-du-commerce-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-customers-addresses.liquid relevait L0470 lignes 82 (ref_anglais_vocabulaire_du_commerce_3, a corriger) : L0470 window.confirm() : boîte native du navigateur dont les boutons disent « … »/« … » sans nommer le résultat ; remplace-la par un dialogue du… ; L0471 lignes 5 (ref_anglais_vocabulaire_du_commerce_3, a corriger) : L0471 bouton « Return to account details » fait 4 mots : 1 à 3 mots, verbe en tête (« Add to cart ») (sections/main-customers-addresses.liquid:5) ; L0235 lignes 82 (ref_francais_interface_3, info) : L0235 confirm() du navigateur : la question s'affiche avec les boutons « … » et « … », qui ne répètent pas l'action et ne nomment pas la conséquence…. Même passage pour les points code-referentiel-ref-francais-interface-3. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-customers-addresses.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-customers-addresses.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-login.liquid:28",
+      "commit": "b0b43ea",
+      "raison": "Point code-champs-obligatoires-annonces-required-aria-required-indicati du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-customers-login.liquid relevait alerte lignes 23, 44, 57 (champs obligatoires annonces : required + aria-required + indication visible, alerte) : <input id=\"RecoverEmail\" required> : sans aria-required=\"true\" — liquid-theme-a11y : required + aria-required=\"true\" + indication visible ; L0471 lignes 32, 68 (ref_anglais_vocabulaire_du_commerce_3, a corriger) : L0471 bouton « Submit » ne dit pas le résultat : le verbe de l'action (« Send », « Subscribe ») (sections/main-customers-login.liquid:32) ; T0340 lignes 16 (ref_accessibilite_2, a corriger) : T0340 attribut autofocus sur <p> : le focus saute au chargement, hors de l'ordre de lecture ; retirer l'attribut et, pour amener le focus sur un… ; T0515 lignes 32, 81 (ref_formulaires_et_listes_deroulantes_2, a corriger) : T0515 bouton d'envoi du {% form 'recover_customer_password' %} : « Submit » / « Envoyer » (clé customer.recover_password.submit) est un mot générique… ; T0522 lignes 31, 66 (ref_formulaires_et_listes_deroulantes_1, a corriger) : T0522 l'explication de l'astérisque vient après le premier champ étoilé (ligne 21) : place la phrase « * champs obligatoires » avant le formulaire ; T1464 lignes 16 (ref_deroule_de_travail_qa_1, info) : T1464 attribut autofocus sur un message d'état : il déplace le focus au chargement, sans action de la personne, et le critère clavier en exige 0,…. Même passage pour les points code-referentiel-ref-accessibilite-2, code-referentiel-ref-anglais-vocabulaire-du-commerce-3, code-referentiel-ref-formulaires-et-listes-deroulantes-1, code-referentiel-ref-formulaires-et-listes-deroulantes-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-customers-login.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-customers-login.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-order.liquid:105",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-grammaire-et-style-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-customers-order.liquid relevait L0196 lignes 60, 65 (ref_francais_interface_1, a corriger) : L0196 phrase assemblée dans le code : « … » | t et « … » | t collés l'un à l'autre ; écrire une seule clé avec des variables nommées (l'ordre et la… ; L0389 lignes 60, 65 (ref_anglais_grammaire_et_style_3, a corriger) : L0389 « … » et « … » : deux sorties | t collées pour une seule phrase ; écrire une seule chaîne complète (variables à l'intérieur) — 10 endroits :… ; T0031 lignes 21 (ref_exigences_du_theme_store_1, a corriger) : T0031 page de commande client : les lignes (line_item in order.line_items) n'affichent jamais le prix unitaire ; ajouter line_item.unit_price avec… ; T1357 lignes 29 (ref_cas_limites_1, a corriger) : T1357 page de commande : aucune remise par ligne (line_level_discount_allocations parcourues avec titre et montant, ou prix d'origine barré) ; aucune… ; T1417 lignes 24 (ref_cas_limites_3, a corriger) : T1417 la ligne de commande n'affiche pas le nom du plan d'abonnement : ajouter {% if line_item.selling_plan_allocation %}{{… ; T0029 lignes 21 (ref_exigences_du_theme_store_1, info) : T0029 page de commande client : les lignes (line_item in order.line_items) n'affichent jamais le plan de vente ; ajouter…. Même passage pour les points code-referentiel-ref-cas-limites-1, code-referentiel-ref-cas-limites-3, code-referentiel-ref-exigences-du-theme-store-1, code-referentiel-ref-francais-interface-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-customers-order.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-customers-order.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-register.liquid:51",
+      "commit": "b0b43ea",
+      "raison": "Point code-champs-obligatoires-annonces-required-aria-required-indicati du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-customers-register.liquid relevait alerte lignes 37, 49 (champs obligatoires annonces : required + aria-required + indication visible, alerte) : <input id=\"RegisterEmail\" required> : sans aria-required=\"true\" — liquid-theme-a11y : required + aria-required=\"true\" + indication visible ; L0473 lignes 11, 22 (ref_anglais_vocabulaire_du_commerce_3, a corriger) : L0473 champ « … » sans required ni « … » dans son libellé : marque-le « … » (clé de traduction), ou required et astérisque s'il est obligatoire — 15… ; L0963 lignes 8 (ref_consentement_et_droit_pays_anglophones_1, a corriger) : L0963 formulaire de création de compte sans lien vers la politique de confidentialité au point de collecte : ajouter dans son bloc <a href=\"{{… ; T0522 lignes 57 (ref_formulaires_et_listes_deroulantes_1, a corriger) : T0522 l'explication de l'astérisque vient après le premier champ étoilé (ligne 35) : place la phrase « * champs obligatoires » avant le formulaire ; T0532 lignes 17, 28, 40 (ref_formulaires_et_listes_deroulantes_2, a corriger) : T0532 customer[first_name] du {% form 'create_customer' %} ne réaffiche pas la saisie (form.first_name) : après une erreur, le champ revient vide ;… ; T1197 lignes 8 (ref_legal_et_confiance_2, a corriger) : T1197 formulaire de création de compte qui collecte des données sans information au moment de la collecte (RGPD art. 13) : il manque le lien vers la…. Même passage pour les points code-referentiel-ref-anglais-vocabulaire-du-commerce-3, code-referentiel-ref-consentement-et-droit-pays-anglophones-1, code-referentiel-ref-formulaires-et-listes-deroulantes-1, code-referentiel-ref-formulaires-et-listes-deroulantes-2, code-referentiel-ref-legal-et-confiance-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-customers-register.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-customers-register.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-customers-reset_password.liquid:20",
+      "commit": "b0b43ea",
+      "raison": "Point code-champs-obligatoires-annonces-required-aria-required-indicati du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-customers-reset_password.liquid relevait alerte lignes 16, 28 (champs obligatoires annonces : required + aria-required + indication visible, alerte) : <input id=\"ResetPassword\" required> : sans aria-required=\"true\" — liquid-theme-a11y : required + aria-required=\"true\" + indication visible ; T0522 lignes 36 (ref_formulaires_et_listes_deroulantes_1, a corriger) : T0522 l'explication de l'astérisque vient après le premier champ étoilé (ligne 14) : place la phrase « … » avant le formulaire — 2 endroits :…. Même passage pour les points code-referentiel-ref-formulaires-et-listes-deroulantes-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-customers-reset_password.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-customers-reset_password.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-francais-interface-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-list-collections.liquid:52",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-francais-interface-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-list-collections.liquid relevait L0236 lignes 52 (ref_francais_interface_3, a corriger) : L0236 état vide « … » sans action : la branche affiche le message seul, sans lien ni bouton ; ajouter une action (« … », « … », « … ») — 2 endroits :…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-list-collections.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-list-collections.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-password.liquid:70",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-formulaires-et-listes-deroulantes-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-password.liquid relevait T0533 lignes 63 (ref_formulaires_et_listes_deroulantes_1, bloque) : T0533 {% form 'storefront_password' %} n'affiche pas form.errors : un message fixe du thème remplace l'erreur que renvoie Shopify ; affiche {{… ; alerte lignes 50 (champs obligatoires annonces : required + aria-required + indication visible, alerte) : <input id=\"StorefrontPassword\" required> : sans aria-required=\"true\" ; label masqué : aucune indication visible de l obligation (le placeholder n en… ; T0340 lignes 62 (ref_accessibilite_2, a corriger) : T0340 attribut autofocus sur <p> : le focus saute au chargement, hors de l'ordre de lecture ; retirer l'attribut et, pour amener le focus sur un… ; L0237 lignes 49 (ref_francais_interface_3, info) : L0237 étiquette masquée (classe « … ») : à l'écran, le champ n'est nommé que par son placeholder, qui disparaît à la saisie ; rendre l'étiquette… ; L0472 lignes 49 (ref_anglais_vocabulaire_du_commerce_1, info) : L0472 le libellé du champ « … » est masqué (visually-hidden) : seul le placeholder le nomme à l'écran ; rendre le <label> visible et garder au… ; T1464 lignes 62 (ref_deroule_de_travail_qa_1, info) : T1464 attribut autofocus sur un message d'état : il déplace le focus au chargement, sans action de la personne, et le critère clavier en exige 0,…. Même passage pour les points code-champs-obligatoires-annonces-required-aria-required-indicati, code-referentiel-ref-accessibilite-2, code-referentiel-ref-francais-interface-3. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-password.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-password.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-ergonomie-e-commerce-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/main-search.liquid:29",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-ergonomie-e-commerce-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/main-search.liquid relevait L0848 lignes 86, 88 (ref_texte_juste_dans_le_fichier_faux_a_l_ecr_1, a corriger) : L0848 « … » sans second argument : Shopify ajoute « … » (trois points ASCII) ; écrire « … » (U+2026, collé au mot) ou couper en CSS (text-overflow:… ; T0643 lignes 29 (ref_ergonomie_e_commerce_1, a corriger) : T0643 la recherche ne porte par défaut que sur « … » (champ caché type) : la portée par défaut doit être tout le site (product,page,article, ou pas… ; T0652 lignes 102 (ref_ergonomie_e_commerce_1, a corriger) : T0652 page « aucun résultat » en cul-de-sac : il manque liens de collections, produits populaires ou recommandés, lien d'aide ou de contact ;… ; T1377 lignes 29 (ref_cas_limites_1, info) : T1377 la recherche n'interroge que « … » par défaut (champ caché type) : les articles et les pages ne sont jamais renvoyés ; mettre…. Même passage pour les points code-referentiel-ref-cas-limites-1, code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/main-search.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/main-search.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-mise-en-page-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/map.liquid:31",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-mise-en-page-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/map.liquid relevait T0788 lignes 195 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; T0963 lignes 38, 42 (ref_mise_en_page_1, a corriger) : T0963 order: 2 sur « … » : l'ordre affiché n'est plus celui du DOM ni de la tabulation (F1) ; réordonner le balisage (le Liquid peut rendre l'image…. Même passage pour les points code-referentiel-ref-performance-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/map.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/map.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-francais-obligations-legales-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/multi-column.liquid:648",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-francais-obligations-legales-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/multi-column.liquid relevait L0292 lignes 645 (ref_francais_obligations_legales_1, bloque) : L0292 allégation environnementale générique « Sustainable » dans un texte par défaut (presets.0.blocks.0.settings.title) : interdite sans preuve… ; L0243 lignes 627, 647, 655, 663 (ref_francais_interface_3, a corriger) : L0243 réglage « link_label » qui vaut par défaut « Learn more » : un intitulé de lien générique ne dit pas où il mène ; écrire la destination («… ; L0921 lignes 645 (ref_tics_d_ecriture_des_ia_1, a corriger) : L0921 allégation environnementale générique « … » sans bénéfice précis : dire le fait vérifiable (« … ») ou retirer (IA-18) — 5 endroits :… ; L0990 lignes 645, 662 (ref_consentement_et_droit_pays_anglophones_2, a corriger) : L0990 allégation environnementale « … » dans un texte par défaut (« … ») : le marchand devrait la prouver (Loi sur la concurrence, art. 74.01) ;… ; T0788 lignes 245 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (2 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; L0928 lignes 620 (ref_tics_d_ecriture_des_ia_2, info) : L0928 tiret cadratin « … » entouré d'espaces dans un texte anglais : l'anglais américain l'écrit collé (« … »), ou mieux une virgule ou deux phrases… ; et 1 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-consentement-et-droit-pays-anglophones-2, code-referentiel-ref-francais-interface-3, code-referentiel-ref-performance-2, code-referentiel-ref-referencement-2, code-referentiel-ref-tics-d-ecriture-des-ia-1, code-referentiel-ref-tics-d-ecriture-des-ia-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/multi-column.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/multi-column.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-champs-obligatoires-annonces-required-aria-required-indicati",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/newsletter.liquid:202",
+      "commit": "b0b43ea",
+      "raison": "Point code-champs-obligatoires-annonces-required-aria-required-indicati du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/newsletter.liquid relevait alerte lignes 174 (champs obligatoires annonces : required + aria-required + indication visible, alerte) : <input id=\"NewsletterEmail-{{ section.id }}\" required> : label masqué : aucune indication visible de l obligation (le placeholder n en tient pas… ; L0960 lignes 171 (ref_consentement_et_droit_pays_anglophones_1, a corriger) : L0960 texte par défaut du formulaire « customer » de sections/newsletter.liquid:171 sans mot du canal (email, newsletter) en anglais (« Stay in the… ; L0963 lignes 219 (ref_consentement_et_droit_pays_anglophones_1, a corriger) : L0963 formulaire d'inscription sans lien vers la politique de confidentialité au point de collecte (le texte d’information la nomme sans lien) :… ; T0340 lignes 193, 203 (ref_accessibilite_2, a corriger) : T0340 attribut autofocus sur <div> : le focus saute au chargement, hors de l'ordre de lecture ; retirer l'attribut et, pour amener le focus sur un… ; T0504 lignes 171 (ref_formulaires_et_listes_deroulantes_1, a corriger) : T0504 {% form 'customer' %} sans id : Shopify lui donne id=\"contact_form\", le même que tout autre formulaire contact ou customer de la page ; assigne… ; T0528 lignes 205 (ref_formulaires_et_listes_deroulantes_1, a corriger) : T0528 erreur affichée telle que Shopify la renvoie (« … ») dans un formulaire à champ e-mail ou mot de passe : le message ne dit ni le format attendu… ; et 8 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-accessibilite-2, code-referentiel-ref-consentement-et-droit-pays-anglophones-1, code-referentiel-ref-editeur-de-theme-1, code-referentiel-ref-formulaires-et-listes-deroulantes-1, code-referentiel-ref-francais-interface-3, code-referentiel-ref-mise-en-page-2, code-referentiel-ref-performance-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/newsletter.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/newsletter.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-finition-premium-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/predictive-search.liquid:43",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-finition-premium-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans sections/predictive-search.liquid : assets/theme.js:2503 T1237 (ref_finition_premium_2, a corriger : la recherche prédictive ne demandait pas resources[type]=query). Correction (b0b43ea) : groupe des suggestions de recherche (predictive_search.resources.queries) rendu en tête de la liste, chaque suggestion menant à la page de résultats. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans sections/predictive-search.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/quick-view-product.liquid:47",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-cas-limites-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans sections/quick-view-product.liquid : sections/quick-view.liquid:321 T1401 (ref_cas_limites_3, a corriger, champ de quantité sans quantity_rule), :321 T1297 (ref_finition_premium_3), :303 T1201 (ref_legal_et_confiance_1, mention taxes et expédition), :303 L1120 (ref_francais_belgique_et_suisse_1), :293 T0718 (ref_performance_1), :299 et :319 T0366/T0367 (ref_accessibilite_2). Correction (b0b43ea) : contenu de l'aperçu rapide rendu par Shopify (API de rendu de section, section quick-view-product) avec les mêmes blocs que la fiche : prix, règles de quantité, abonnements, mention des taxes et bouton d'ajout de la variante choisie. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans sections/quick-view-product.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/quick-view.liquid:188",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/quick-view.liquid relevait L1120 lignes 303 (ref_francais_belgique_et_suisse_1, a corriger) : L1120 mention des taxes réglée par cart.taxes_included, mais ce fichier ne lit jamais cart.duties_included : traiter aussi les droits de douane comme… ; T0366 lignes 319, 322 (ref_accessibilite_2, a corriger) : T0366 bouton +/− de quantité nommé sans le produit (« … ») : il ne dit pas de quel produit il change la quantité (dans un panier, tous les boutons… ; T0367 lignes 299 (ref_accessibilite_2, a corriger) : T0367 prix réécrit par le script au changement de variante ([data-quick-view-price]) sans région live ni annonce, et le thème n'annonce le prix nulle… ; T0718 lignes 293 (ref_performance_1, a corriger) : T0718 <img> sans src ni srcset, remplie par le script avec une seule URL : pose aussi srcset et sizes (ou clone une image rendue par image_tag) — 2… ; T0788 lignes 76 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (3 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; T1201 lignes 303 (ref_legal_et_confiance_1, a corriger) : T1201 mention des taxes et de l'expédition incomplète : aucun texte quand les prix sont hors taxes (« Taxes calculées au paiement ») ; aucune mention… ; et 8 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-boutons-taille-et-espacement-1, code-referentiel-ref-cas-limites-3, code-referentiel-ref-ergonomie-e-commerce-5, code-referentiel-ref-finition-premium-3, code-referentiel-ref-francais-belgique-et-suisse-1, code-referentiel-ref-legal-et-confiance-1, code-referentiel-ref-mise-en-page-1, code-referentiel-ref-mise-en-page-2…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/quick-view.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/quick-view.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/related-products.liquid:135",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-editeur-de-theme-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/related-products.liquid relevait T1171 lignes 135 (ref_editeur_de_theme_2, a corriger) : T1171 11 réglages sans header qui les découpe (heuristique de l'outil, niveau recommandé) : regrouper les réglages sous des header pour que le…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/related-products.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/related-products.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-grammaire-et-style-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/rich-text.liquid:303",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-grammaire-et-style-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/rich-text.liquid relevait L0391 lignes 303 (ref_anglais_grammaire_et_style_3, a corriger) : L0391 bouton « … » : article « … » après le verbe ; l'enlever (Shop collection, Start return) ou choisir un libellé sans article — 6 endroits :…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/rich-text.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/rich-text.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/tabs.liquid:326",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-texte-juste-dans-le-fichier-faux-a-l-ecr-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/tabs.liquid relevait L0852 lignes 326, 340, 350, 365 (ref_texte_juste_dans_le_fichier_faux_a_l_ecr_1, bloque) : L0852 « | escape » sur une valeur qui peut venir de « 'sections.tabs.tab_fallback' | t » (sections/tabs.liquid:326), déjà échappée par t : une… ; L0419 lignes 613 (ref_anglais_grammaire_et_style_4, a corriger) : L0419 titre « … » : « … » (écrire « … ») ; un titre est une seule phrase courte, sans point final, sans point-virgule, ni « … » ni « … » — 2 endroits… ; L0935 lignes 613 (ref_tics_d_ecriture_des_ia_1, a corriger) : L0935 esperluette « … » dans un texte : écrire « … » / « … » (Theme Store : « … ») (IA-32) — 2 endroits : sections/main-product.liquid:1025 [Shipping… ; L0366 lignes 613 (ref_anglais_grammaire_et_style_1, info) : L0366 esperluette dans un texte anglais (« … ») : écrire « … » (Theme Store : no ampersands ; seule une marque déposée la garde) — 2 endroits :… ; L0440 lignes 613 (ref_anglais_vocabulaire_du_commerce_1, info) : L0440 « … » dans « … » : écrire « … » (exigence du Theme Store ; les lecteurs d'écran lisent mal l'esperluette) (EN-ECO-14) — 2 endroits :…. Même passage pour les points code-referentiel-ref-anglais-grammaire-et-style-1, code-referentiel-ref-anglais-grammaire-et-style-4, code-referentiel-ref-tics-d-ecriture-des-ia-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/tabs.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/tabs.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/testimonials.liquid:268",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/testimonials.liquid relevait T0346 lignes 176, 240 (ref_accessibilite_2, bloque) : T0346 rangée à glisser (scroll-snap-type: x, testimonials__list--carousel) sans bouton précédent / suivant, points ni vignettes dans son composant :… ; L0153 lignes 416 (ref_francais_vocabulaire_du_commerce_1, a corriger) : L0153 avis de démonstration d'aspect réel (« Flawless quality and impeccable service. I recomm… », signé « Camille », note 5) : livré par défaut, il… ; L0289 lignes 416 (ref_francais_obligations_legales_1, a corriger) : L0289 avis fictif signé « … » livré comme un avis réel : marquer le contenu de démonstration comme exemple (« … », « … ») ou le laisser vide… ; L0920 lignes 410, 416, 422 (ref_tics_d_ecriture_des_ia_1, a corriger) : L0920 citation ou avis inventé « … » dans un bloc « … » qui s'installe : un texte qui semble venir d'une personne réelle ; mettre une consigne (« …… ; T1041 lignes 123, 129, 130 (ref_navigateurs_et_compatibilite_1, a corriger) : T1041 icône SVG peinte avec une couleur fixe (stroke: {{ card_muted }}) : en couleurs forcées (Contraste Windows) elle n'est pas ajustée et peut… ; L0971 lignes 416 (ref_consentement_et_droit_pays_anglophones_1, info) : L0971 « … » signe par défaut une citation réaliste (« … ») : faux témoignage si le marchand le publie tel quel ; mettre un texte d'instruction (« … »… ; et 2 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-consentement-et-droit-pays-anglophones-1, code-referentiel-ref-controle-qualite-de-la-langue-1, code-referentiel-ref-exigences-du-theme-store-2, code-referentiel-ref-francais-obligations-legales-1, code-referentiel-ref-francais-vocabulaire-du-commerce-1, code-referentiel-ref-navigateurs-et-compatibilite-1, code-referentiel-ref-tics-d-ecriture-des-ia-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/testimonials.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/testimonials.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-controle-qualite-de-la-langue-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/trust-badges.liquid:347",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-controle-qualite-de-la-langue-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/trust-badges.liquid relevait T1906 lignes 347 (ref_controle_qualite_de_la_langue_1, a corriger) : T1906 graphie britannique dans un texte anglais : « … » → « … » ; le Theme Store exige l'anglais américain — 3 endroits :… ; L0356 lignes 347 (ref_anglais_grammaire_et_style_1, info) : L0356 orthographe britannique dans un texte anglais : « … » → « … » ; le Theme Store exige l'anglais américain (Merriam-Webster) — 3 endroits :… ; L0434 lignes 347 (ref_anglais_vocabulaire_du_commerce_1, info) : L0434 forme britannique « … » dans la langue de base anglaise : écrire l'orthographe américaine (color, center, gray, canceled, organize, favorite)… ; L0545 lignes 347 (ref_formats_prix_dates_pluriels_3, info) : L0545 orthographe britannique dans un texte anglais de base (en-US) : « … » → « … » ; la forme britannique va dans en-GB.json — 3 endroits :… ; L0714 lignes 347 (ref_outils_de_controle_de_la_langue_1, info) : L0714 graphie britannique dans « … » : « … » → « … » ; le Theme Store exige l'anglais américain (« … ») — 3 endroits : sections/comparison.liquid:606… ; L0792 lignes 347 (ref_anglais_royaume_uni_canada_australie_1, info) : L0792 « … » → « … » : graphie britannique dans un texte anglais de base, qui suit l'orthographe américaine — 3 endroits :… ; et 2 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-anglais-grammaire-et-style-1, code-referentiel-ref-outils-de-controle-de-la-langue-1, code-referentiel-ref-tics-d-ecriture-des-ia-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans sections/trust-badges.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/trust-badges.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/video-banner.liquid:587",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-legal-et-confiance-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : sections/video-banner.liquid relevait T1183 lignes 728 (ref_legal_et_confiance_1, bloque) : T1183 lecteur tiers chargé automatiquement sans marketingAllowed() : passer par l'API Customer Privacy avant tout chargement facultatif ; L0391 lignes 761 (ref_anglais_grammaire_et_style_3, a corriger) : L0391 bouton « … » : article « … » après le verbe ; l'enlever (Shop collection, Start return) ou choisir un libellé sans article — 6 endroits :… ; T0117 lignes 779 (ref_exigences_du_theme_store_3, a corriger) : T0117 réglage video_url « video_url » sans default ni valeur de preset : la section ajoutée ne montre aucune vidéo ; donner un ID YouTube par défaut… ; T0771 lignes 493, 541 (ref_performance_1, a corriger) : T0771 l'image d'ouverture passe en lazy pour section.index = 3 : l'image LCP ne doit jamais être différée ; garde-la eager jusqu'à la 3e section et… ; T0788 lignes 305 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (4 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media… ; T1021 lignes 176, 390 (ref_navigateurs_et_compatibilite_1, a corriger) : T1021 min-height en vh seul ({{ section.settings.height }}vh) : sur mobile, vh ignore les barres d'outils (iOS) et le bas passe sous la barre ;… ; et 9 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-anglais-grammaire-et-style-3, code-referentiel-ref-editeur-de-theme-2, code-referentiel-ref-editeur-de-theme-3, code-referentiel-ref-exigences-du-theme-store-3, code-referentiel-ref-mise-en-page-2, code-referentiel-ref-navigateurs-et-compatibilite-1, code-referentiel-ref-performance-1, code-referentiel-ref-performance-2. Correction (b0b43ea, puis 2b6b384, 45b807a, 11617b9 et 82b5015 pour les défauts de la mesure entière sur la bannière vidéo) : le code de ces relevés réécrit à la source dans sections/video-banner.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans sections/video-banner.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "sections/wishlist.liquid:136",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-vocabulaire-du-commerce-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans sections/wishlist.liquid : assets/theme.js:604 L0470 (ref_anglais_vocabulaire_du_commerce_3, a corriger : window.confirm() pour vider la liste d'envies, boutons « OK / Cancel » qui ne nomment pas le résultat). Correction (b0b43ea) : dialogue du thème (<dialog>) dont la question nomme la liste et dont les boutons disent l'action (« Clear » / « Keep »). Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans sections/wishlist.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/address-fields.liquid:73",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-formulaires-et-listes-deroulantes-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/address-fields.liquid relevait T0503 lignes 60 (ref_formulaires_et_listes_deroulantes_1, bloque) : T0503 case {{ form.set_as_default_checkbox }} (Shopify lui donne id=\"address_default_address_{{ form.id }}\") sans <label for> égal : un label qui… ; L0473 lignes 13, 18, 23, 28, 33 (ref_anglais_vocabulaire_du_commerce_3, a corriger) : L0473 champ « … » sans required ni « … » dans son libellé : marque-le « … » (clé de traduction), ou required et astérisque s'il est obligatoire — 15… ; T0532 lignes 44 (ref_formulaires_et_listes_deroulantes_2, a corriger) : T0532 address[country] du {% form 'customer_address' %} ne réaffiche pas la saisie (form.country) : après une erreur, le champ revient vide ; poser… ; T0523 lignes 13 (ref_formulaires_et_listes_deroulantes_3, info) : T0523 formulaire « customer_address » de 9 champs : 9 sans marque « obligatoire » ni « facultatif » (address[first_name], address[last_name],…. Même passage pour les points code-referentiel-ref-anglais-vocabulaire-du-commerce-3, code-referentiel-ref-formulaires-et-listes-deroulantes-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/address-fields.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/address-fields.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-langues-vue-shopify-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/cart-item-price.liquid:50",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-langues-vue-shopify-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/cart-item-price.liquid relevait T0435 lignes 50 (ref_langues_vue_shopify_1, a corriger) : T0435 séparateur du prix unitaire écrit en dur (« … », « … ») : il n'est ni traduit ni lu correctement par les aides techniques ; passer le… ; L0460 lignes 50 (ref_anglais_vocabulaire_du_commerce_1, info) : L0460 prix unitaire : barre entourée d'espaces (« … ») ; barre lue « … » : pas de « … » accessible (barre en aria-hidden et clé « … » masquée) ;…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/cart-item-price.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/cart-item-price.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-lignes-de-panier-composees-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/cart-line-details.liquid:20",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-lignes-de-panier-composees-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/cart-line-details.liquid : sections/main-cart-items.liquid:284, 285 T1834 (ligne enfant sans test de item.parent_relationship), T1837 (nom accessible sans le produit parent), :307 et :341 T1845 (retrait sans item.instructions.can_remove), tous ref_lignes_de_panier_composees_1, a corriger. Correction (b0b43ea) : détails communs à la page panier et au tiroir : options par options_with_values (nom et valeur), plan d'abonnement, composants d'un lot et produit parent d'une ligne enfant. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/cart-line-details.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-francais-belgique-et-suisse-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/cart-taxes-note.liquid:10",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-francais-belgique-et-suisse-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/cart-taxes-note.liquid relevait L1120 lignes 10 (ref_francais_belgique_et_suisse_1, a corriger) : L1120 mention des taxes réglée par cart.taxes_included, mais ce fichier ne lit jamais cart.duties_included : traiter aussi les droits de douane comme…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/cart-taxes-note.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/cart-taxes-note.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-exigences-du-theme-store-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/css-variables.liquid:108",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-exigences-du-theme-store-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/css-variables.liquid : config/settings_schema.json:680 T0119 (ref_exigences_du_theme_store_3, a corriger : fond des champs sans couleur de texte, réglage input_text ajouté) ; layout/theme.liquid:6 T1047 (ref_navigateurs_et_compatibilite_2 : color-scheme absent de :root et des schémas) ; config/settings_schema.json:520 T0200 (ref_architecture_du_theme_2 : réglage custom_css réservé à la plateforme). Correction (b0b43ea) : encre des champs lue dans settings.input_text, color-scheme posé sur :root et sur chaque schéma (dark pour un fond sombre), sortie du réglage custom_css retirée. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/css-variables.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/embed-tiers.liquid:26",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-legal-et-confiance-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/embed-tiers.liquid : sections/main-product.liquid:494 T1183 (ref_legal_et_confiance_1, bloque : lecteur tiers sans API Customer Privacy) et T1190 (chargé avec la page) ; sections/video-banner.liquid:728 T1183 (bloque) et T1190, :563 T1190 (aperçu sans fournisseur ni finalité). Correction (b0b43ea) : lecteur YouTube ou Vimeo posé seulement au clic sur un aperçu qui nomme le fournisseur, la finalité et sa politique, ou après le consentement marketing (marketingAllowed()). Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/embed-tiers.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/facet-filters.liquid:161",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/facet-filters.liquid : assets/theme.js:2350 et 2352 T0356 (ref_accessibilite_2, bloque : une case de filtre cochée rechargeait la page sans validation, F36/F37) ; locales/en.default.json:54 L0477 (ref_anglais_vocabulaire_du_commerce_3, info : fragment general.punctuation.colon recollé pour la plage de prix). Correction (b0b43ea) : bouton « Appliquer les filtres » visible avec ou sans JavaScript, et plage de prix active dite par une seule clé traduite avec variables. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/facet-filters.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-accessibilite-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/facet-sort.liquid:73",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-accessibilite-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/facet-sort.liquid : assets/theme.js:2357 et 2361 T0356 (ref_accessibilite_2, bloque : changer le tri rechargeait la page sans validation, F36/F37). Correction (b0b43ea) : le tri s'applique par un bouton visible, avec ou sans JavaScript. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/facet-sort.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-performance-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/market-banner.liquid:71",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-performance-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/market-banner.liquid relevait T0788 lignes 71 (ref_performance_2, a corriger) : T0788 règle :hover hors de @media (hover: hover) (1 dans ce fichier) : sur écran tactile le survol reste collé ; mettre les survols sous @media…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/market-banner.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/market-banner.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/pickup-availability.liquid:20",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-cas-limites-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/pickup-availability.liquid relevait T1234 lignes 20 (ref_finition_premium_1, a corriger) : T1234 store_availabilities lu sans filtre pick_up_enabled : les lieux sans retrait s'affichent et le bloc reste visible quand aucun lieu n'a le… ; T1337 lignes 20 (ref_cas_limites_1, a corriger) : T1337 store_availabilities lu sans filtre pick_up_enabled : un lieu sans retrait peut être affiché comme point de retrait ; filtrer avec where:…. Même passage pour les points code-referentiel-ref-finition-premium-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/pickup-availability.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/pickup-availability.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/price.liquid:28",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-vocabulaire-du-commerce-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/price.liquid relevait L0011 lignes 55 (ref_francais_typographie_1, a corriger) : L0011 pourcentage écrit en dur « … » (% collé au nombre) : la page en français l'affiche ainsi ; passer par une traduction avec variable (fr « … »… ; L0459 lignes 28, 54, 55 (ref_anglais_vocabulaire_du_commerce_2, a corriger) : L0459 la réduction affichée vient du compare-at price, mais la documentation ne dit pas aux marchands de l'UE d'y saisir le prix le plus bas des 30… ; L0508 lignes 55 (ref_formats_prix_dates_pluriels_1, a corriger) : L0508 % écrit en dur après une sortie Liquid, hors d'une chaîne t : l'anglais veut « … », le français « … » (insécable) ; mettre le % dans la… ; T0435 lignes 72 (ref_langues_vue_shopify_1, a corriger) : T0435 séparateur du prix unitaire écrit en dur (« … », « … ») : il n'est ni traduit ni lu correctement par les aides techniques ; passer le… ; T1360 lignes 51 (ref_cas_limites_2, a corriger) : T1360 prix barré (compare_at_price) sans mention du prix antérieur (le plus bas des 30 derniers jours, directive Omnibus) : aucun réglage, bloc ni… ; L0460 lignes 72 (ref_anglais_vocabulaire_du_commerce_1, info) : L0460 prix unitaire : barre entourée d'espaces (« … ») ; barre lue « … » : pas de « … » accessible (barre en aria-hidden et clé « … » masquée) ;… ; et 1 autre(s) relevé(s) de niveau info. Même passage pour les points code-referentiel-ref-cas-limites-2, code-referentiel-ref-formats-prix-dates-pluriels-1, code-referentiel-ref-francais-typographie-1, code-referentiel-ref-langues-vue-shopify-1, code-referentiel-ref-langues-vue-shopify-2. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/price.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/price.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-legal-et-confiance-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/privacy-notice.liquid:23",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-legal-et-confiance-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/privacy-notice.liquid : sections/main-article.liquid:94, sections/main-contact.liquid:187 et sections/main-customers-register.liquid:8 T1197 (ref_legal_et_confiance_2, a corriger : formulaire qui collecte des données sans information au moment de la collecte, RGPD art. 13). Correction (b0b43ea) : information au point de collecte (finalité et lien vers la politique de confidentialité), rendue par les formulaires de commentaire, de contact et de création de compte. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/privacy-notice.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/product-buy-buttons.liquid:25",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-cas-limites-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/product-buy-buttons.liquid : sections/main-product.liquid:597 T1408 (ref_cas_limites_1, bloque : formulaire produit sans champ selling_plan), T1409 (ref_cas_limites_3 : requires_selling_plan non testé), T1118 (ref_editeur_de_theme_1 : boutons d'achat pas en bloc) ; :801, 808, 817 T1363 (ref_cas_limites_2 : nom, message et date de la carte cadeau sans maxlength, compteur ni bornes). Correction (b0b43ea) : formulaire d'achat en bloc (fiche et aperçu rapide) avec le choix du plan d'abonnement, les champs de carte cadeau bornés (maxlength 255 et 200, date entre aujourd'hui et +90 jours) et le bouton d'ajout. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/product-buy-buttons.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/product-card.liquid:188",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-anglais-vocabulaire-du-commerce-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : snippets/product-card.liquid relevait L0459 lignes 188, 189 (ref_anglais_vocabulaire_du_commerce_2, a corriger) : L0459 la réduction affichée vient du compare-at price, mais la documentation ne dit pas aux marchands de l'UE d'y saisir le prix le plus bas des 30… ; T1409 lignes 222 (ref_cas_limites_3, a corriger) : T1409 ajout rapide d'une variante sans plan d'abonnement et sans test de product.requires_selling_plan : écarter de l'ajout rapide les produits…. Même passage pour les points code-referentiel-ref-cas-limites-3. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans snippets/product-card.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans snippets/product-card.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/product-info-bloc.liquid:41",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-architecture-du-theme-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/product-info-bloc.liquid : sections/main-product.liquid:1013, 554, 550 T0291 (ref_architecture_du_theme_2, a corriger : ni bloc titre, ni bloc prix, ni bloc vendeur) ; :554, 562 T1118 (ref_editeur_de_theme_1) ; :564 T1353 et T1360 (ref_cas_limites_2 : prix barré sans libellé masqué ni prix antérieur Omnibus) ; :586 T1201 (ref_legal_et_confiance_1 : mention des taxes incomplète). Correction (b0b43ea) : chaque élément de la colonne produit (vendeur, titre, prix avec libellés masqués et prix antérieur, sélecteur, quantité, boutons, description) rendu par son bloc, même marquage pour la fiche et l'aperçu rapide. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/product-info-bloc.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-3",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/product-quantity.liquid:37",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-cas-limites-3 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/product-quantity.liquid : sections/main-product.liquid:743 T1401 (ref_cas_limites_3, a corriger : champ de quantité sans quantity_rule) et T1297 (ref_finition_premium_3 : min=\"1\" en dur, ni max ni step). Correction (b0b43ea) : champ de quantité borné par variant.quantity_rule (min, max, increment) et règles dites au client. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/product-quantity.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/product-selling-plans.liquid:22",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-cas-limites-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/product-selling-plans.liquid : sections/main-product.liquid:597 T1408 (ref_cas_limites_1, bloque : un produit à abonnement ne transmettait aucun plan) et T1409 (ref_cas_limites_3, a corriger : produit réservé à l'abonnement envoyé en achat unique). Correction (b0b43ea) : choix du plan d'abonnement (achat unique masqué si requires_selling_plan) avec le prix de chaque plan, dans le formulaire produit. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/product-selling-plans.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "snippets/product-variant-picker.liquid:38",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-editeur-de-theme-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans snippets/product-variant-picker.liquid : sections/main-product.liquid T1118 (ref_editeur_de_theme_1, a corriger : sélecteur de variante pas en bloc) ; :389 L0590 (ref_traduction_technique_shopify_2 : nom d'option comparé à « couleur,color,colour,… » écrit en dur) ; :922 T1339 (ref_cas_limites_2, info : seules les 250 premières variantes). Correction (b0b43ea) : sélecteur de variante en bloc, construit sur product.options_with_values, options en nuancier lues dans le réglage « Swatch option names » et variante redemandée au serveur par option_values. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans snippets/product-variant-picker.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-cas-limites-2",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "templates/gift_card.liquid:110",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-cas-limites-2 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : templates/gift_card.liquid relevait L1214 lignes 4 (ref_textes_caches_alt_aria_meta_1, a corriger) : L1214 og:locale absent du <head> de templates/gift_card.liquid : sans lui, toute page (/fr comprise) est déclarée en_US ; ajouter <meta… ; T0775 lignes 9, 10 (ref_performance_2, a corriger) : T0775 feuille CSS (stylesheet_tag) après {{ content_for_header }} : ressource critique, à placer avant, avec meta charset, viewport, title, polices… ; T1368 lignes 92 (ref_cas_limites_2, a corriger) : T1368 aucune mention d'état pour une carte désactivée (enabled == false) et carte expirée (expired) : une telle carte s'affiche comme valable ;…. Même passage pour les points code-referentiel-ref-performance-2, code-referentiel-ref-textes-caches-alt-aria-meta-1. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans templates/gift_card.liquid. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans templates/gift_card.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "templates/index.json:26",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-architecture-du-theme-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : templates/index.json relevait T0201 lignes 27 (ref_architecture_du_theme_1, a corriger) : T0201 réglage collection « collection » (section featured_collection) livré avec frontpage : une ressource de la boutique de démo, absente d'une…. Correction (b0b43ea) : le code de ces relevés réécrit à la source dans templates/index.json. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans templates/index.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-architecture-du-theme-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "templates/product.card.liquid:1",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-architecture-du-theme-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction) : templates/product.card.liquid relevait T0011 lignes 1 (ref_exigences_du_theme_store_1, a corriger) : T0011 gabarit en Liquid hors des exceptions (gift_card, customers/*, robots.txt) : le Theme Store exige des gabarits JSON à sections ; passer en… ; T0199 lignes 1 (ref_architecture_du_theme_1, a corriger) : T0199 gabarit en Liquid : hors gift_card, customers/*, checkout et robots.txt, Shopify veut des gabarits JSON (sections déplaçables par le marchand)… ; T1119 lignes 1 (ref_editeur_de_theme_1, a corriger) : T1119 gabarit en Liquid hors des exceptions (comptes clients, carte cadeau) : le passer en JSON (sections), ou servir la vue par une section rendue… ; T1222 lignes 1 (ref_finition_premium_1, a corriger) : T1222 gabarit écrit en Liquid : aucune section modifiable dans l'éditeur ; réécris-le en JSON avec une section principale (seul gift_card.liquid… ; T0283 lignes 1 (ref_architecture_du_theme_3, info) : T0283 product-card > price > money : 3 niveaux de render imbriqués, au-delà de 2 (seuil du projet ; Shopify y voit un signe à revoir dès 3 niveaux) ;…. Même passage pour les points code-referentiel-ref-editeur-de-theme-1, code-referentiel-ref-exigences-du-theme-store-1, code-referentiel-ref-finition-premium-1. Correction (b0b43ea) : gabarit alternatif supprimé, la carte rendue par la section product-card-view. Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans templates/product.card.liquid ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
+    },
+    {
+      "id": "code-referentiel-ref-editeur-de-theme-1",
+      "version": "1.10.0",
+      "etat": "corrige",
+      "ou": "templates/product.json:6",
+      "commit": "b0b43ea",
+      "raison": "Point code-referentiel-ref-editeur-de-theme-1 du contrôle du code complet 1.9.11 (verifier-theme.py --referentiel-complet, avant correction), code déplacé ou réécrit dans templates/product.json : sections/main-product.liquid:554, 562, 597, 602, 741, 850 T1118 (ref_editeur_de_theme_1) et :1013, 554, 550 T0291 (ref_architecture_du_theme_2) : éléments de la fiche codés en dur, aucun bloc à réordonner. Correction (b0b43ea) : le gabarit produit livré reçoit les blocs de la fiche dans l'ordre par défaut (vendeur, titre, prix, sélecteur, quantité, boutons, description). Après : même contrôle complet au commit 2533bb1 (27/11/2026), « 0 ECHEC, 0 ALERTE », et plus aucun de ces relevés dans les fichiers d'origine ni dans templates/product.json ; mesure entière non-regression.py 1.9.11-82b5015-essai-195172106566 sur le thème d'essai 195172106566 (39 étapes, 11 pages, EN et FR, 1440, 390, 320, 200 % et 400 %) : complète, 0 défaut absolu, 0 régression."
     }
   ]
 }
