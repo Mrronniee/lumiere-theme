@@ -3106,6 +3106,17 @@ textarea {
   text-decoration: underline;
 }
 
+/* Lien pris dans une phrase a l'encre du texte : le contour sombre de l'anneau
+   commun touchait a gauche le mot precedent, aussi sombre que lui (1,0:1 et
+   1,7:1, mesure entiere de 12bb630, contact et article en 1440 et 200 %). Deux
+   tons fixes en ombres pleines (WCAG C40) : le blanc detache le lien du texte,
+   le #1a1a1a tranche sur le fond. Contour transparent pour les couleurs forcees. */
+.form__privacy a:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1a1a1a;
+}
+
 /* Recherche sans resultat : des suites au lieu d'un cul-de-sac. */
 .search-page__suggestions {
   display: flex;
