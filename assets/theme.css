@@ -698,6 +698,14 @@ ul, ol {
   z-index: 2;
 }
 
+/* La pastille s'arrete avant le bouton liste d'envies, pose a l'autre coin du
+   meme bord (40 px, a 1rem du bord) : en francais, « En promotion » courait
+   sous le bouton, au fond blanc, et la fin du texte tombait a 1,05:1 (mesure
+   1.10.0, collection en 390, 320 et 400 %). Elle passe a la ligne a la place. */
+.product-card__media:has(.wishlist-btn--card) .product-card__badge {
+  max-width: calc(100% - 2rem - 40px - 0.5rem);
+}
+
 .product-card__badge--sale {
   background: var(--color-sale);
   /* #fff en dur tombait a 2,47:1 (fond teinte) et 3,73:1 (fond sombre) depuis que
@@ -2014,7 +2022,10 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: var(--color-text-light);
+  /* Encre du texte : --color-text-light vise 4,6:1 sur le fond CSS, et le fond
+     reel sous la ligne, a peine plus sombre, la faisait passer a 4,33:1 (mesure
+     1.10.0, fiche produit en 320). Une description se lit a pleine encre. */
+  color: var(--color-text);
 }
 
 .product-details__content p { margin-bottom: 0.75rem; }
@@ -2736,7 +2747,10 @@ textarea {
 .pickup-availability__store-state,
 .pickup-availability__store-address {
   margin: 0.25rem 0 0;
-  color: var(--color-text-light);
+  /* Encre du texte : a 13 px, --color-text-light (4,6:1 sur le fond CSS)
+     tombait a 4,29:1 sur le fond reel du bloc (mesure 1.10.0, fiche produit
+     en 200 % et 400 %, anglais et francais). */
+  color: var(--color-text);
   font-size: 0.8125rem;
 }
 
@@ -2919,13 +2933,19 @@ textarea {
   box-shadow: none;
 }
 
+/* Les memes trois bandes (blanc 2 px au bord, #1a1a1a 3 px, blanc 2 px), mais
+   en ombres pleines tournees vers l'exterieur depuis une boite posee a 7 px du
+   bord : le rendu ne change pas, et l'anneau se lit comme un anneau en deux tons
+   (WCAG C40). En ombres interieures, le cote bas se jugeait au pixel, bande
+   blanche contre la page blanche : 1,05:1 (mesure 1.10.0, fiche produit en
+   1440, 390 et 320). */
 .product-gallery__slide:focus-visible::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 7px;
   z-index: 3;
   pointer-events: none;
-  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px #1a1a1a, inset 0 0 0 7px #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px #1a1a1a, 0 0 0 7px #fff;
 }
 
 :is(.product-gallery__slide, .video-banner__media-wrap) video:focus-visible {
@@ -2936,10 +2956,10 @@ textarea {
 :is(.product-gallery__slide, .video-banner__media-wrap):has(video:focus-visible)::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 7px;
   z-index: 3;
   pointer-events: none;
-  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px #1a1a1a, inset 0 0 0 7px #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px #1a1a1a, 0 0 0 7px #fff;
 }
 
 /* ===== DIALOGUE DE CONFIRMATION =====
@@ -3073,7 +3093,10 @@ textarea {
 .form__privacy {
   margin: 0.75rem 0;
   font-size: 0.8125rem;
-  color: var(--color-text-light);
+  /* Encre du texte, comme la note des champs obligatoires (1.9.11) : a 13 px,
+     --color-text-light tombait a 4,14:1 sur le formulaire de contact et a
+     4,48:1 sous les commentaires (mesure 1.10.0, 400 %, anglais et francais). */
+  color: var(--color-text);
 }
 
 .form__privacy a {

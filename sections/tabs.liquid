@@ -75,6 +75,15 @@
     margin-bottom: var(--spacing-xs);
   }
 
+  /* A 12 px, l'accent seul (4,99:1 sur le fond CSS) tombait a 4,46:1 sur le
+     fond reel de la section (mesure 1.10.0, page des sections en 400 %) :
+     l'accent garde sa teinte, assombri par l'encre du texte. */
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .tabs__pretitle {
+      color: color-mix(in srgb, var(--color-accent-text) 70%, var(--color-text));
+    }
+  }
+
   .tabs__title {
     font-family: var(--font-heading);
     font-size: clamp(1.75rem, 3vw, 2.75rem);

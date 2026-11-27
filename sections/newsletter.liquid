@@ -162,6 +162,11 @@
   @media screen and (max-width: 749px) {
     .newsletter__form {
       flex-direction: column;
+      /* Une seule colonne, sans retour a la ligne : en colonne, flex-wrap: wrap
+         (pose pour le libelle visible en ligne) donnait a la colonne la largeur
+         naturelle du champ, 298 px dans un ecran de 320, au lieu de la borner au
+         formulaire : le champ sortait de 2 px (mesure 1.10.0, accueil en 320). */
+      flex-wrap: nowrap;
       /* En colonne, le champ se retrouve juste au-dessus du bouton, dont le fond
          est --color-primary. Avec le gap de --spacing-xs (8 px), l'anneau de
          focus du champ (2 px d'ombre + 2 px de contour) et le pixel de controle
