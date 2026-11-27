@@ -58,7 +58,14 @@
     assign seconds_display = seconds | prepend: '0'
   endif
 
-  assign summary_now = 'sections.countdown.summary' | t: days: days, hours: hours, minutes: minutes
+  comment
+    Chaque nombre a ses formes de pluriel (one, other, many en francais) :
+    « 1 jour », « 2 jours ». La phrase les assemble par une seule cle.
+  endcomment
+  assign summary_days = 'sections.countdown.days_count' | t: count: days
+  assign summary_hours = 'sections.countdown.hours_count' | t: count: hours
+  assign summary_minutes = 'sections.countdown.minutes_count' | t: count: minutes
+  assign summary_now = 'sections.countdown.summary' | t: days: summary_days, hours: summary_hours, minutes: summary_minutes
   assign summary_template = 'sections.countdown.summary' | t: days: '%D', hours: '%H', minutes: '%M'
 
   assign expired_announcement = section.settings.expired_message | strip
@@ -73,7 +80,7 @@
     mais reste visible dans l'editeur pour rester modifiable.
   endcomment
   assign render_section = true
-  if is_expired and section.settings.hide_when_expired
+  if is_expired and section.settings.show_when_expired == false
     unless request.design_mode
       assign render_section = false
     endunless
@@ -279,7 +286,7 @@
     id="Countdown-{{ section.id }}"
     data-countdown="{{ section.id }}"
     data-target="{{ target_ts }}"
-    data-hide-expired="{% if section.settings.hide_when_expired %}true{% else %}false{% endif %}"
+    data-hide-expired="{% if section.settings.show_when_expired %}false{% else %}true{% endif %}"
     data-design-mode="{% if request.design_mode %}true{% else %}false{% endif %}"
     role="region"
     aria-label="{{ region_label }}"
@@ -329,8 +336,14 @@
       <p
         class="visually-hidden"
         data-countdown-summary
-        data-template="{{ summary_template | escape }}"
-        data-expired-text="{{ expired_announcement | escape }}"
+        data-template="{{ summary_template | escape_once }}"
+        data-days-one="{{ 'sections.countdown.days_count.one' | t: count: '[count]' }}"
+        data-days-other="{{ 'sections.countdown.days_count.other' | t: count: '[count]' }}"
+        data-hours-one="{{ 'sections.countdown.hours_count.one' | t: count: '[count]' }}"
+        data-hours-other="{{ 'sections.countdown.hours_count.other' | t: count: '[count]' }}"
+        data-minutes-one="{{ 'sections.countdown.minutes_count.one' | t: count: '[count]' }}"
+        data-minutes-other="{{ 'sections.countdown.minutes_count.other' | t: count: '[count]' }}"
+        data-expired-text="{{ expired_announcement | escape_once }}"
         aria-live="polite"
       >
         {%- if is_expired -%}
@@ -345,7 +358,7 @@
         theme : a zero, le compte a rebours dit qu'il est termine.
       {%- endcomment -%}
       <p class="countdown__expired" data-countdown-expired {% unless is_expired %}hidden{% endunless %}>
-        {{- expired_announcement | escape -}}
+        {{- expired_announcement | escape_once -}}
       </p>
 
       {%- if has_target == false and request.design_mode -%}
@@ -424,15 +437,28 @@
           element.classList.add('countdown__value--tick');
         }
 
+        /* Forme de pluriel choisie par la langue de la page (Intl.PluralRules),
+           jamais par une regle ecrite a la main. */
+        function plural(unit, n) {
+          var forme = 'other';
+          try {
+            forme = new Intl.PluralRules(document.documentElement.lang || 'en').select(n);
+          } catch (err) {
+            forme = 'other';
+          }
+          var tpl = summaryEl.getAttribute('data-' + unit + '-' + forme) || summaryEl.getAttribute('data-' + unit + '-other') || '';
+          return tpl.split('[count]').join(n);
+        }
+
         function updateSummary(days, hours, minutes) {
           if (!summaryEl || !summaryTemplate) return;
           summaryEl.textContent = summaryTemplate
             .split('%D')
-            .join(days)
+            .join(plural('days', days))
             .split('%H')
-            .join(hours)
+            .join(plural('hours', hours))
             .split('%M')
-            .join(minutes);
+            .join(plural('minutes', minutes));
         }
 
         function stop() {
@@ -491,9 +517,18 @@
           interval = setInterval(tick, 1000);
         }
 
-        document.addEventListener('shopify:section:unload', function (event) {
-          if (event.detail && event.detail.sectionId === sectionId) stop();
-        });
+        /* Ecouteur retire avec la section (signal), jamais empile. */
+        var unloadController = new AbortController();
+        document.addEventListener(
+          'shopify:section:unload',
+          function (event) {
+            if (event.detail && event.detail.sectionId === sectionId) {
+              stop();
+              unloadController.abort();
+            }
+          },
+          { signal: unloadController.signal }
+        );
       })();
     </script>
   {%- endif -%}
@@ -548,7 +583,7 @@
       "type": "text",
       "id": "button_label",
       "label": "t:sections.countdown.settings.button_label.label",
-      "default": "See the selection"
+      "default": "Shop sale items"
     },
     {
       "type": "url",
@@ -568,10 +603,10 @@
     },
     {
       "type": "checkbox",
-      "id": "hide_when_expired",
-      "label": "t:sections.countdown.settings.hide_when_expired.label",
-      "info": "t:sections.countdown.settings.hide_when_expired.info",
-      "default": false
+      "id": "show_when_expired",
+      "label": "t:sections.countdown.settings.show_when_expired.label",
+      "info": "t:sections.countdown.settings.show_when_expired.info",
+      "default": true
     },
     {
       "type": "header",

@@ -1,0 +1,88 @@
+{
+  "exceptions": [
+    {
+      "id": "T1503",
+      "fichier": "templates/page.toutes-sections.json",
+      "ligne": 246,
+      "extrait": "\"text\": \"Add a review a customer shared with you\"",
+      "raison": "Gabarit de démo (exclu du zip par paquet.py, porté par la page lumiere-all-sections) : un avis client inventé y est interdit par L0920, L0289 et L0153 (directive 2005/29, annexe I, 23 ter et 23 quater), qui demandent une consigne à la place ; T1503 demande au contraire un texte réaliste. La consigne est le seul contenu licite pour un avis."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/page.toutes-sections.json",
+      "ligne": 247,
+      "extrait": "\"author\": \"Customer name\"",
+      "raison": "Gabarit de démo (exclu du zip par paquet.py, porté par la page lumiere-all-sections) : un avis client inventé y est interdit par L0920, L0289 et L0153 (directive 2005/29, annexe I, 23 ter et 23 quater), qui demandent une consigne à la place ; T1503 demande au contraire un texte réaliste. La consigne est le seul contenu licite pour un avis."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/page.toutes-sections.json",
+      "ligne": 255,
+      "extrait": "\"text\": \"Add a review a customer shared with you\"",
+      "raison": "Gabarit de démo (exclu du zip par paquet.py, porté par la page lumiere-all-sections) : un avis client inventé y est interdit par L0920, L0289 et L0153 (directive 2005/29, annexe I, 23 ter et 23 quater), qui demandent une consigne à la place ; T1503 demande au contraire un texte réaliste. La consigne est le seul contenu licite pour un avis."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/page.toutes-sections.json",
+      "ligne": 256,
+      "extrait": "\"author\": \"Customer name\"",
+      "raison": "Gabarit de démo (exclu du zip par paquet.py, porté par la page lumiere-all-sections) : un avis client inventé y est interdit par L0920, L0289 et L0153 (directive 2005/29, annexe I, 23 ter et 23 quater), qui demandent une consigne à la place ; T1503 demande au contraire un texte réaliste. La consigne est le seul contenu licite pour un avis."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/page.toutes-sections.json",
+      "ligne": 264,
+      "extrait": "\"text\": \"Add a review a customer shared with you\"",
+      "raison": "Gabarit de démo (exclu du zip par paquet.py, porté par la page lumiere-all-sections) : un avis client inventé y est interdit par L0920, L0289 et L0153 (directive 2005/29, annexe I, 23 ter et 23 quater), qui demandent une consigne à la place ; T1503 demande au contraire un texte réaliste. La consigne est le seul contenu licite pour un avis."
+    },
+    {
+      "id": "T1503",
+      "fichier": "templates/page.toutes-sections.json",
+      "ligne": 265,
+      "extrait": "\"author\": \"Customer name\"",
+      "raison": "Gabarit de démo (exclu du zip par paquet.py, porté par la page lumiere-all-sections) : un avis client inventé y est interdit par L0920, L0289 et L0153 (directive 2005/29, annexe I, 23 ter et 23 quater), qui demandent une consigne à la place ; T1503 demande au contraire un texte réaliste. La consigne est le seul contenu licite pour un avis."
+    },
+    {
+      "id": "T0454",
+      "fichier": "sections/image-with-text.liquid",
+      "ligne": 279,
+      "extrait": "{{ bloc_media }}",
+      "raison": "Faux positif : bloc_media est un bloc HTML capturé (image et attributs) ; le seul nombre décimal qu'il contient est le facteur du calc() de l'attribut sizes, lu par le navigateur et jamais affiché au client ; une virgule le casserait."
+    },
+    {
+      "id": "T0454",
+      "fichier": "sections/image-with-text.liquid",
+      "ligne": 281,
+      "extrait": "{{ bloc_media }}",
+      "raison": "Faux positif : bloc_media est un bloc HTML capturé (image et attributs) ; le seul nombre décimal qu'il contient est le facteur du calc() de l'attribut sizes, lu par le navigateur et jamais affiché au client ; une virgule le casserait."
+    },
+    {
+      "id": "L1104",
+      "fichier": "sections/footer.liquid",
+      "ligne": 348,
+      "extrait": "general.legal.withdrawal",
+      "raison": "Libellé imposé : le lien de rétractation en ligne porte exactement « Renoncer au contrat ici » / « Withdraw from contract here » (directive (UE) 2023/2673, art. 11 bis ; règle T1209 du même référentiel). La formule « ici » est donc celle que le droit prescrit et que T1209 exige."
+    },
+    {
+      "id": "L1104",
+      "fichier": "sections/main-customers-account.liquid",
+      "ligne": 56,
+      "extrait": "general.legal.withdrawal",
+      "raison": "Libellé imposé : le lien de rétractation en ligne porte exactement « Renoncer au contrat ici » / « Withdraw from contract here » (directive (UE) 2023/2673, art. 11 bis ; règle T1209 du même référentiel). La formule « ici » est donc celle que le droit prescrit et que T1209 exige."
+    },
+    {
+      "id": "T1837",
+      "fichier": "sections/mini-cart.liquid",
+      "ligne": 561,
+      "extrait": "class=\"mini-cart__item-title\"",
+      "raison": "Faux positif : le titre du parent est dans le nom du lien (span visually-hidden, clé products.product.nested_label avec item.parent_relationship.parent.product.title, ligne 564) ; le tiroir fermé porte aria-hidden=\"true\" que theme.js passe à false à l'ouverture (assets/theme.js:1084), le contrôle le lit comme toujours caché."
+    },
+    {
+      "id": "T0454",
+      "fichier": "sections/image-with-text.liquid",
+      "ligne": 5,
+      "extrait": "Section: Image avec texte",
+      "raison": "Faux positif : bloc_media est un bloc HTML capturé (image et attributs) ; le seul nombre décimal qu'il contient est le facteur du calc() de l'attribut sizes, lu par le navigateur et jamais affiché au client ; une virgule le casserait."
+    }
+  ]
+}

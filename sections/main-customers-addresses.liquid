@@ -45,7 +45,8 @@
             class="btn btn--link"
             data-address-delete
             data-url="{{ address.url }}"
-            data-confirm="{{ 'customer.addresses.delete_confirm' | t }}"
+            data-confirm="{{ 'customer.addresses.delete_confirm' | t: address: address.summary }}"
+            aria-haspopup="dialog"
           >{{ 'customer.addresses.delete' | t }}</button>
         </li>
       {%- endfor -%}
@@ -55,6 +56,20 @@
   {%- else -%}
     <p>{{ 'customer.addresses.none' | t }}</p>
   {%- endif -%}
+
+  {%- comment -%}
+    Confirmation dans un dialogue du theme, et non window.confirm() : la boite
+    native disait « OK / Annuler » sans nommer le resultat. La question nomme
+    l'adresse, les deux boutons disent l'action. <dialog> natif : focus
+    deplace a l'ouverture, Echap ferme, focus rendu au bouton declencheur.
+  {%- endcomment -%}
+  <dialog class="confirm-dialog" id="AddressDelete-{{ section.id }}" aria-labelledby="AddressDeleteTitle-{{ section.id }}" data-address-dialog>
+    <h2 class="confirm-dialog__title" id="AddressDeleteTitle-{{ section.id }}" data-address-dialog-title></h2>
+    <div class="confirm-dialog__actions">
+      <button type="button" class="btn btn--primary" data-address-confirm>{{ 'customer.addresses.delete_address' | t }}</button>
+      <button type="button" class="btn btn--secondary" data-address-cancel>{{ 'customer.addresses.keep_address' | t }}</button>
+    </div>
+  </dialog>
 </div>
 
 <script>
@@ -66,7 +81,7 @@
        l'element que le rechargement de section REMPLACE. La racine neuve n'a
        pas le drapeau, l'IIFE repart et ajoute un SECOND ecouteur sur document
        sans que le premier soit retire — apres N rechargements, un clic de
-       suppression declenchait N confirm() et N postLink. Releve en 1.6.0, puis
+       suppression declenchait N confirmations et N postLink. Releve en 1.6.0, puis
        en 1.6.1, puis en 1.7.2 par identite de patron avec la bascule de
        connexion, elle mesuree (parite 1/0/1).
 
@@ -75,12 +90,31 @@
        sections/faq.liquid:242 et sections/tabs.liquid:451. */
     var root = document.querySelector('[data-addresses-root]');
     if (!root) return;
+    var dialog = root.querySelector('[data-address-dialog]');
+    var pending = null;
     root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-address-cancel]')) {
+        pending = null;
+        if (dialog) dialog.close();
+        return;
+      }
+      if (e.target.closest('[data-address-confirm]')) {
+        var url = pending;
+        pending = null;
+        if (dialog) dialog.close();
+        if (url) Shopify.postLink(url, { parameters: { _method: 'delete' } });
+        return;
+      }
       var link = e.target.closest('[data-address-delete]');
       if (!link) return;
       e.preventDefault();
-      if (!window.confirm(link.dataset.confirm)) return;
-      Shopify.postLink(link.dataset.url, { parameters: { _method: 'delete' } });
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      pending = link.dataset.url;
+      var title = dialog.querySelector('[data-address-dialog-title]');
+      if (title) title.textContent = link.dataset.confirm;
+      dialog.showModal();
+      var first = dialog.querySelector('[data-address-cancel]');
+      if (first) first.focus();
     });
   })();
 </script>

@@ -105,8 +105,10 @@
     transition: opacity var(--transition-fast);
   }
 
-  .blog-posts__title-link:hover {
-    opacity: 0.7;
+  @media (hover: hover) {
+    .blog-posts__title-link:hover {
+      opacity: 0.7;
+    }
   }
 
   .blog-posts__card .blog-card__more {
@@ -224,7 +226,7 @@
           </h3>
 
           {%- if section.settings.show_excerpt -%}
-            <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+            <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22, '…' }}</p>
           {%- endif -%}
 
           <span class="blog-card__more" aria-hidden="true">{{ 'blogs.article.read_more' | t }}</span>
@@ -240,6 +242,7 @@
           {%- else -%}
             {{ 'sections.blog_posts.view_all' | t }}
           {%- endif -%}
+          <span class="visually-hidden"> {{ section_blog.title | escape }}</span>
           {% render 'icon', icon: 'arrow-right' %}
         </a>
       </div>
@@ -304,7 +307,7 @@
       "type": "textarea",
       "id": "description",
       "label": "t:sections.blog_posts.settings.description.label",
-      "default": "Advice, behind the scenes and inspiration — read as much as you like."
+      "default": "Advice, behind the scenes and inspiration. Read as much as you like."
     },
     {
       "type": "blog",
@@ -358,7 +361,8 @@
     {
       "type": "text",
       "id": "view_all_label",
-      "label": "t:sections.blog_posts.settings.view_all_label.label"
+      "label": "t:sections.blog_posts.settings.view_all_label.label",
+      "visible_if": "{{ section.settings.show_view_all }}"
     },
     {
       "type": "header",

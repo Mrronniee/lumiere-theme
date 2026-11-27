@@ -174,8 +174,10 @@
     transition: color var(--transition-fast);
   }
 
-  .collection-filters__option:hover {
-    color: var(--color-primary);
+  @media (hover: hover) {
+    .collection-filters__option:hover {
+      color: var(--color-primary);
+    }
   }
 
   /* 24 x 24 px : cible tactile minimale (WCAG 2.5.8, Theme Store). */
@@ -285,10 +287,12 @@
     transition: opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
   }
 
-  .collection-grid__pagination a:hover {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+  @media (hover: hover) {
+    .collection-grid__pagination a:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
   }
 
   .collection-grid__pagination .current {
@@ -379,7 +383,7 @@
       {%- if collection.filters.size > 0 -%}
         <button type="button" class="collection-grid__filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="CollectionFilters">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-          {{ 'sections.collection.filters' | t }}
+          {{ 'sections.collection.show_filters' | t }}
         </button>
       {%- endif -%}
 
@@ -458,12 +462,45 @@
 
         {% render 'pagination', paginate: paginate %}
       {%- else -%}
+        {%- comment -%}
+          Deux cas distincts : des filtres actifs sans resultat (on les
+          efface), ou une collection vide (on mene ailleurs : tous les
+          produits, les autres collections).
+        {%- endcomment -%}
+        {%- liquid
+          assign filtres_actifs = false
+          for filter in collection.filters
+            if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+              assign filtres_actifs = true
+            endif
+          endfor
+        -%}
         <div class="collection-grid__no-results">
-          <h2 class="collection-grid__no-results-title">{{ 'sections.collection.no_results_title' | t }}</h2>
-          <p class="collection-grid__no-results-text">{{ 'sections.collection.no_results_text' | t }}</p>
-          <a href="{{ collection.url }}" class="btn btn--primary">{{ 'sections.collection.reset_filters' | t }}</a>
+          {%- if filtres_actifs -%}
+            <h2 class="collection-grid__no-results-title">{{ 'sections.collection.no_results_title' | t }}</h2>
+            <p class="collection-grid__no-results-text">{{ 'sections.collection.no_results_text' | t }}</p>
+            <a href="{{ collection.url }}" class="btn btn--primary">{{ 'sections.collection.reset_filters' | t }}</a>
+          {%- else -%}
+            <h2 class="collection-grid__no-results-title">{{ 'sections.collection.empty_title' | t }}</h2>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'general.search.browse_all' | t }}</a>
+            <a href="{{ routes.collections_url }}" class="btn btn--secondary">{{ 'collections.general.browse' | t }}</a>
+          {%- endif -%}
         </div>
       {%- endif -%}
+      {%- comment -%}
+        Blocs d'application (avis, badges, filtres d'une app) poses par le
+        marchand dans cette section.
+      {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div class="section-app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+          {%- when 'custom_liquid' -%}
+            {%- if block.settings.custom_liquid != blank -%}
+              <div class="section-app-block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
     </div>
   </div>
 </div>
@@ -475,6 +512,22 @@
   "name": "t:sections.main_collection_product_grid.name",
   "tag": "section",
   "class": "section-collection-grid",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label"
+        }
+      ]
+    }
+  ],
   "settings": [
     {
       "type": "range",

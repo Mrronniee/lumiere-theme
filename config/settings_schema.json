@@ -166,6 +166,7 @@
         "default": true
       },
       {
+        "visible_if": "{{ settings.wishlist_enable }}",
         "type": "checkbox",
         "id": "show_wishlist",
         "label": "t:settings_schema.en_tete.settings.show_wishlist.label",
@@ -189,6 +190,7 @@
         "default": true
       },
       {
+        "visible_if": "{{ settings.wishlist_enable }}",
         "type": "checkbox",
         "id": "product_card_show_wishlist",
         "label": "t:settings_schema.produits.settings.product_card_show_wishlist.label",
@@ -262,6 +264,7 @@
         "info": "t:settings_schema.shopify_markets.settings.show_country_selector.info"
       },
       {
+        "visible_if": "{{ settings.show_country_selector }}",
         "type": "checkbox",
         "id": "show_country_flags",
         "label": "t:settings_schema.shopify_markets.settings.show_country_flags.label",
@@ -275,6 +278,7 @@
         "info": "t:settings_schema.shopify_markets.settings.show_language_selector.info"
       },
       {
+        "visible_if": "{{ settings.show_language_selector }}",
         "type": "select",
         "id": "language_selector_style",
         "label": "t:settings_schema.shopify_markets.settings.language_selector_style.label",
@@ -302,12 +306,14 @@
         "info": "t:settings_schema.shopify_markets.settings.show_currency_selector.info"
       },
       {
+        "visible_if": "{{ settings.show_currency_selector }}",
         "type": "checkbox",
         "id": "show_currency_flags",
         "label": "t:settings_schema.shopify_markets.settings.show_currency_flags.label",
         "default": true
       },
       {
+        "visible_if": "{{ settings.show_currency_selector }}",
         "type": "select",
         "id": "currency_format",
         "label": "t:settings_schema.shopify_markets.settings.currency_format.label",
@@ -513,17 +519,6 @@
     ]
   },
   {
-    "name": "t:settings_schema.css_personnalise.name",
-    "settings": [
-      {
-        "type": "textarea",
-        "id": "custom_css",
-        "label": "t:settings_schema.css_personnalise.settings.custom_css.label",
-        "info": "t:settings_schema.css_personnalise.settings.custom_css.info"
-      }
-    ]
-  },
-  {
     "name": "t:settings_schema.style_de_theme.name",
     "settings": [
       {
@@ -680,6 +675,12 @@
         "id": "input_background",
         "default": "#ffffff",
         "label": "t:settings_schema.champs_de_saisie.settings.input_background.label"
+      },
+      {
+        "type": "color",
+        "id": "input_text",
+        "label": "t:settings_schema.champs_de_saisie.settings.input_text.label",
+        "info": "t:settings_schema.champs_de_saisie.settings.input_text.info"
       }
     ]
   },
@@ -800,13 +801,6 @@
             "label": "t:settings_schema.selecteurs_de_variantes.settings.variant_style.options__2.label"
           }
         ]
-      },
-      {
-        "type": "checkbox",
-        "id": "variant_hide_unavailable",
-        "default": false,
-        "label": "t:settings_schema.selecteurs_de_variantes.settings.variant_hide_unavailable.label",
-        "info": "t:settings_schema.selecteurs_de_variantes.settings.variant_hide_unavailable.info"
       }
     ]
   },
@@ -820,8 +814,16 @@
         "label": "t:settings_schema.nuanciers.settings.swatch_enable.label"
       },
       {
+        "type": "text",
+        "id": "swatch_option_names",
+        "default": "Color, Couleur",
+        "label": "t:settings_schema.nuanciers.settings.swatch_option_names.label",
+        "info": "t:settings_schema.nuanciers.settings.swatch_option_names.info"
+      },
+      {
         "type": "range",
         "id": "swatch_size",
+        "visible_if": "{{ settings.swatch_enable }}",
         "min": 24,
         "max": 60,
         "step": 4,
@@ -832,6 +834,7 @@
       {
         "type": "select",
         "id": "swatch_shape",
+        "visible_if": "{{ settings.swatch_enable }}",
         "default": "circle",
         "label": "t:settings_schema.nuanciers.settings.swatch_shape.label",
         "options": [
@@ -848,6 +851,7 @@
       {
         "type": "textarea",
         "id": "swatch_map",
+        "visible_if": "{{ settings.swatch_enable }}",
         "label": "t:settings_schema.nuanciers.settings.swatch_map.label",
         "info": "t:settings_schema.nuanciers.settings.swatch_map.info",
         "default": "Ecru: #f0e9dd\nNavy: #1f2a44\nKhaki: #6b6a4b\nBordeaux: #6d2231"
@@ -876,7 +880,7 @@
       {
         "type": "checkbox",
         "id": "search_include_pages",
-        "default": false,
+        "default": true,
         "label": "t:settings_schema.recherche.settings.search_include_pages.label",
         "info": "t:settings_schema.recherche.settings.search_include_pages.info"
       }

@@ -47,9 +47,16 @@
   {%- if item.unit_price_measurement -%}
     <span class="{{ klass }}__unit">
       <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-      {% render 'money', amount: item.unit_price %} /
-      {%- if item.unit_price_measurement.reference_value != 1 %} {{ item.unit_price_measurement.reference_value }}{% endif -%}
-      {{ ' ' }}{{ item.unit_price_measurement.reference_unit }}
+      {%- liquid
+        capture unit_money
+          render 'money', amount: item.unit_price
+        endcapture
+        assign unit_label = item.unit_price_measurement.reference_unit
+        if item.unit_price_measurement.reference_value != 1
+          assign unit_label = item.unit_price_measurement.reference_value | append: ' ' | append: item.unit_price_measurement.reference_unit
+        endif
+      -%}
+      {{ 'products.product.price.unit_price_format' | t: price: unit_money, unit: unit_label }}
     </span>
   {%- endif -%}
 

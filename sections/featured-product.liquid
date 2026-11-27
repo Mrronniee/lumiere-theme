@@ -144,10 +144,15 @@
         </div>
 
         {%- if section.settings.show_description and featured.description != blank -%}
-          <div class="featured-product__description rte">{{ featured.description | strip_html | truncatewords: 40 }}</div>
+          <div class="featured-product__description rte">{{ featured.description | strip_html | truncatewords: 40, '…' }}</div>
         {%- endif -%}
 
-        {%- form 'product', featured, class: 'product-form', data-type: 'add-to-cart-form' -%}
+        {%- comment -%}
+          id construit avec section.id : la section peut etre posee deux fois
+          sur une page, l'id par defaut de Shopify se repeterait.
+        {%- endcomment -%}
+        {%- assign featured_form_id = 'FeaturedProductForm-' | append: section.id -%}
+        {%- form 'product', featured, id: featured_form_id, class: 'product-form', data-type: 'add-to-cart-form' -%}
           {%- unless featured.has_only_default_variant -%}
             <label class="featured-product__variant" for="FeaturedVariant-{{ section.id }}">
               {{ 'products.product.variant_label' | t }}
@@ -171,6 +176,12 @@
           {%- else -%}
             <input type="hidden" name="id" value="{{ chosen_variant.id }}">
           {%- endunless -%}
+
+          {%- comment -%}
+            Abonnements : le choix du plan part avec le formulaire (premier plan
+            coche pour un produit reserve a l'abonnement).
+          {%- endcomment -%}
+          {% render 'product-selling-plans', product: featured, variant: chosen_variant, section_id: section.id %}
 
           <button
             type="submit"
@@ -205,9 +216,18 @@
     {%- if section.blocks.size > 0 -%}
       <div class="featured-product__blocks">
         {%- for block in section.blocks -%}
-          <div class="featured-product__block" {{ block.shopify_attributes }}>
-            {%- render block -%}
-          </div>
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="featured-product__block" {{ block.shopify_attributes }}>
+                {%- render block -%}
+              </div>
+            {%- when 'custom_liquid' -%}
+              {%- if block.settings.custom_liquid != blank -%}
+                <div class="featured-product__block" {{ block.shopify_attributes }}>
+                  {{ block.settings.custom_liquid }}
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
         {%- endfor -%}
       </div>
     {%- endif -%}
@@ -284,6 +304,19 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label",
+          "info": "t:blocs_communs.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
     }
   ],
   "presets": [

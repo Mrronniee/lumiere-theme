@@ -86,8 +86,8 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.05em);
+    text-transform: var(--btn-transform, uppercase);
     text-decoration: none;
     background-color: {{ section.settings.color_scheme.settings.primary_button }};
     color: {{ section.settings.color_scheme.settings.on_primary_button }};
@@ -95,10 +95,12 @@
     transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
   }
 
-  .featured-collection__button:hover {
-    background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  @media (hover: hover) {
+    .featured-collection__button:hover {
+      background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -186,10 +188,11 @@
       <div class="featured-collection__footer">
         <a href="{{ collection.url }}" class="featured-collection__button">
           {%- if section.settings.view_all_label != blank -%}
-            {{ section.settings.view_all_label }}
+            {{ section.settings.view_all_label | escape }}
           {%- else -%}
             {{ 'collections.general.view_all' | t }}
           {%- endif -%}
+          <span class="visually-hidden"> {{ collection.title | escape }}</span>
           {% render 'icon', icon: 'arrow-right' %}
         </a>
       </div>
@@ -288,7 +291,8 @@
     {
       "type": "text",
       "id": "view_all_label",
-      "label": "t:sections.featured_collection.settings.view_all_label.label"
+      "label": "t:sections.featured_collection.settings.view_all_label.label",
+      "visible_if": "{{ section.settings.show_view_all }}"
     },
     {
       "type": "header",

@@ -218,7 +218,12 @@
       {% render 'wishlist-button', product: product, class: 'wishlist-btn--card' %}
     {%- endif -%}
 
-    {%- if settings.product_card_show_quick_add and product.available -%}
+    {%- comment -%}
+      Ajout rapide : un produit a variante unique, achetable sans abonnement.
+      Un produit reserve a l'abonnement (requires_selling_plan) refuserait
+      l'ajout sans plan : il passe par sa fiche, ou l'acheteur choisit son plan.
+    {%- endcomment -%}
+    {%- if settings.product_card_show_quick_add and product.available and product.requires_selling_plan == false -%}
       {%- if product.variants.size == 1 -%}
         <button
           type="button"

@@ -1,0 +1,95 @@
+{% doc %}
+  Choix du plan d'abonnement dans un formulaire produit : achat unique ou
+  plans des groupes du produit (product.selling_plan_groups), avec le prix de
+  chaque plan pour la variante affichee et les conditions de l'abonnement.
+  Ne rend rien pour un produit sans abonnement. A placer dans un
+  {% form 'product' %} : le champ selling_plan part avec le formulaire.
+
+  @param {object} product - Le produit.
+  @param {object} variant - La variante affichee.
+  @param {string} section_id - L'identifiant de la section, pour des id uniques.
+
+  @example
+  {% render 'product-selling-plans', product: product, variant: current_variant, section_id: section.id %}
+{% enddoc %}
+{%- comment -%}
+  Abonnements : les plans du produit (product.selling_plan_groups). Un
+  produit reserve a l'abonnement (requires_selling_plan) part avec son
+  premier plan coche et sans achat unique ; sinon l'achat unique est
+  coche par defaut (valeur vide).
+{%- endcomment -%}
+{%- if product.selling_plan_groups.size > 0 -%}
+  <fieldset class="product-selling-plans">
+    <legend class="product-variant__label">{{ 'products.product.purchase_options' | t }}</legend>
+    {%- unless product.requires_selling_plan -%}
+      <div class="product-selling-plans__option">
+        <input type="radio" id="SellingPlan-{{ section_id }}-none" name="selling_plan" value="" checked>
+        <label for="SellingPlan-{{ section_id }}-none">{{ 'products.product.one_time_purchase' | t }}</label>
+      </div>
+    {%- endunless -%}
+    {%- for group in product.selling_plan_groups -%}
+      {%- assign group_index = forloop.index -%}
+      {%- for plan in group.selling_plans -%}
+        {%- liquid
+          assign plan_price = ''
+          assign plan_unit = ''
+          for allocation in variant.selling_plan_allocations
+            if allocation.selling_plan.id == plan.id
+              capture plan_price
+                render 'money', amount: allocation.price
+              endcapture
+              comment
+                Prix unitaire du plan (obligation UE) quand la variante a une
+                unite de mesure : prix, « / », quantite de reference et unite.
+              endcomment
+              if variant.unit_price_measurement and allocation.unit_price
+                capture plan_unit_money
+                  render 'money', amount: allocation.unit_price
+                endcapture
+                assign plan_unit_label = variant.unit_price_measurement.reference_unit
+                if variant.unit_price_measurement.reference_value != 1
+                  assign plan_unit_label = variant.unit_price_measurement.reference_value | append: ' ' | append: variant.unit_price_measurement.reference_unit
+                endif
+                assign plan_unit = 'products.product.price.unit_price_format' | t: price: plan_unit_money, unit: plan_unit_label
+              endif
+            endif
+          endfor
+        -%}
+        <div class="product-selling-plans__option">
+          <input
+            type="radio"
+            id="SellingPlan-{{ section_id }}-{{ plan.id }}"
+            name="selling_plan"
+            value="{{ plan.id }}"
+            {% if product.requires_selling_plan and group_index == 1 and forloop.first %}checked{% endif %}
+          >
+          <label for="SellingPlan-{{ section_id }}-{{ plan.id }}">
+            {%- if product.selling_plan_groups.size > 1 -%}{{ group.name | escape }} · {% endif -%}
+            {%- if plan_price != blank -%}
+              {{- 'products.product.plan_price' | t: plan: plan.name, price: plan_price -}}
+            {%- else -%}
+              {{- plan.name | escape -}}
+            {%- endif -%}
+            {%- if plan_unit != blank -%}
+              <span class="product-selling-plans__unit">
+                <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+                {{ plan_unit }}
+              </span>
+            {%- endif -%}
+          </label>
+        </div>
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- comment -%}
+      Conditions de l'abonnement au point de choix : prelevement recurrent
+      jusqu'a resiliation, et le lien vers la politique d'annulation.
+    {%- endcomment -%}
+    <p class="product-selling-plans__terms">
+      {%- if shop.subscription_policy.url != blank -%}
+        {{ 'products.product.subscription_terms_html' | t: link: shop.subscription_policy.url }}
+      {%- else -%}
+        {{ 'products.product.subscription_terms' | t }}
+      {%- endif -%}
+    </p>
+  </fieldset>
+{%- endif -%}

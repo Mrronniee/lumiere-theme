@@ -85,12 +85,14 @@
     transition: opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   }
 
-  /* L'encre du survol est derivee de l'accent (--color-on-accent) : du blanc
-     en dur donnait 2,0:1 sur l'accent par defaut #c9a96e. */
-  .footer__social-link:hover {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-on-accent);
+  @media (hover: hover) {
+    /* L'encre du survol est derivee de l'accent (--color-on-accent) : du blanc
+       en dur donnait 2,0:1 sur l'accent par defaut #c9a96e. */
+    .footer__social-link:hover {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-on-accent);
+    }
   }
 
   .footer__column-title {
@@ -119,8 +121,31 @@
     transition: color var(--transition-fast);
   }
 
-  .footer__link:hover {
-    color: {{ section.settings.color_scheme.settings.text }};
+  @media (hover: hover) {
+    .footer__link:hover {
+      color: {{ section.settings.color_scheme.settings.text }};
+    }
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer__legal-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+    text-decoration: underline;
   }
 
   .footer__bottom {
@@ -197,11 +222,21 @@
               {% render block %}
             </div>
 
+          {%- when 'custom_liquid' -%}
+            {%- if block.settings.custom_liquid != blank -%}
+              <div class="footer__app-block" {{ block.shopify_attributes }}>
+                {{ block.settings.custom_liquid }}
+              </div>
+            {%- endif -%}
+
           {%- when 'brand' -%}
             <div class="footer__brand" {{ block.shopify_attributes }}>
               {%- if block.settings.logo != blank -%}
+                {%- assign logo_w2 = block.settings.logo_width | times: 2 -%}
                 <img
                   src="{{ block.settings.logo | image_url: width: block.settings.logo_width }}"
+                  srcset="{{ block.settings.logo | image_url: width: block.settings.logo_width }} {{ block.settings.logo_width }}w, {{ block.settings.logo | image_url: width: logo_w2 }} {{ logo_w2 }}w"
+                  sizes="{{ block.settings.logo_width }}px"
                   alt="{{ shop.name | escape }}"
                   class="footer__logo-image"
                   width="{{ block.settings.logo_width }}"
@@ -225,22 +260,22 @@
 
               <div class="footer__socials">
                 {%- if settings.social_instagram != blank -%}
-                  <a href="{{ settings.social_instagram }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link' | t: name: 'Instagram' }} {{ 'accessibility.new_window' | t }}">
+                  <a href="{{ settings.social_instagram }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link_new_window' | t: name: 'Instagram' }}">
                     {% render 'icon', icon: 'instagram' %}
                   </a>
                 {%- endif -%}
                 {%- if settings.social_facebook != blank -%}
-                  <a href="{{ settings.social_facebook }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link' | t: name: 'Facebook' }} {{ 'accessibility.new_window' | t }}">
+                  <a href="{{ settings.social_facebook }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link_new_window' | t: name: 'Facebook' }}">
                     <svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                   </a>
                 {%- endif -%}
                 {%- if settings.social_pinterest != blank -%}
-                  <a href="{{ settings.social_pinterest }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link' | t: name: 'Pinterest' }} {{ 'accessibility.new_window' | t }}">
+                  <a href="{{ settings.social_pinterest }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link_new_window' | t: name: 'Pinterest' }}">
                     <svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                   </a>
                 {%- endif -%}
                 {%- if settings.social_tiktok != blank -%}
-                  <a href="{{ settings.social_tiktok }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link' | t: name: 'TikTok' }} {{ 'accessibility.new_window' | t }}">
+                  <a href="{{ settings.social_tiktok }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social_link_new_window' | t: name: 'TikTok' }}">
                     <svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
                   </a>
                 {%- endif -%}
@@ -302,6 +337,23 @@
       {%- if section.settings.show_follow_on_shop -%}
         <div class="footer__follow">{{ shop | login_button: action: 'follow' }}</div>
       {%- endif -%}
+      {%- comment -%}
+        LIENS LEGAUX ET DE CONFIANCE : bouton de retractation en ligne (exige
+        dans l'UE depuis le 19 juin 2026), declaration d'accessibilite, et
+        preferences de cookies (rouvre la banniere de consentement de Shopify ;
+        le bouton n'apparait que si la banniere est disponible).
+      {%- endcomment -%}
+      <ul class="footer__legal" role="list">
+        {%- if section.settings.withdrawal_link != blank -%}
+          <li><a href="{{ section.settings.withdrawal_link }}" class="footer__legal-link">{{ 'general.legal.withdrawal' | t }}</a></li>
+        {%- endif -%}
+        {%- if section.settings.accessibility_link != blank -%}
+          <li><a href="{{ section.settings.accessibility_link }}" class="footer__legal-link">{{ 'general.legal.accessibility' | t }}</a></li>
+        {%- endif -%}
+        <li hidden data-cookie-preferences-item>
+          <button type="button" class="footer__legal-link" data-cookie-preferences>{{ 'general.legal.cookie_preferences' | t }}</button>
+        </li>
+      </ul>
       {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
         <ul class="footer__payments" role="list" aria-label="{{ 'general.payment.methods' | t }}">
           {%- for type in shop.enabled_payment_types -%}
@@ -344,11 +396,39 @@
       "type": "text",
       "id": "copyright_text",
       "label": "t:sections.footer.settings.copyright_text.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__legal.content"
+    },
+    {
+      "type": "url",
+      "id": "withdrawal_link",
+      "label": "t:sections.footer.settings.withdrawal_link.label",
+      "info": "t:sections.footer.settings.withdrawal_link.info"
+    },
+    {
+      "type": "url",
+      "id": "accessibility_link",
+      "label": "t:sections.footer.settings.accessibility_link.label"
     }
   ],
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label",
+          "info": "t:blocs_communs.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
     },
     {
       "type": "brand",

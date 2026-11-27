@@ -75,8 +75,10 @@
     transition: color var(--transition-fast);
   }
 
-  .mini-cart__close:hover {
-    color: var(--color-accent-text);
+  @media (hover: hover) {
+    .mini-cart__close:hover {
+      color: var(--color-accent-text);
+    }
   }
 
   .mini-cart__body {
@@ -118,13 +120,15 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.05em);
+    text-transform: var(--btn-transform, uppercase);
     transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
   }
 
-  .mini-cart__empty-btn:hover {
-    background: var(--color-primary-hover);
+  @media (hover: hover) {
+    .mini-cart__empty-btn:hover {
+      background: var(--color-primary-hover);
+    }
   }
 
   /* Items */
@@ -248,8 +252,10 @@
     transition: background var(--transition-fast);
   }
 
-  .mini-cart__item-qty-btn:hover {
-    background: var(--color-background);
+  @media (hover: hover) {
+    .mini-cart__item-qty-btn:hover {
+      background: var(--color-background);
+    }
   }
 
   .mini-cart__item-qty-input {
@@ -277,8 +283,10 @@
     transition: color var(--transition-fast);
   }
 
-  .mini-cart__item-remove:hover {
-    color: var(--color-sale);
+  @media (hover: hover) {
+    .mini-cart__item-remove:hover {
+      color: var(--color-sale);
+    }
   }
 
   /* Upsells */
@@ -333,8 +341,10 @@
     transition: background var(--transition-fast);
   }
 
-  .mini-cart__upsell-add:hover {
-    background: var(--color-primary-hover);
+  @media (hover: hover) {
+    .mini-cart__upsell-add:hover {
+      background: var(--color-primary-hover);
+    }
   }
 
   /* Footer */
@@ -405,8 +415,10 @@
     margin-bottom: var(--spacing-xs);
   }
 
-  .mini-cart__checkout:hover {
-    background: var(--color-primary-hover);
+  @media (hover: hover) {
+    .mini-cart__checkout:hover {
+      background: var(--color-primary-hover);
+    }
   }
 
   .mini-cart__view-cart {
@@ -421,8 +433,10 @@
     transition: color var(--transition-fast);
   }
 
-  .mini-cart__view-cart:hover {
-    color: var(--color-primary);
+  @media (hover: hover) {
+    .mini-cart__view-cart:hover {
+      color: var(--color-primary);
+    }
   }
 
   .mini-cart__free-shipping {
@@ -507,11 +521,23 @@
     </button>
   </div>
 
+  {%- comment -%} Erreurs du panier, annoncees en role="alert" (assets/theme.js, Notify). {%- endcomment -%}
+  <p class="visually-hidden" role="alert" data-cart-alert></p>
+
   <div class="mini-cart__body" data-mini-cart-body>
     {%- if cart.item_count > 0 -%}
       <div class="mini-cart__items" data-cart-items>
         {%- for item in cart.items -%}
-          <div class="mini-cart__item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+          {%- liquid
+              assign ligne_parent = item.parent_relationship.parent
+          -%}
+          <div
+            class="mini-cart__item{% if ligne_parent %} cart-item--nested{% endif %}"
+            data-cart-item
+            data-line="{{ forloop.index }}"
+            data-key="{{ item.key }}"
+            {% if ligne_parent %}data-parent-key="{{ ligne_parent.key }}"{% endif %}
+          >
             <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
               {%- if item.image -%}
                 <img
@@ -532,52 +558,41 @@
               {%- endif -%}
             </a>
             <div class="mini-cart__item-details">
-              <a href="{{ item.url }}" class="mini-cart__item-title">{{ item.product.title | escape }}</a>
-              {%- unless item.product.has_only_default_variant -%}
-                <span class="mini-cart__item-variant">{{ item.variant.title | escape }}</span>
-              {%- endunless -%}
-              {%- comment -%}
-                ABONNEMENT : le nom du plan choisi, affiche sur la ligne.
-                Exigence du Theme Store (« selling plans »). Sans lui, un client
-                qui a choisi « Livraison tous les mois — 10 % » voyait une ligne
-                identique a un achat unique, au prix de l'abonnement, sans rien
-                qui le dise. selling_plan_allocation est nil hors abonnement,
-                donc la ligne ne change pas pour un achat simple.
-              {%- endcomment -%}
-              {%- if item.selling_plan_allocation -%}
-                <span class="mini-cart__item-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>
-              {%- endif -%}
-              {%- comment -%}
-                `item.properties.size` ne repond pas chez Shopify : la liste ne
-                s'affichait jamais. Elle est construite, puis affichee seulement si
-                elle contient une propriete visible (les cachees commencent par _ ;
-                `chaine[0]` vaut nil en Liquid, d'ou le slice).
-              {%- endcomment -%}
-              {%- capture item_properties -%}
-                {%- for property in item.properties -%}
-                  {%- assign property_first_char = property.first | slice: 0 -%}
-                  {%- unless property.last == blank or property_first_char == '_' -%}
-                    <li>{{ property.first }}{{ 'general.punctuation.colon' | t }}{{ property.last }}</li>
-                  {%- endunless -%}
-                {%- endfor -%}
-              {%- endcapture -%}
-              {%- if item_properties != blank -%}
-                <ul class="mini-cart__item-properties">{{ item_properties }}</ul>
-              {%- endif -%}
+              <a href="{{ item.url }}" class="mini-cart__item-title">
+                {%- if ligne_parent -%}
+                  <span aria-hidden="true">{{ item.product.title | escape }}</span>
+                  <span class="visually-hidden">{{ 'products.product.nested_label' | t: title: item.product.title, parent_title: item.parent_relationship.parent.product.title }}</span>
+                {%- else -%}
+                  {{ item.product.title | escape }}
+                {%- endif -%}
+              </a>
+              {% render 'cart-line-details', item: item, prefix: 'mini-cart__item' %}
               {% render 'cart-item-price', item: item, scope: 'line', class: 'mini-cart__item-price' %}
               <div class="mini-cart__item-actions">
                 <div class="mini-cart__item-qty">
-                  <button type="button" class="mini-cart__item-qty-btn mini-cart__item-qty-btn--minus" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t }}">&minus;</button>
+                  <button type="button" class="mini-cart__item-qty-btn mini-cart__item-qty-btn--minus" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>&minus;</button>
                   <label class="visually-hidden" for="MiniCartQty-{{ forloop.index }}">{{ 'accessibility.quantity' | t }}</label>
-                  <input type="number" id="MiniCartQty-{{ forloop.index }}" value="{{ item.quantity }}" min="0" class="mini-cart__item-qty-input" data-qty-input>
-                  <button type="button" class="mini-cart__item-qty-btn mini-cart__item-qty-btn--plus" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
+                  <input
+                    type="number"
+                    id="MiniCartQty-{{ forloop.index }}"
+                    value="{{ item.quantity }}"
+                    min="{{ item.variant.quantity_rule.min | default: 1 }}"
+                    step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+                    {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+                    class="mini-cart__item-qty-input"
+                    data-qty-input
+                    {% unless item.instructions.can_update_quantity %}disabled{% endunless %}
+                  >
+                  <button type="button" class="mini-cart__item-qty-btn mini-cart__item-qty-btn--plus" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>+</button>
                 </div>
-                <button
-                  type="button"
-                  class="mini-cart__item-remove"
-                  data-remove-item
-                  aria-label="{{ 'cart.general.remove_title' | t: title: item.product.title }}"
-                >{{ 'cart.general.remove' | t }}</button>
+                {%- if item.instructions.can_remove -%}
+                  <button
+                    type="button"
+                    class="mini-cart__item-remove"
+                    data-remove-item
+                    aria-label="{{ 'cart.general.remove_title' | t: title: item.product.title }}"
+                  >{{ 'cart.general.remove' | t }}</button>
+                {%- endif -%}
               </div>
             </div>
           </div>
@@ -599,7 +614,11 @@
             <p class="mini-cart__upsells-title">{{ 'cart.general.upsell_title' | t }}</p>
             {%- for product in upsell_collection.products limit: 6 -%}
               {%- assign needle = ',' | append: product.id | append: ',' -%}
-              {%- if upsell_shown < 2 and product.available -%}
+              {%- comment -%}
+                Ajout rapide en un clic : jamais un produit reserve a
+                l'abonnement (il partirait sans plan et serait refuse).
+              {%- endcomment -%}
+              {%- if upsell_shown < 2 and product.available and product.requires_selling_plan == false -%}
               {%- unless cart_product_ids contains needle -%}
                 {%- assign upsell_shown = upsell_shown | plus: 1 -%}
                 <div class="mini-cart__upsell">
@@ -631,6 +650,22 @@
                   <div>
                     <p class="mini-cart__upsell-title">{{ product.title | escape }}</p>
                     <p class="mini-cart__upsell-price">{% render 'money', amount: product.price %}</p>
+                    {%- assign upsell_variant = product.selected_or_first_available_variant -%}
+                    {%- if upsell_variant.unit_price_measurement -%}
+                      {%- liquid
+                        capture upsell_unit_money
+                          render 'money', amount: upsell_variant.unit_price
+                        endcapture
+                        assign upsell_unit = upsell_variant.unit_price_measurement.reference_unit
+                        if upsell_variant.unit_price_measurement.reference_value != 1
+                          assign upsell_unit = upsell_variant.unit_price_measurement.reference_value | append: ' ' | append: upsell_variant.unit_price_measurement.reference_unit
+                        endif
+                      -%}
+                      <p class="mini-cart__upsell-unit">
+                        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+                        {{ 'products.product.price.unit_price_format' | t: price: upsell_unit_money, unit: upsell_unit }}
+                      </p>
+                    {%- endif -%}
                   </div>
                   <button type="button" class="mini-cart__upsell-add" data-upsell-add data-variant-id="{{ product.selected_or_first_available_variant.id }}">
                     {{ 'products.product.add_to_cart' | t }}
@@ -671,15 +706,35 @@
         <span class="mini-cart__subtotal-value" data-cart-subtotal>{% render 'money', amount: cart.items_subtotal_price %}</span>
       </div>
 
-      {%- if cart.total_discounts > 0 -%}
-        <div class="mini-cart__subtotal mini-cart__subtotal--discount">
-          <span class="mini-cart__subtotal-label">{{ 'cart.general.discounts' | t }}</span>
-          <span class="mini-cart__subtotal-value mini-cart__discount">&minus;{% render 'money', amount: cart.total_discounts %}</span>
-        </div>
+      {%- comment -%}
+        Chaque remise de commande par son titre et son montant, puis le total.
+      {%- endcomment -%}
+      {%- if cart.cart_level_discount_applications.size > 0 -%}
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <div class="mini-cart__subtotal mini-cart__subtotal--discount">
+            <span class="mini-cart__subtotal-label">{{ discount.title | escape }}</span>
+            <span class="mini-cart__subtotal-value mini-cart__discount">&minus;{% render 'money', amount: discount.total_allocated_amount %}</span>
+          </div>
+        {%- endfor -%}
 
         <div class="mini-cart__subtotal mini-cart__subtotal--total">
           <span class="mini-cart__subtotal-label">{{ 'cart.general.total' | t }}</span>
           <span class="mini-cart__subtotal-value" data-cart-total>{% render 'money', amount: cart.total_price %}</span>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%}
+        Achat differe : le montant debite au paiement et le reste a payer.
+      {%- endcomment -%}
+      {%- if cart.checkout_charge_amount != cart.total_price -%}
+        {%- assign reste_a_payer = cart.total_price | minus: cart.checkout_charge_amount -%}
+        <div class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">{{ 'cart.general.due_today' | t }}</span>
+          <span class="mini-cart__subtotal-value">{% render 'money', amount: cart.checkout_charge_amount %}</span>
+        </div>
+        <div class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">{{ 'cart.general.due_later' | t }}</span>
+          <span class="mini-cart__subtotal-value">{% render 'money', amount: reste_a_payer %}</span>
         </div>
       {%- endif -%}
 
@@ -712,6 +767,16 @@
           {% render 'icon', icon: 'arrow-right' %}
         </button>
       </form>
+
+      {%- comment -%}
+        Paiement accelere (Shop Pay, PayPal, Apple Pay...) a cote du bouton de
+        commande, comme sur la page panier.
+      {%- endcomment -%}
+      {%- if additional_checkout_buttons -%}
+        <div class="mini-cart__accelerated">
+          {{ content_for_additional_checkout_buttons }}
+        </div>
+      {%- endif -%}
 
       <a href="{{ routes.cart_url }}" class="mini-cart__view-cart">{{ 'cart.general.view_cart' | t }}</a>
     </div>

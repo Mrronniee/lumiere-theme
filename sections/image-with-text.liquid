@@ -101,7 +101,6 @@
   .image-with-text__media {
     position: relative;
     overflow: hidden;
-    order: 1;
   }
 
   {%- if ratio_value != blank %}
@@ -128,17 +127,8 @@
     background-color: var(--color-border);
   }
 
-  .image-with-text__content {
-    order: 2;
-  }
 
-  .image-with-text--image-right .image-with-text__media {
-    order: 2;
-  }
 
-  .image-with-text--image-right .image-with-text__content {
-    order: 1;
-  }
 
   .image-with-text__pretitle {
     font-family: var(--font-body);
@@ -181,15 +171,6 @@
       grid-template-columns: 1fr;
     }
 
-    .image-with-text__media,
-    .image-with-text--image-right .image-with-text__media {
-      order: 1;
-    }
-
-    .image-with-text__content,
-    .image-with-text--image-right .image-with-text__content {
-      order: 2;
-    }
   }
 {%- endstyle -%}
 
@@ -198,6 +179,12 @@
   data-section-id="{{ section.id }}"
 >
   <div class="image-with-text__inner">
+    {%- comment -%}
+      Ordre du balisage = ordre affiche (et ordre de tabulation) : l'image a
+      droite est rendue apres le texte, au lieu d'un « order » CSS qui
+      deplacait la vue sans deplacer la lecture.
+    {%- endcomment -%}
+    {%- capture bloc_media -%}
     <div class="image-with-text__media image-with-text__media--{{ section.settings.image_ratio }}">
       {%- if section.settings.image != blank -%}
         {%- comment -%}
@@ -262,7 +249,8 @@
         <span class="placeholder-wrap" aria-hidden="true">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</span>
       {%- endif -%}
     </div>
-
+    {%- endcapture -%}
+    {%- capture bloc_texte -%}
     <div class="image-with-text__content">
       {%- if section.settings.pretitle != blank -%}
         <p class="image-with-text__pretitle">{{ section.settings.pretitle | escape }}</p>
@@ -285,6 +273,14 @@
         </a>
       {%- endif -%}
     </div>
+    {%- endcapture -%}
+    {%- if section.settings.image_position == 'right' -%}
+      {{ bloc_texte }}
+      {{ bloc_media }}
+    {%- else -%}
+      {{ bloc_media }}
+      {{ bloc_texte }}
+    {%- endif -%}
   </div>
 </div>
 

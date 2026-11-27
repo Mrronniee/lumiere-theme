@@ -6,17 +6,55 @@
 (function () {
   'use strict';
 
-  const strings = window.themeStrings || {};
+  /**
+   * Donnees du theme : un bloc <script type="application/json" id="ThemeData">
+   * rendu par layout/theme.liquid, lu ici par JSON.parse. Aucune valeur Liquid
+   * n'est posee dans un script executable (bloc JSON inerte). Les routes et la
+   * devise restent exposees sur window pour les applications qui les lisent.
+   */
+  const themeData = (() => {
+    const el = document.getElementById('ThemeData');
+    if (!el) return {};
+    try {
+      return JSON.parse(el.textContent) || {};
+    } catch (err) {
+      return {};
+    }
+  })();
+  const strings = themeData.strings || {};
   // Marge entre un element focalise et un bandeau fixe (WCAG 2.4.11) : voir
   // Markets.reserverPlace et Markets.gardeFocus.
   const MARGE_FOCUS_PX = 8;
-  const routes = window.routes || {};
-  const themeSettings = window.themeSettings || {};
+  const routes = themeData.routes || {};
+  window.Shopify = window.Shopify || {};
+  if (!window.Shopify.currency && themeData.currency) {
+    window.Shopify.currency = { active: themeData.currency, rate: '1.0' };
+  }
+  if (!window.routes) window.routes = routes;
 
   // ============================================
   // UTILITAIRES
   // ============================================
   const utils = {
+    /**
+     * Fait avancer un champ de quantite d'un pas (delta = -1, 0 ou 1) en
+     * respectant les regles de quantite de la variante : min, step (vente par
+     * lot) et max portes par le champ. delta 0 ramene la valeur sur la grille.
+     *
+     * @param {HTMLInputElement} input - Le champ de quantite.
+     * @param {number} delta - Nombre de pas.
+     */
+    stepQuantity(input, delta) {
+      const min = Number(input.min) || 1;
+      const step = Number(input.step) || 1;
+      const max = input.max ? Number(input.max) : Infinity;
+      let value = parseInt(input.value, 10);
+      if (Number.isNaN(value)) value = min;
+      value += delta * step;
+      value = min + Math.round((value - min) / step) * step;
+      input.value = String(Math.min(Math.max(value, min), max));
+    },
+
     debounce(fn, wait) {
       let timeout;
       return function (...args) {
@@ -74,7 +112,7 @@
 
     /**
      * Meme choix de forme, mais sur des formes passees en objet plutot que
-     * portees par un element : les textes de window.themeStrings, qui ne vivent
+     * portees par un element : les textes du bloc ThemeData, qui ne vivent
      * sur aucune balise (partage de la liste d'envies, layout/theme.liquid).
      *
      * @param {Object<string, string>|string} formes - Les formes de la cle, par
@@ -91,7 +129,7 @@
     /**
      * Formate un montant en centimes comme la boutique l'affiche.
      * Modele prefere : l'echantillon rendu par Liquid dans la devise AFFICHEE
-     * (window.themeMoneySample = {{ 123456 | money }}), dont on deduit symbole,
+     * (ThemeData.moneySample = {{ 123456 | money }}), dont on deduit symbole,
      * separateurs et decimales. Le money_format brut ne connait que la devise
      * de base : sur un prix converti par Markets il aurait ecrit « € » devant
      * des dollars. Repli sur ce format si l'echantillon manque.
@@ -108,7 +146,7 @@
         return pattern.prefix + number + pattern.suffix;
       }
 
-      const format = window.themeMoneyFormat || '${{amount}}';
+      const format = themeData.moneyFormat || '${{amount}}';
       const placeholder = /\{\{\s*(\w+)\s*\}\}/;
 
       function group(number, precision, thousands, decimal) {
@@ -134,13 +172,14 @@
           formatted = group(value, 2, '.', ',');
           break;
         case 'amount_with_space_separator':
-          formatted = group(value, 2, ' ', ',');
+          // Espace fine insecable (U+202F, CLDR) : le prix ne se coupe pas en fin de ligne.
+          formatted = group(value, 2, '\u202f', ',');
           break;
         case 'amount_no_decimals_with_comma_separator':
           formatted = group(value, 0, '.', ',');
           break;
         case 'amount_no_decimals_with_space_separator':
-          formatted = group(value, 0, ' ', '');
+          formatted = group(value, 0, '\u202f', '');
           break;
         default:
           formatted = group(value, 2, ',', '.');
@@ -155,7 +194,7 @@
      */
     moneyPattern() {
       if (utils._moneyPattern !== undefined) return utils._moneyPattern;
-      const sample = window.themeMoneySample;
+      const sample = themeData.moneySample;
       const match = typeof sample === 'string' ? sample.match(/\d[\d.,'\u00a0\u202f ]*\d|\d/) : null;
       if (!match) {
         utils._moneyPattern = null;
@@ -504,11 +543,34 @@
       return { region, fresh: true };
     },
 
+    /**
+     * Region d'ALERTE pour les erreurs (role="alert") : celle du tiroir ouvert
+     * ou de la page panier quand elle existe, sinon celle de la page. Un
+     * succes reste une annonce polie (role="status"), une erreur interrompt.
+     */
+    alertRegion() {
+      return (
+        document.querySelector('[data-mini-cart].is-open [data-cart-alert]') ||
+        document.querySelector('[data-cart-section] [data-cart-alert]') ||
+        document.getElementById('ThemeAlerts')
+      );
+    },
+
     show(message, type) {
       if (!message) return;
       const { region, fresh } = this.region();
       const note = document.createElement('div');
       note.className = 'theme-notification' + (type === 'error' ? ' theme-notification--error' : '');
+      const alerte = type === 'error' ? this.alertRegion() : null;
+      if (alerte) {
+        // L'erreur s'annonce par la region d'alerte ; la vignette visible
+        // n'est pas lue une seconde fois par la region polie.
+        note.setAttribute('aria-hidden', 'true');
+        alerte.textContent = '';
+        window.requestAnimationFrame(() => {
+          alerte.textContent = message;
+        });
+      }
       const emit = () => {
         // textContent pose APRES l'insertion du noeud : le lecteur d'ecran voit
         // une mutation de la region deja observee, donc une annonce reelle.
@@ -601,7 +663,20 @@
           return;
         }
         if (e.target.closest('[data-wishlist-clear]')) {
-          if (window.confirm(strings.wishlistClearConfirm)) this.clear();
+          const dialog = document.querySelector('[data-wishlist-confirm]');
+          if (dialog && typeof dialog.showModal === 'function') {
+            dialog.showModal();
+            dialog.querySelector('[data-wishlist-confirm-no]')?.focus();
+          }
+          return;
+        }
+        if (e.target.closest('[data-wishlist-confirm-yes]')) {
+          e.target.closest('dialog')?.close();
+          this.clear();
+          return;
+        }
+        if (e.target.closest('[data-wishlist-confirm-no]')) {
+          e.target.closest('dialog')?.close();
           return;
         }
         if (e.target.closest('[data-wishlist-share]')) this.share();
@@ -686,15 +761,20 @@
       const cards = await Promise.all(
         this.items.map(async (item) => {
           try {
-            const res = await fetch(utils.localizedPath(`/products/${item.handle}?view=card`), {
+            // Carte rendue par sections/product-card-view.liquid (API de
+            // rendu de section), au lieu de l'ancien gabarit Liquid ?view=card.
+            const url = new URL(utils.localizedPath(`/products/${item.handle}`), window.location.origin);
+            url.searchParams.set('section_id', 'product-card-view');
+            const res = await fetch(url.toString(), {
               signal: abort.signal,
             });
             // 404 : le produit n'existe plus. Tout autre refus (reseau,
             // serveur) est un echec de chargement, le favori reste en liste.
             if (res.status === 404) return { gone: item };
             if (!res.ok) return { failed: true };
-            const html = await res.text();
-            return { html: html };
+            const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+            const section = doc.querySelector('.shopify-section');
+            return { html: section ? section.innerHTML : doc.body.innerHTML };
           } catch (e) {
             return { failed: true };
           }
@@ -743,7 +823,7 @@
       // LES CONTROLES, PAS updateUI(). Les cartes qu'on vient d'injecter
       // portent leurs propres [data-wishlist-btn], qu'il faut remettre a
       // jour ; mais appeler updateUI() ici le faisait rappeler render(), qui
-      // rappelait updateUI() : boucle sans fin, 206 requetes ?view=card en
+      // rappelait updateUI() : boucle sans fin, 206 requetes de cartes en
       // 15 s sur la page des favoris et aucun calme reseau en 90 s (mesure de
       // l'audit de parcours 1.8.1 ; defaut present depuis c123b83, declenche
       // par le seul fait d'arriver sur la page avec un favori en stockage).
@@ -768,7 +848,10 @@
 
     copy(text) {
       if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(() => Notify.show(strings.linkCopied));
+      navigator.clipboard
+        .writeText(text)
+        .then(() => Notify.show(strings.linkCopied))
+        .catch(() => Notify.show(strings.linkCopyError, 'error'));
     }
   };
 
@@ -905,7 +988,7 @@
             // la note etait perdue sans un mot ni une annonce, alors que
             // l'ajout au panier, lui, affichait bien son message. On passe donc
             // par la meme region live que les autres echecs du panier.
-            Notify.show(window.themeStrings?.cartError, 'error');
+            Notify.show(strings.cartError, 'error');
           });
       });
 
@@ -942,7 +1025,23 @@
         const toggle = e.target.closest('[data-gift-card-toggle]');
         if (!toggle) return;
         const fields = toggle.closest('fieldset')?.querySelector('[data-gift-card-fields]');
-        if (fields) fields.hidden = !toggle.checked;
+        if (!fields) return;
+        fields.hidden = !toggle.checked;
+        // Champs actifs seulement quand la carte part a un destinataire :
+        // desactives, ils ne bloquent pas l'envoi et ne partent pas vides.
+        fields.querySelectorAll('input, textarea').forEach((field) => {
+          field.disabled = !toggle.checked;
+        });
+      });
+
+      // Compteur du message (200 caracteres au plus), annonce poliment.
+      document.addEventListener('input', (e) => {
+        const message = e.target.closest('[data-gift-card-message]');
+        if (!message) return;
+        const count = message.closest('[data-gift-card-fields]')?.querySelector('[data-gift-card-count]');
+        if (!count) return;
+        const left = Math.max(0, (Number(message.maxLength) || 200) - message.value.length);
+        count.textContent = utils.pluralString(strings.charactersLeft, left);
       });
 
       /**
@@ -1269,7 +1368,14 @@
         }
 
         await this.refresh({ sections: data.sections });
-        this.open(trigger);
+        // Ajout depuis l'apercu rapide : le panneau se ferme d'abord, et le
+        // focus reviendra a la carte qui l'avait ouvert.
+        let retour = trigger;
+        if (form.closest('[data-quick-view]')) {
+          retour = QuickView.lastFocus || trigger;
+          QuickView.close();
+        }
+        this.open(retour);
         Notify.show(strings.cartAdded);
       } catch (error) {
         console.error('Could not add to cart:', error);
@@ -1356,7 +1462,7 @@
             : null;
           const garde = champ ? parseInt(champ.value, 10) : NaN;
           if (response.status === 422 && quantity > 0 && garde > 0 && garde < quantity && strings.cartQuantityLimited) {
-            Notify.show(strings.cartQuantityLimited.replace('[quantity]', String(garde)), 'error');
+            Notify.show(utils.pluralString(strings.cartQuantityLimited, garde).replace('[quantity]', String(garde)), 'error');
           } else {
             Notify.show(utils.messageErreurPanier(data), 'error');
           }
@@ -1370,7 +1476,7 @@
         const lignes = Array.isArray(data.items) ? data.items : [];
         const ligne = (line && lignes[parseInt(line, 10) - 1]) || (key ? lignes.find((item) => item.key === key) : null);
         if (quantity > 0 && ligne && ligne.quantity < quantity && strings.cartQuantityLimited) {
-          Notify.show(strings.cartQuantityLimited.replace('[quantity]', String(ligne.quantity)), 'error');
+          Notify.show(utils.pluralString(strings.cartQuantityLimited, ligne.quantity).replace('[quantity]', String(ligne.quantity)), 'error');
         }
       } catch (error) {
         console.error('Could not update the cart:', error);
@@ -1442,53 +1548,33 @@
       });
 
       this.modal.addEventListener('click', (e) => {
-        const qtyBtn = e.target.closest('[data-qty]');
-        if (qtyBtn) {
-          const input = this.modal.querySelector('[data-quick-view-qty]');
-          const next = parseInt(input.value, 10) + parseInt(qtyBtn.dataset.qty, 10);
-          if (next >= 1) input.value = next;
-          return;
-        }
-        if (e.target.closest('[data-quick-view-add]')) this.addToCart();
-      });
-
-      this.modal.addEventListener('change', (e) => {
-        if (e.target.closest('[data-quick-view-option]')) this.selectVariant();
+        const qtyBtn = e.target.closest('[data-product-qty]');
+        if (!qtyBtn) return;
+        const input = qtyBtn.closest('.product-quantity')?.querySelector('[data-quantity-input]');
+        if (input) utils.stepQuantity(input, parseInt(qtyBtn.dataset.productQty, 10));
       });
     },
 
+    /**
+     * Le contenu est rendu par le serveur : sections/quick-view-product.liquid
+     * demandee a l'API de rendu de section sur l'adresse du produit. Prix,
+     * variantes (option_values au changement, voir VariantSwap), regles de
+     * quantite, abonnements et formulaire d'ajout sont ceux de la fiche.
+     */
     async open(handle, trigger) {
+      const body = this.modal.querySelector('[data-quick-view-body]');
       try {
-        const response = await fetch(utils.localizedPath(`/products/${handle}.js`));
+        const url = new URL(utils.localizedPath(`/products/${handle}`), window.location.origin);
+        url.searchParams.set('section_id', 'quick-view-product');
+        const response = await fetch(url.toString());
         if (!response.ok) throw new Error(response.status);
-        const product = await response.json();
-        this.product = product;
-        this.currentVariant = product.variants.find((v) => v.available) || product.variants[0];
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const root = doc.querySelector('[data-product-root]');
+        if (!root || !body) throw new Error('quick-view-product');
+        body.replaceChildren(root);
 
-        const $ = (sel) => this.modal.querySelector(sel);
-        const image = $('[data-quick-view-image]');
-        if (image) {
-          if (product.featured_image) {
-            image.src = product.featured_image;
-            image.alt = product.title;
-            image.hidden = false;
-          } else {
-            image.hidden = true;
-          }
-        }
-        const set = (sel, value) => {
-          const el = $(sel);
-          if (el) el.textContent = value || '';
-        };
-        set('[data-quick-view-vendor]', product.vendor);
-        set('[data-quick-view-title]', product.title);
-        set('[data-quick-view-description]', this.truncate(product.description));
-
-        const link = $('[data-quick-view-link]');
-        if (link) link.href = product.url;
-
-        this.renderOptions();
-        this.renderVariantState();
+        const title = body.querySelector('#QuickViewTitle');
+        if (title) this.modal.setAttribute('aria-labelledby', 'QuickViewTitle');
 
         const active = document.activeElement;
         this.lastFocus = active && active !== document.body ? active : trigger || null;
@@ -1500,154 +1586,6 @@
         console.error('Quick view unavailable:', error);
         // Repli : on laisse le client aller sur la fiche produit.
         window.location.href = utils.localizedPath(`/products/${handle}`);
-      }
-    },
-
-    truncate(html) {
-      const text = (html || '').replace(/<[^>]*>/g, '');
-      return text.length > 200 ? text.slice(0, 200) + '...' : text;
-    },
-
-    renderOptions() {
-      const container = this.modal.querySelector('[data-quick-view-variants]');
-      if (!container) return;
-      container.replaceChildren();
-      if (!this.product.options || this.product.variants.length <= 1) return;
-
-      const names = this.product.options.map((o) => (typeof o === 'string' ? o : o.name));
-      const valuesFor = (index) => {
-        const seen = [];
-        this.product.variants.forEach((v) => {
-          const val = v.options[index];
-          if (val && seen.indexOf(val) === -1) seen.push(val);
-        });
-        return seen;
-      };
-
-      // Meme regle que sections/main-product.liquid : une valeur est disponible
-      // des qu'UNE variante vendable la porte. L'apercu rapide la lisait de la
-      // liste complete des variantes, donc il montrait des valeurs que la fiche
-      // cachait. Reglage coupe, la valeur reste et part `disabled` (barree par
-      // la feuille globale, annoncee indisponible, non selectionnable) : c'est
-      // l'etat que la fiche rend aussi. La regle ne depend pas de la selection
-      // en cours, donc le changement de variante n'a rien a reprendre.
-      const hideUnavailable = themeSettings.variantHideUnavailable === true;
-      const isAvailable = (index, value) =>
-        this.product.variants.some((v) => v.available && v.options[index] === value);
-
-      // Construit par le DOM (textContent, setAttribute) : un nom ou une valeur
-      // d'option ne peut jamais etre interprete comme du HTML.
-      names.forEach((name, i) => {
-        const selected = this.currentVariant.options[i];
-        const wrapper = document.createElement('div');
-        wrapper.className = 'product-variant';
-
-        const label = document.createElement('span');
-        label.className = 'product-variant__label';
-        label.textContent = name;
-
-        const group = document.createElement('div');
-        group.className = 'product-variant__options';
-        group.setAttribute('role', 'radiogroup');
-        group.setAttribute('aria-label', name);
-
-        valuesFor(i).forEach((value, vi) => {
-          const available = isAvailable(i, value);
-          if (hideUnavailable && !available) return;
-
-          const id = `qv-opt-${i}-${vi}`;
-          const option = document.createElement('div');
-          option.className = 'product-variant__option';
-
-          const input = document.createElement('input');
-          input.type = 'radio';
-          input.name = `qv-option-${i}`;
-          input.value = value;
-          input.id = id;
-          input.className = 'product-variant__option-input';
-          input.disabled = !available;
-          input.setAttribute('data-quick-view-option', '');
-          input.setAttribute('data-option-index', String(i));
-          if (value === selected) {
-            input.defaultChecked = true;
-            input.checked = true;
-          }
-
-          const optionLabel = document.createElement('label');
-          optionLabel.htmlFor = id;
-          optionLabel.className = 'product-variant__option-label';
-          optionLabel.textContent = value;
-
-          option.append(input, optionLabel);
-          group.appendChild(option);
-        });
-
-        wrapper.append(label, group);
-        container.appendChild(wrapper);
-      });
-    },
-
-    selectVariant() {
-      const chosen = [];
-      this.modal.querySelectorAll('[data-quick-view-option]:checked').forEach((input) => {
-        chosen[Number(input.dataset.optionIndex)] = input.value;
-      });
-      const match = this.product.variants.find((v) => v.options.every((opt, i) => opt === chosen[i]));
-      if (match) {
-        this.currentVariant = match;
-        this.renderVariantState();
-      }
-    },
-
-    renderVariantState() {
-      const v = this.currentVariant;
-      const $ = (sel) => this.modal.querySelector(sel);
-
-      const price = $('[data-quick-view-price]');
-      if (price) price.textContent = utils.formatMoney(v.price);
-
-      const compare = $('[data-quick-view-compare]');
-      if (compare) {
-        const onSale = v.compare_at_price && v.compare_at_price > v.price;
-        compare.textContent = onSale ? utils.formatMoney(v.compare_at_price) : '';
-        compare.hidden = !onSale;
-      }
-
-      const addBtn = $('[data-quick-view-add]');
-      const addText = $('[data-quick-view-add-text]');
-      if (addBtn) addBtn.disabled = !v.available;
-      if (addText) addText.textContent = v.available ? strings.addToCart : strings.soldOut;
-    },
-
-    async addToCart() {
-      const addBtn = this.modal.querySelector('[data-quick-view-add]');
-      const variantId = this.currentVariant && this.currentVariant.id;
-      if (!variantId) return;
-
-      const qtyInput = this.modal.querySelector('[data-quick-view-qty]');
-      const quantity = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1, 10) || 1);
-
-      addBtn?.classList.add('is-loading');
-      try {
-        const response = await fetch(routes.cart_add_url || '/cart/add', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.assign({ items: [{ id: variantId, quantity: quantity }] }, Cart.sectionsRequest()))
-        });
-        const data = await utils.lireJsonPanier(response);
-        if (!response.ok || !data) {
-          Notify.show(utils.messageErreurPanier(data, strings.cartAddError), 'error');
-          return;
-        }
-        await Cart.refresh({ sections: data.sections });
-        this.close();
-        Cart.open();
-        Notify.show(strings.cartAdded);
-      } catch (error) {
-        console.error('Ajout quick view impossible:', error);
-        Notify.show(strings.cartError, 'error');
-      } finally {
-        addBtn?.classList.remove('is-loading');
       }
     },
 
@@ -1849,7 +1787,7 @@
       }
 
       try {
-        const locale = window.themeLocale || document.documentElement.lang;
+        const locale = themeData.locale || document.documentElement.lang;
         const display = new Intl.DisplayNames([locale], { type: 'region' });
         const name = display.of(code);
         if (name && name !== code) return name;
@@ -1963,7 +1901,7 @@
          * sur la page anglaise. On passe donc par routes.root_url, qui porte
          * le prefixe de la locale affichee (/en, /fr...).
          */
-        const root = (window.routes && window.routes.root_url) || '/';
+        const root = routes.root_url || '/';
         const endpoint = `${root.replace(/\/$/, '')}/browsing_context_suggestions.json`;
         const res = await fetch(endpoint);
         if (!res.ok) return;
@@ -1999,33 +1937,18 @@
       if (!section) return;
       if (section.dataset.variantsBound === 'true') return;
       section.dataset.variantsBound = 'true';
-
-      const json = section.querySelector('[data-product-json]');
-      if (!json) return;
-
       this.section = section;
-      this.product = JSON.parse(json.textContent);
-      this.form = section.querySelector('[data-type="add-to-cart-form"]');
-      this.variantInput = this.form?.querySelector('[data-product-variant-id]');
-      this.currentVariant =
-        this.product.variants.find((v) => String(v.id) === String(this.variantInput?.value)) || this.product.variants[0];
-
       this.bindEvents();
     },
 
     bindEvents() {
       const section = this.section;
 
-      section.addEventListener('change', (e) => {
-        if (e.target.closest('[data-option-value]')) this.onOptionChange();
-      });
-
       section.addEventListener('click', (e) => {
         const qtyBtn = e.target.closest('[data-product-qty]');
         if (qtyBtn) {
-          const input = section.querySelector('.product-quantity__input');
-          const next = parseInt(input.value, 10) + parseInt(qtyBtn.dataset.productQty, 10);
-          if (next >= 1) input.value = next;
+          const input = qtyBtn.closest('.product-quantity')?.querySelector('[data-quantity-input]');
+          if (input) utils.stepQuantity(input, parseInt(qtyBtn.dataset.productQty, 10));
           return;
         }
 
@@ -2076,6 +1999,9 @@
         const active = i === index;
         slide.classList.toggle('is-active', active);
         slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        // Panneau d'onglet : seul le panneau visible recoit le focus (Tab sort
+        // de l'onglet vers son panneau).
+        if (slide.getAttribute('role') === 'tabpanel') slide.setAttribute('tabindex', active ? '0' : '-1');
       });
       thumbs.forEach((thumb, i) => {
         const actif = i === index;
@@ -2085,101 +2011,108 @@
         // de tabulation, les fleches font le reste (APG Tabs).
         thumb.setAttribute('tabindex', actif ? '0' : '-1');
       });
+    }
+  };
+
+  // ============================================
+  // CHANGEMENT DE VARIANTE (fiche et apercu rapide)
+  // ============================================
+  /**
+   * La variante se resout COTE SERVEUR. Au changement d'une option, on
+   * redemande la section a l'API de rendu de section avec les valeurs
+   * d'option choisies (option_values = identifiants des valeurs) ; Shopify
+   * rend la variante qui leur correspond, sa disponibilite par valeur
+   * (product_option_value.available), son prix, son prix unitaire, ses regles
+   * de quantite et le retrait en magasin. Les parties marquees
+   * data-variant-swap sont remplacees par celles du serveur, puis le focus
+   * revient au champ que le visiteur vient de changer.
+   *
+   * Conteneur : [data-product-root] avec data-section-id et data-product-url.
+   */
+  const VariantSwap = {
+    init() {
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener('change', (e) => {
+        const input = e.target.closest('[data-option-value]');
+        if (!input) return;
+        const root = input.closest('[data-product-root]');
+        if (root) this.update(root, input);
+      });
     },
 
-    onOptionChange() {
-      const chosen = [];
-      // Boutons radio OU menus deroulants, selon le reglage du selecteur.
-      this.section.querySelectorAll('[data-option-value]').forEach((el) => {
+    selectedValueIds(root) {
+      const ids = [];
+      root.querySelectorAll('[data-option-value]').forEach((el) => {
         if (el.tagName === 'SELECT') {
-          chosen[Number(el.dataset.optionIndex)] = el.value;
-        } else if (el.checked) {
-          chosen[Number(el.dataset.optionIndex)] = el.value;
+          const opt = el.selectedOptions[0];
+          if (opt && opt.dataset.optionValueId) ids.push(opt.dataset.optionValueId);
+        } else if (el.checked && el.dataset.optionValueId) {
+          ids.push(el.dataset.optionValueId);
         }
       });
-
-      const variant = this.product.variants.find(
-        (v) => v.options.length === chosen.length && v.options.every((opt, i) => opt === chosen[i])
-      );
-      this.currentVariant = variant || null;
-      this.updateVariant(variant);
+      return ids;
     },
 
-    updateVariant(variant) {
-      const section = this.section;
-      const addBtn = section.querySelector('[data-add-to-cart]');
-      const addText = section.querySelector('.product-add-to-cart__text');
+    async update(root, input) {
+      const sectionId = root.dataset.sectionId;
+      const productUrl = root.dataset.productUrl;
+      if (!sectionId || !productUrl) return;
 
-      if (!variant) {
-        if (addBtn) addBtn.disabled = true;
-        if (addText) addText.textContent = strings.unavailable;
+      this.controller?.abort();
+      this.controller = new AbortController();
+      const url = new URL(productUrl, window.location.origin);
+      url.searchParams.set('option_values', this.selectedValueIds(root).join(','));
+      url.searchParams.set('section_id', sectionId);
+
+      let doc;
+      try {
+        const response = await fetch(url.toString(), { signal: this.controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        Notify.show(strings.variantError, 'error');
         return;
       }
 
-      if (this.variantInput) this.variantInput.value = variant.id;
+      const fresh = doc.querySelector('[data-product-root]');
+      if (!fresh) return;
+      const focusId = input.id;
 
-      const url = new URL(window.location.href);
-      url.searchParams.set('variant', variant.id);
-      window.history.replaceState({}, '', url.toString());
-
-      const amount = section.querySelector('.product-info__price-amount');
-      const compare = section.querySelector('.product-info__price-compare');
-      const badge = section.querySelector('.product-info__price-badge');
-      const onSale = variant.compare_at_price && variant.compare_at_price > variant.price;
-
-      if (amount) {
-        amount.textContent = utils.formatMoney(variant.price);
-        amount.classList.toggle('product-info__price-amount--sale', !!onSale);
-      }
-      if (compare) {
-        compare.textContent = onSale ? utils.formatMoney(variant.compare_at_price) : '';
-        compare.hidden = !onSale;
-      }
-      if (badge) {
-        badge.hidden = !onSale;
-        if (onSale) {
-          badge.textContent = `-${Math.round((1 - variant.price / variant.compare_at_price) * 100)}%`;
-        }
-      }
-
-      // Prix a l'unite (obligation UE pour les ventes au poids/volume/longueur).
-      // La mesure ne figure pas de facon fiable dans `product | json` : elle est
-      // emise par la section dans [data-unit-json].
-      const unitWrap = section.querySelector('[data-unit-price]');
-      if (unitWrap) {
-        if (this.unitData === undefined) {
-          const unitJson = section.querySelector('[data-unit-json]');
-          try {
-            this.unitData = unitJson ? JSON.parse(unitJson.textContent) : null;
-          } catch (e) {
-            this.unitData = null;
-          }
-        }
-        const u = this.unitData && this.unitData[variant.id];
-        const unitText = unitWrap.querySelector('[data-unit-price-text]');
-        if (u && u.unit) {
-          const ref = u.ref && u.ref !== 1 ? u.ref + ' ' : '';
-          if (unitText) unitText.textContent = u.unit + ' / ' + ref + u.measure;
-          unitWrap.hidden = false;
-        } else {
-          unitWrap.hidden = true;
-        }
-      }
-
-      if (addBtn) addBtn.disabled = !variant.available;
-      if (addText) addText.textContent = variant.available ? strings.addToCart : strings.soldOut;
-
-      section.querySelectorAll('[data-option-selected]').forEach((el, i) => {
-        el.textContent = variant.options[i];
+      fresh.querySelectorAll('[data-variant-swap]').forEach((el) => {
+        const key = el.dataset.variantSwap;
+        const current = root.querySelector(`[data-variant-swap="${key}"]`);
+        if (current) current.replaceWith(el);
       });
 
-      const sku = section.querySelector('[data-product-sku]');
-      if (sku) {
-        sku.textContent = variant.sku || '';
-        sku.closest('[data-product-sku-wrapper]')?.toggleAttribute('hidden', !variant.sku);
+      // Champ cache de la variante : la valeur change, l'element reste (la
+      // banniere de paiement en plusieurs fois ecoute son evenement change).
+      const freshId = fresh.querySelector('[data-product-variant-id]');
+      const idInput = root.querySelector('[data-product-variant-id]');
+      if (freshId && idInput && idInput.value !== freshId.value) {
+        idInput.value = freshId.value;
+        idInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      Pickup.refresh(variant.id);
+      // Regles de quantite de la nouvelle variante.
+      const rules = root.querySelector('[data-variant-swap="qty-rules"]');
+      const qty = root.querySelector('[data-quantity-input]');
+      if (rules && qty) {
+        qty.min = rules.dataset.min || '1';
+        qty.step = rules.dataset.step || '1';
+        if (rules.dataset.max) qty.max = rules.dataset.max;
+        else qty.removeAttribute('max');
+        utils.stepQuantity(qty, 0);
+      }
+
+      if (root.dataset.updateUrl === 'true' && freshId) {
+        const pageUrl = new URL(window.location.href);
+        pageUrl.searchParams.set('variant', freshId.value);
+        window.history.replaceState({}, '', pageUrl.toString());
+      }
+
+      if (focusId) document.getElementById(focusId)?.focus();
     }
   };
 
@@ -2209,36 +2142,164 @@
         liste.hidden = ouvert;
       });
     },
+  };
 
-    async refresh(variantId) {
-      const conteneur = document.querySelector('[data-pickup-availability]');
-      if (!conteneur || !variantId) return;
+  // ============================================
+  // PREFERENCES DE COOKIES (banniere de Shopify)
+  // ============================================
+  /**
+   * Le bouton du pied de page rouvre la banniere de consentement de Shopify ;
+   * il n'apparait que si elle est chargee sur la boutique.
+   */
+  const CookiePreferences = {
+    ouvrir() {
+      if (window.privacyBanner && typeof window.privacyBanner.showPreferences === 'function') {
+        window.privacyBanner.showPreferences();
+        return true;
+      }
+      return false;
+    },
+    init() {
+      const items = document.querySelectorAll('[data-cookie-preferences-item]');
+      if (!items.length) return;
+      const reveler = () => {
+        const dispo = !!(window.privacyBanner && typeof window.privacyBanner.showPreferences === 'function');
+        items.forEach((item) => {
+          item.hidden = !dispo;
+        });
+      };
+      reveler();
+      window.addEventListener('load', reveler, { once: true });
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-cookie-preferences]')) this.ouvrir();
+      });
+    }
+  };
+
+  // ============================================
+  // PAYS D'UNE ADRESSE : LA SAISIE REAFFICHEE
+  // ============================================
+  /**
+   * Apres une erreur, Shopify renvoie la page avec la saisie dans form.country
+   * (data-default) : la liste des pays la reselectionne, au lieu de revenir
+   * au premier pays.
+   */
+  const AddressCountry = {
+    init(scope) {
+      (scope || document).querySelectorAll('[data-address-country][data-default]').forEach((select) => {
+        const voulu = select.dataset.default;
+        if (!voulu) return;
+        const option = Array.from(select.options).find((o) => o.value === voulu || o.text === voulu);
+        if (option) select.value = option.value;
+      });
+    }
+  };
+
+  // ============================================
+  // DEFILEMENT CONTINU (bandeau de logos) : BOUTON PAUSE
+  // ============================================
+  /**
+   * Un defilement infini doit pouvoir etre arrete par une commande (WCAG
+   * 2.2.2) : le bouton pose la classe is-paused sur le bandeau qu'il commande
+   * et dit l'action suivante (Pause / Lecture).
+   */
+  const Marquee = {
+    init() {
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-marquee-toggle]');
+        if (!btn) return;
+        const marquee = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!marquee) return;
+        const paused = marquee.classList.toggle('is-paused');
+        btn.textContent = paused ? btn.dataset.labelPlay : btn.dataset.labelPause;
+      });
+    }
+  };
+
+  // ============================================
+  // RANGEES A GLISSER : BOUTONS PRECEDENT / SUIVANT
+  // ============================================
+  /**
+   * Une rangee qui defile au glisser recoit deux boutons (commande a un seul
+   * pointeur) : [data-scroll-target] nomme l'id de la rangee, data-scroll-dir
+   * le sens. Le pas est la largeur d'un element ; le defilement doux suit la
+   * preference de mouvement reduit.
+   */
+  const ScrollButtons = {
+    init() {
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-scroll-target]');
+        if (!btn) return;
+        const list = document.getElementById(btn.dataset.scrollTarget);
+        if (!list) return;
+        const item = list.firstElementChild;
+        const pas = item ? item.getBoundingClientRect().width : list.clientWidth;
+        const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        list.scrollBy({ left: Number(btn.dataset.scrollDir || 1) * pas, behavior: reduit ? 'auto' : 'smooth' });
+      });
+    }
+  };
+
+  // ============================================
+  // LECTEURS TIERS (YouTube, Vimeo) AU CLIC
+  // ============================================
+  /**
+   * Le lecteur d'un tiers ne se pose qu'apres le clic du visiteur sur
+   * l'apercu, ou, pour un lecteur marque data-embed-auto, des que le
+   * consentement marketing est donne (API Customer Privacy de Shopify).
+   */
+  const ThirdPartyEmbed = {
+    init() {
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-embed-load]');
+        if (!btn) return;
+        const box = btn.closest('[data-third-party-embed]');
+        if (box) this.load(box, true);
+      });
+      // Consentement donne pendant la visite : les lecteurs automatiques
+      // se posent a ce moment-la.
+      document.addEventListener('visitorConsentCollected', (e) => {
+        if (e.detail && e.detail.marketingAllowed) this.loadAuto();
+      });
+      if (this.marketingAllowed()) this.loadAuto();
+    },
+
+    marketingAllowed() {
+      const privacy = window.Shopify && window.Shopify.customerPrivacy;
       try {
-        // La section se demande sur l'URL DU PRODUIT avec ?variant= : sur
-        // /variants/<id>/?section_id=pickup-availability, mesure faite,
-        // store_availabilities revient vide (107 octets) alors que la meme
-        // section sur l'URL produit en rend 850 avec le retrait.
-        const url = new URL(window.location.href);
-        url.search = '';
-        url.searchParams.set('variant', variantId);
-        url.searchParams.set('section_id', 'pickup-availability');
-        const reponse = await fetch(url.toString());
-        if (!reponse.ok) return;
-        const html = await reponse.text();
-        const recu = new DOMParser().parseFromString(html, 'text/html');
-        const neuf = recu.querySelector('.pickup-availability__summary');
-        // Une reponse sans retrait ne doit pas EFFACER celui qui est affiche :
-        // ou la variante n'a pas de point de retrait, ou la requete n'a rien
-        // rendu. On ne remplace que ce qu'on a mesure.
-        if (neuf) {
-          conteneur.innerHTML = neuf.outerHTML;
-        } else if (recu.querySelector('[data-pickup-empty]')) {
-          conteneur.innerHTML = '';
-        }
-      } catch (e) {
-        /* la disponibilite rendue au chargement reste affichee */
+        return !!(privacy && typeof privacy.marketingAllowed === 'function' && privacy.marketingAllowed());
+      } catch (err) {
+        return false;
       }
     },
+
+    loadAuto() {
+      // Mouvement reduit : aucune lecture ne demarre seule.
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('[data-third-party-embed][data-embed-auto]').forEach((box) => this.load(box, false));
+    },
+
+    load(box, focus) {
+      if (box.dataset.embedLoaded === 'true') return;
+      box.dataset.embedLoaded = 'true';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'embed-tiers__frame';
+      iframe.src = box.dataset.embedSrc;
+      iframe.title = box.dataset.embedTitle || '';
+      iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      iframe.setAttribute('allowfullscreen', '');
+      box.replaceChildren(iframe);
+      if (focus) iframe.focus();
+      box.dispatchEvent(new CustomEvent('embed:loaded', { bubbles: true }));
+    }
   };
 
   // ============================================
@@ -2255,6 +2316,10 @@
         if (e.target.closest('.product-gallery__zoom')) {
           const active = document.querySelector('.product-gallery__slide.is-active img');
           if (active && this.image) {
+            // srcset et sizes avec la source : le navigateur choisit la
+            // largeur utile a l'ecran au lieu de la seule URL de 2000 px.
+            this.image.srcset = active.dataset.zoomSrcset || active.srcset || '';
+            this.image.sizes = '90vw';
             this.image.src = active.dataset.zoomSrc || active.src;
             this.image.alt = active.alt || '';
             this.lastFocus = document.activeElement;
@@ -2345,30 +2410,25 @@
         }
       });
 
-      const form = section.querySelector('[data-filter-form]');
-      if (form) {
-        form.addEventListener(
-          'change',
-          utils.debounce(() => form.submit(), 400)
-        );
-      }
+      // Filtres et tri s'appliquent par leur bouton d'envoi (WCAG 3.2.2) :
+      // changer une case ou la liste de tri ne recharge plus la page.
 
-      const sort = section.querySelector('[data-sort-select]');
-      sort?.addEventListener('change', (e) => {
-        const url = new URL(window.location.href);
-        url.searchParams.set('sort_by', e.target.value);
-        url.searchParams.delete('page');
-        window.location.href = url.toString();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        if (e.defaultPrevented) return;
-        if (!this.filters || !this.filters.classList.contains('is-open')) return;
-        if (!utils.echapPourMoi(this.filters)) return;
-        e.preventDefault();
-        this.closeFilters();
-      });
+      // Un seul ecouteur Echap par panneau : celui d'un rendu precedent de la
+      // section (editeur) est retire par son signal.
+      this.escapeController?.abort();
+      this.escapeController = new AbortController();
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key !== 'Escape') return;
+          if (e.defaultPrevented) return;
+          if (!this.filters || !this.filters.classList.contains('is-open')) return;
+          if (!utils.echapPourMoi(this.filters)) return;
+          e.preventDefault();
+          this.closeFilters();
+        },
+        { signal: this.escapeController.signal }
+      );
     },
 
     openFilters() {
@@ -2500,13 +2560,31 @@
       const url = new URL(routes.predictive_search_url, window.location.origin);
       url.searchParams.set('q', terms);
       url.searchParams.set('section_id', 'predictive-search');
-      url.searchParams.set('resources[type]', 'product,collection,page,article');
+      url.searchParams.set('resources[type]', 'query,product,collection,page,article');
       url.searchParams.set('resources[limit]', '4');
       url.searchParams.set('resources[limit_scope]', 'each');
+      // Produits epuises en fin de liste plutot que caches : le client les
+      // trouve, sans qu'ils passent devant ce qui est disponible.
+      url.searchParams.set('resources[options][unavailable_products]', 'last');
+
+      // Limite de debit atteinte (429) : on attend le delai que Shopify donne
+      // (Retry-After) avant toute nouvelle requete, au lieu de repartir en rafale.
+      if (this.retryAt && Date.now() < this.retryAt) {
+        this.showError();
+        return;
+      }
 
       try {
         const response = await fetch(url.toString(), { signal: controller.signal });
-        if (!response.ok) throw new Error(`Predictive search failed: ${response.status}`);
+        if (!response.ok) {
+          // 429 : on retient le delai de Shopify ; toute erreur passe par le
+          // catch, qui affiche et annonce le message.
+          if (response.status === 429) {
+            const attente = parseInt(response.headers.get('Retry-After') || '1', 10);
+            this.retryAt = Date.now() + (Number.isNaN(attente) ? 1 : attente) * 1000;
+          }
+          throw new Error(`Predictive search failed: ${response.status}`);
+        }
         const html = await response.text();
         this.cache.set(terms, html);
         // Le texte a change pendant la requete : ce resultat n'est plus le bon.
@@ -2528,7 +2606,7 @@
       this.list.replaceChildren();
       this.lastTerms = '';
       this.setActive(-1);
-      const message = (window.themeStrings && window.themeStrings.searchError) || '';
+      const message = strings.searchError || '';
       if (this.empty && message) {
         this.empty.textContent = message;
         this.empty.hidden = false;
@@ -2798,10 +2876,14 @@
       // Le besoin de la liste change une fois les polices chargees : on
       // remesure alors une fois (c'etait le role de l'observation de la liste).
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          header.classList.remove('is-nav-condensed');
-          measure();
-        });
+        document.fonts.ready
+          .then(() => {
+            header.classList.remove('is-nav-condensed');
+            measure();
+          })
+          .catch(() => {
+            /* polices indisponibles : la mesure faite au chargement reste valable */
+          });
       }
     },
 
@@ -2862,8 +2944,17 @@
           return;
         }
 
-        // --- Sous-menus desktop au clavier ---
+        // --- Sous-menus desktop : le bouton voisin du lien les ouvre et les
+        // ferme, a la souris, au doigt et au clavier ---
         const dropdown = e.target.closest('[data-dropdown-trigger]');
+        if (dropdown) {
+          const item = dropdown.closest('.header__nav-item');
+          const ouvert = dropdown.getAttribute('aria-expanded') === 'true';
+          dropdown.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+          item?.classList.toggle('is-open', !ouvert);
+          item?.classList.toggle('is-closed-by-esc', ouvert);
+          return;
+        }
         if (!dropdown) {
           document.querySelectorAll('[data-dropdown-trigger][aria-expanded="true"]').forEach((el) => {
             el.setAttribute('aria-expanded', 'false');
@@ -3128,7 +3219,10 @@
       const toggle = document.querySelector('[data-hero-video-toggle]');
       const iconPlay = toggle?.querySelector('[data-icon-play]');
       const iconPause = toggle?.querySelector('[data-icon-pause]');
-      const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Preference ECOUTEE, pas lue une seule fois : activee pendant la
+      // visite, la video s'arrete ; retiree, la lecture reprend.
+      const motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const reduit = !!(motion && motion.matches);
 
       const sync = () => {
         if (!toggle) return;
@@ -3149,6 +3243,10 @@
 
       video.addEventListener('play', sync);
       video.addEventListener('pause', sync);
+      motion?.addEventListener?.('change', (e) => {
+        if (e.matches) video.pause();
+        else video.play().catch(() => {});
+      });
       toggle?.addEventListener('click', () => {
         if (video.paused) {
           video.play().catch(() => {});
@@ -3165,8 +3263,8 @@
   /**
    * Apres un envoi, Shopify renvoie la page avec une ancre (#contact_form,
    * #ContactForm…) ou un parametre (?customer_posted=true). Le navigateur
-   * donne alors le focus a la cible de l'ancre, ce qui ANNULE l'attribut
-   * autofocus du bloc de message : mesure sur la demo, le focus restait sur
+   * donne alors le focus a la cible de l'ancre, ce qui annulait l'ancien
+   * attribut autofocus du bloc de message : mesure sur la demo, le focus restait sur
    * <body> apres une erreur de contact, de newsletter et de commentaire.
    *
    * On le repose donc en JavaScript, sur le premier message rendu par la page
@@ -3184,7 +3282,7 @@
         document.querySelectorAll('[role="alert"][tabindex="-1"], [role="status"][tabindex="-1"]')
       );
       const cible =
-        candidats.find((el) => el.hasAttribute('autofocus') && visible(el)) || candidats.find(visible);
+        candidats.find((el) => el.hasAttribute('data-focus-on-load') && visible(el)) || candidats.find(visible);
       if (!cible) return;
 
       // Le focus est repose PLUSIEURS FOIS, et la fenetre de 1.6.1 (rAF, load,
@@ -3302,6 +3400,12 @@
     QuickView.init();
     Markets.init();
     ProductVariants.init(scope);
+    VariantSwap.init();
+    ThirdPartyEmbed.init();
+    ScrollButtons.init();
+    Marquee.init();
+    AddressCountry.init(scope);
+    CookiePreferences.init();
     ProductZoom.init();
     CollectionFilters.init(scope);
     Recommendations.init(scope);
@@ -3371,7 +3475,8 @@
    */
   document.addEventListener('shopify:block:select', (e) => {
     if (!(e.target instanceof Element)) return;
-    e.target.scrollIntoView({ block: 'nearest', inline: 'start', behavior: e.detail?.load ? 'auto' : 'smooth' });
+    const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    e.target.scrollIntoView({ block: 'nearest', inline: 'start', behavior: e.detail?.load || reduit ? 'auto' : 'smooth' });
   });
 
   document.addEventListener('shopify:block:select', (e) => {

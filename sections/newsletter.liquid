@@ -88,6 +88,7 @@
 
   .newsletter__form {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-xs);
     max-width: 480px;
     margin: 0 auto;
@@ -118,8 +119,8 @@
     font-family: var(--font-body);
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.1em);
+    text-transform: var(--btn-transform, uppercase);
     background-color: {{ section.settings.color_scheme.settings.primary_button }};
     color: {{ section.settings.color_scheme.settings.on_primary_button }};
     border: none;
@@ -128,9 +129,26 @@
     white-space: nowrap;
   }
 
-  .newsletter__button:hover {
-    background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    .newsletter__button:hover {
+      background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
+      transform: translateY(-1px);
+    }
+  }
+
+  .newsletter__label {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    text-align: start;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+  }
+
+  .newsletter__privacy {
+    color: inherit;
+    text-decoration: underline;
   }
 
   .newsletter__disclaimer {
@@ -160,6 +178,7 @@
 {%- endstyle -%}
 
 {%- assign newsletter_errors_id = 'NewsletterErrors-' | append: section.id -%}
+{%- assign newsletter_form_id = 'CustomerForm-' | append: section.id -%}
 <div class="newsletter color-{{ section.settings.color_scheme }}" data-section-id="{{ section.id }}">
   <div class="newsletter__inner">
     <p class="newsletter__pretitle">{%- if section.settings.pretitle != blank -%}{{ section.settings.pretitle | escape }}{%- else -%}{{ 'sections.newsletter.default_pretitle' | t }}{%- endif -%}</p>
@@ -168,9 +187,18 @@
 
     <p class="newsletter__description">{%- if section.settings.description != blank -%}{{ section.settings.description | escape }}{%- else -%}{{ 'sections.newsletter.default_description' | t }}{%- endif -%}</p>
 
-    {%- form 'customer', class: 'newsletter__form' -%}
+    {%- comment -%}
+      Champ obligatoire dit A L'ECRAN, pas seulement au lecteur d'ecran :
+      libelle visible avec son asterisque, et la legende de l'asterisque avant
+      le formulaire.
+    {%- endcomment -%}
+    {% render 'required-note' %}
+    {%- form 'customer', id: newsletter_form_id, class: 'newsletter__form' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">
-      <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'newsletter.email_label' | t }}</label>
+      <label class="newsletter__label" for="NewsletterEmail-{{ section.id }}">
+        {{- 'newsletter.email_label' | t -}}
+        <span class="required-mark" aria-hidden="true">*</span>
+      </label>
       <input
         type="email"
         id="NewsletterEmail-{{ section.id }}"
@@ -190,7 +218,7 @@
       </button>
 
       {%- if form.posted_successfully? -%}
-        <div class="newsletter__success" role="status" tabindex="-1" autofocus>
+        <div class="newsletter__success" role="status" tabindex="-1" data-focus-on-load>
           {% render 'icon', icon: 'check' %}
           <span>{{ 'newsletter.success' | t }}</span>
         </div>
@@ -200,23 +228,42 @@
           class="newsletter__error"
           role="alert"
           tabindex="-1"
-          autofocus
+          data-focus-on-load
         >
-          {{ form.errors | default_errors }}
+          {%- comment -%} Adresse mal formee : le format attendu, avec un exemple. {%- endcomment -%}
+          {%- if form.errors contains 'email' -%}
+            {{ 'general.forms.email_format' | t }}
+          {%- else -%}
+            {{ form.errors | default_errors }}
+          {%- endif -%}
         </div>
       {%- endif -%}
     {%- endform -%}
 
     {%- comment -%} Blocs d'application (formulaire d'une app d'e-mailing...). {%- endcomment -%}
     {%- for block in section.blocks -%}
-      {%- if block.type == '@app' -%}
-        <div class="newsletter__app-block" {{ block.shopify_attributes }}>
-          {% render block %}
-        </div>
-      {%- endif -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          <div class="newsletter__app-block" {{ block.shopify_attributes }}>
+            {% render block %}
+          </div>
+        {%- when 'custom_liquid' -%}
+          {%- if block.settings.custom_liquid != blank -%}
+            <div class="newsletter__app-block" {{ block.shopify_attributes }}>
+              {{ block.settings.custom_liquid }}
+            </div>
+          {%- endif -%}
+      {%- endcase -%}
     {%- endfor -%}
 
-    <p class="newsletter__disclaimer">{%- if section.settings.disclaimer != blank -%}{{ section.settings.disclaimer | escape }}{%- else -%}{{ 'sections.newsletter.default_disclaimer' | t }}{%- endif -%}</p>
+    {%- comment -%}
+      Information au point de collecte : la finalite, et le lien vers la
+      politique de confidentialite de la boutique.
+    {%- endcomment -%}
+    <p class="newsletter__disclaimer">
+      {%- if section.settings.disclaimer != blank -%}{{ section.settings.disclaimer | escape }}{%- else -%}{{ 'sections.newsletter.default_disclaimer' | t }}{%- endif -%}
+      {%- if shop.privacy_policy.url != blank %} <a href="{{ shop.privacy_policy.url }}" class="newsletter__privacy">{{ 'general.legal.privacy_policy' | t }}</a>{%- endif -%}
+    </p>
   </div>
 </div>
 
@@ -281,6 +328,19 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label",
+          "info": "t:blocs_communs.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
     }
   ]
 }

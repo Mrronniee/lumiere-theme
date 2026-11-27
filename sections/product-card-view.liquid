@@ -1,0 +1,21 @@
+{% comment %}
+  Section: carte produit seule.
+
+  Jamais posee dans un gabarit : la liste d'envies (assets/theme.js,
+  Wishlist) la demande a l'API de rendu de section sur l'adresse de chaque
+  produit enregistre (/products/<handle>?section_id=product-card-view). Elle
+  remplace l'ancien gabarit Liquid product.card (vue ?view=card) : le Theme
+  Store veut des gabarits JSON.
+{% endcomment %}
+{%- if product != blank -%}
+  {% render 'product-card', product: product, heading: 'h2' %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_card_view.name",
+  "tag": "div",
+  "class": "section-product-card-view",
+  "settings": []
+}
+{% endschema %}

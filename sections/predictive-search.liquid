@@ -11,7 +11,7 @@
 {%- if predictive_search.performed -%}
   {%- liquid
     assign ps = predictive_search.resources
-    assign ps_total = ps.products.size | plus: ps.collections.size | plus: ps.pages.size | plus: ps.articles.size
+    assign ps_total = ps.queries.size | plus: ps.products.size | plus: ps.collections.size | plus: ps.pages.size | plus: ps.articles.size
     if ps_total > 0
       assign ps_status = 'general.search.suggestions_count' | t: count: ps_total, terms: predictive_search.terms
     else
@@ -36,6 +36,31 @@
     data-status="{{ ps_status }}"
   >
     <div data-predictive-search-options>
+      {%- comment -%}
+        Suggestions de recherche (resources[type]=query) : des termes que la
+        boutique connait, qui menent a la page de resultats.
+      {%- endcomment -%}
+      {%- if ps.queries.size > 0 -%}
+        <div class="predictive-search__group" role="group" aria-labelledby="PredictiveSearchHeading-queries">
+          <p class="predictive-search__heading" id="PredictiveSearchHeading-queries" aria-hidden="true">
+            {{- 'general.search.queries' | t -}}
+          </p>
+          {%- for ps_query in ps.queries -%}
+            {%- assign ps_index = ps_index | plus: 1 -%}
+            <a
+              class="predictive-search__option"
+              id="PredictiveSearchOption-{{ ps_index }}"
+              href="{{ ps_query.url }}"
+              role="option"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span class="predictive-search__title">{{ ps_query.text | escape }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
       {%- if ps.products.size > 0 -%}
         <div class="predictive-search__group" role="group" aria-labelledby="PredictiveSearchHeading-products">
           <p class="predictive-search__heading" id="PredictiveSearchHeading-products" aria-hidden="true">

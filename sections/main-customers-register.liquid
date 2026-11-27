@@ -5,8 +5,20 @@
     <h1 class="page-shell__title">{{ 'customer.register.title' | t }}</h1>
   </div>
 
+  {%- comment -%}
+    La legende de l'asterisque se lit AVANT le premier champ etoile.
+  {%- endcomment -%}
+  {% render 'required-note' %}
+
   {%- form 'create_customer', class: 'customer__form' -%}
     {% render 'form-errors', form: form, id: errors_id %}
+    {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
+    {%- if form.errors contains 'email' -%}
+      <p class="form__hint" id="{{ errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
+    {%- endif -%}
+    {%- if form.errors contains 'password' -%}
+      <p class="form__hint" id="{{ errors_id }}-password">{{ 'general.forms.password_format' | t }}</p>
+    {%- endif -%}
 
     <label for="RegisterFirstName">
       {{ 'customer.register.first_name' | t }}
@@ -15,6 +27,7 @@
       type="text"
       id="RegisterFirstName"
       name="customer[first_name]"
+      value="{{ form.first_name | escape }}"
       autocomplete="given-name"
       {%- if form.errors contains 'first_name' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
     >
@@ -26,6 +39,7 @@
       type="text"
       id="RegisterLastName"
       name="customer[last_name]"
+      value="{{ form.last_name | escape }}"
       autocomplete="family-name"
       {%- if form.errors contains 'last_name' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
     >
@@ -38,8 +52,11 @@
       type="email"
       id="RegisterEmail"
       name="customer[email]"
-      autocomplete="email" required
-      {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
+      value="{{ form.email | escape }}"
+      autocomplete="email"
+      required
+      aria-required="true"
+      {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ errors_id }} {{ errors_id }}-email"{% endif -%}
     >
 
     <label for="RegisterPassword">
@@ -50,11 +67,13 @@
       type="password"
       id="RegisterPassword"
       name="customer[password]"
-      autocomplete="new-password" required
-      {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
+      autocomplete="new-password"
+      required
+      aria-required="true"
+      {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ errors_id }} {{ errors_id }}-password"{% endif -%}
     >
 
-    {% render 'required-note' %}
+    {% render 'privacy-notice', purpose: 'account' %}
 
     <button type="submit" class="btn btn--primary">{{ 'customer.register.submit' | t }}</button>
   {%- endform -%}

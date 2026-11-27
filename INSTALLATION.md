@@ -66,12 +66,12 @@ Navy: #1f2a44
 
 Matching is case-insensitive. A value that is already a valid CSS color
 (`black`, `#c0392b`) works without mapping, and anything unmapped falls back to
-a neutral grey rather than disappearing.
+a neutral gray rather than disappearing.
 
 ## 6. Build your pages
 
-Click **Add section** on any template. LUMIERE ships 28 sections, each with a
-ready preset: slideshow, hero, lookbook, gallery, multi-column, tabs, rich text,
+Click **Add section** on any template. LUMIERE ships 30 sections you can add,
+each with a ready preset: slideshow, hero, lookbook, gallery, multi-column, tabs, rich text,
 image with text, video banner, testimonials, reviews, FAQ, logo list, trust
 badges, comparison, countdown, size guide, map, featured collection(s), related
 products, blog posts, newsletter, contact, wishlist, divider and custom Liquid.

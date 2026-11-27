@@ -1,0 +1,53 @@
+{% doc %}
+  Lecteur video tiers (YouTube, Vimeo) charge au clic, jamais avec la page.
+
+  Le lecteur d'un tiers depose des traceurs : il ne se pose qu'apres une
+  action du visiteur (le bouton de lecture) ou un consentement marketing deja
+  donne par la banniere de cookies de Shopify (API Customer Privacy :
+  window.Shopify.customerPrivacy.marketingAllowed(), evenement
+  visitorConsentCollected). L'apercu nomme le fournisseur, la finalite et
+  renvoie a sa politique de confidentialite (assets/theme.js, ThirdPartyEmbed).
+
+  @param {string} src - L'adresse du lecteur (youtube-nocookie.com ou player.vimeo.com).
+  @param {string} provider - Le nom du fournisseur (« YouTube », « Vimeo »).
+  @param {string} policy - L'adresse de la politique de confidentialite du fournisseur.
+  @param {string} title - Le titre du lecteur, pour son iframe.
+  @param {image} [image] - L'image d'apercu.
+  @param {string} [sizes] - L'attribut sizes de l'image d'apercu.
+  @param {string} [alt] - Le texte alternatif de l'image d'apercu.
+  @param {string} [loading] - « eager » pour l'image qui ouvre la page (lazy sinon).
+  @param {boolean} [auto] - Poser le lecteur sans clic quand le consentement marketing est donne.
+
+  @example
+  {% render 'embed-tiers', src: embed_src, provider: 'YouTube', policy: 'https://policies.google.com/privacy', title: product.title, image: media.preview_image %}
+{% enddoc %}
+<div
+  class="embed-tiers"
+  data-third-party-embed
+  data-embed-src="{{ src | escape }}"
+  data-embed-title="{{ title | escape_once }}"
+  {% if auto %}data-embed-auto{% endif %}
+>
+  {%- if image != blank -%}
+    {%- liquid
+      assign apercu_alt = alt | default: image.alt
+      assign apercu_loading = loading | default: 'lazy'
+      comment
+        L'apercu qui ouvre la page (eager) est la grande image du premier
+        ecran : priorite haute, chargee avant les autres.
+      endcomment
+      assign apercu_priority = 'auto'
+      if apercu_loading == 'eager'
+        assign apercu_priority = 'high'
+      endif
+    -%}
+    {{ image | image_url: width: 1100 | image_tag: loading: apercu_loading, fetchpriority: apercu_priority, alt: apercu_alt, class: 'embed-tiers__poster', widths: '550, 720, 1100, 1440', sizes: sizes }}
+  {%- endif -%}
+  <div class="embed-tiers__consent">
+    <button type="button" class="embed-tiers__play" data-embed-load>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+      <span>{{ 'general.embed.play' | t: provider: provider }}</span>
+    </button>
+    <p class="embed-tiers__notice">{{ 'general.embed.notice_html' | t: provider: provider, link: policy }}</p>
+  </div>
+</div>

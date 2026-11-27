@@ -34,8 +34,10 @@
       transition: border-color var(--transition-fast);
     }
 
-    .markets-selectors__toggle:hover {
-      border-color: var(--color-primary);
+    @media (hover: hover) {
+      .markets-selectors__toggle:hover {
+        border-color: var(--color-primary);
+      }
     }
 
     .markets-selectors__toggle svg {
@@ -89,8 +91,10 @@
       text-align: left;
     }
 
-    .markets-selectors__item:hover {
-      background: var(--color-background);
+    @media (hover: hover) {
+      .markets-selectors__item:hover {
+        background: var(--color-background);
+      }
     }
 
     .markets-selectors__item.is-active {
@@ -130,21 +134,58 @@
       opacity: 1;
     }
 
-    /* Banniere changement de marche */  {%- endstyle -%}
+    .markets-selectors__current {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
 
+    .markets-selectors__iso {
+      text-transform: uppercase;
+    }
+
+    .markets-selectors__endonym {
+      display: inline-block;
+    }
+
+    .markets-selectors__endonym::first-letter {
+      text-transform: uppercase;
+    }
+
+    .markets-selectors__form {
+      display: contents;
+    }
+
+    .markets-selectors__noscript {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  {%- endstyle -%}
+
+  {%- liquid
+    if avec_formulaire
+      assign ms_suffixe = 'Header'
+    else
+      assign ms_suffixe = 'Mobile'
+    endif
+  -%}
   <div class="markets-selectors">
     {%- comment -%} SELECTEUR DE PAYS {%- endcomment -%}
     {%- if settings.show_country_selector and localization.available_countries.size > 1 -%}
       <div class="markets-selectors__group" data-market-dropdown>
-        <button type="button" class="markets-selectors__toggle" aria-expanded="false">
-          <span class="visually-hidden">{{ 'markets.country' | t }}{{ 'general.punctuation.colon' | t }}</span>
-          {%- if settings.show_country_flags -%}
-            <span class="markets-selectors__code">{{ localization.country.iso_code }}</span>
-          {%- endif -%}
-          <span>{{ localization.country.name }}</span>
+        <button type="button" class="markets-selectors__toggle" aria-expanded="false" aria-controls="MarketsCountries-{{ ms_suffixe }}">
+          <span class="visually-hidden">{{ 'markets.current_country' | t: country: localization.country.name }}</span>
+          <span class="markets-selectors__current" aria-hidden="true">
+            {%- if settings.show_country_flags -%}
+              <span class="markets-selectors__code">{{ localization.country.iso_code }}</span>
+            {%- endif -%}
+            <span>{{ localization.country.name }}</span>
+          </span>
           {% render 'icon', icon: 'chevron-down' %}
         </button>
-        <div class="markets-selectors__dropdown">
+        <div class="markets-selectors__dropdown" id="MarketsCountries-{{ ms_suffixe }}">
           {%- for country in localization.available_countries -%}
             <button
               type="button"
@@ -155,7 +196,7 @@
               {%- if settings.show_country_flags -%}
                 <span class="markets-selectors__code">{{ country.iso_code }}</span>
               {%- endif -%}
-              <span class="markets-selectors__label">{{ country.name }}</span>
+              <span class="markets-selectors__label">{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</span>
               <svg class="markets-selectors__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             </button>
           {%- endfor -%}
@@ -163,19 +204,25 @@
       </div>
     {%- endif -%}
 
-    {%- comment -%} SELECTEUR DE LANGUE {%- endcomment -%}
+    {%- comment -%}
+      SELECTEUR DE LANGUE. Les capitales et la majuscule initiale viennent de
+      la feuille (text-transform, ::first-letter) : le texte reste celui de
+      Shopify, lu et copie tel quel.
+    {%- endcomment -%}
     {%- if settings.show_language_selector and localization.available_languages.size > 1 -%}
       <div class="markets-selectors__group" data-market-dropdown>
-        <button type="button" class="markets-selectors__toggle" aria-expanded="false">
-          <span class="visually-hidden">{{ 'markets.language' | t }}{{ 'general.punctuation.colon' | t }}</span>
-          {%- if settings.language_selector_style == 'flags' -%}
-            <span>{{ localization.language.iso_code | upcase }}</span>
-          {%- else -%}
-            <span>{{ localization.language.endonym_name | capitalize }}</span>
-          {%- endif -%}
+        <button type="button" class="markets-selectors__toggle" aria-expanded="false" aria-controls="MarketsLanguages-{{ ms_suffixe }}">
+          <span class="visually-hidden">{{ 'markets.current_language' | t: language: localization.language.endonym_name }}</span>
+          <span class="markets-selectors__current" aria-hidden="true">
+            {%- if settings.language_selector_style == 'flags' -%}
+              <span class="markets-selectors__iso">{{ localization.language.iso_code }}</span>
+            {%- else -%}
+              <span class="markets-selectors__endonym">{{ localization.language.endonym_name }}</span>
+            {%- endif -%}
+          </span>
           {% render 'icon', icon: 'chevron-down' %}
         </button>
-        <div class="markets-selectors__dropdown">
+        <div class="markets-selectors__dropdown" id="MarketsLanguages-{{ ms_suffixe }}">
           {%- for language in localization.available_languages -%}
             <button
               type="button"
@@ -184,7 +231,7 @@
               data-language-code="{{ language.iso_code }}"
               {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
             >
-              <span class="markets-selectors__label">{{ language.endonym_name | capitalize }}</span>
+              <span class="markets-selectors__label markets-selectors__endonym">{{ language.endonym_name }}</span>
               <svg class="markets-selectors__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             </button>
           {%- endfor -%}
@@ -194,20 +241,23 @@
 
     {%- comment -%} SELECTEUR DE DEVISE {%- endcomment -%}
     {%- if settings.show_currency_selector and localization.available_countries.size > 1 -%}
+      {%- liquid
+        case settings.currency_format
+          when 'code'
+            assign ms_devise = cart.currency.iso_code
+          when 'name'
+            assign ms_devise = cart.currency.name
+          else
+            assign ms_devise = cart.currency.symbol | append: ' ' | append: cart.currency.iso_code
+        endcase
+      -%}
       <div class="markets-selectors__group" data-market-dropdown>
-        <button type="button" class="markets-selectors__toggle" aria-expanded="false">
-          <span class="visually-hidden">{{ 'markets.currency' | t }}{{ 'general.punctuation.colon' | t }}</span>
-          {%- case settings.currency_format -%}
-            {%- when 'code' -%}
-              <span>{{ cart.currency.iso_code }}</span>
-            {%- when 'name' -%}
-              <span>{{ cart.currency.name }}</span>
-            {%- else -%}
-              <span>{{ cart.currency.symbol }} {{ cart.currency.iso_code }}</span>
-          {%- endcase -%}
+        <button type="button" class="markets-selectors__toggle" aria-expanded="false" aria-controls="MarketsCurrencies-{{ ms_suffixe }}">
+          <span class="visually-hidden">{{ 'markets.current_currency' | t: currency: ms_devise }}</span>
+          <span class="markets-selectors__current" aria-hidden="true">{{ ms_devise }}</span>
           {% render 'icon', icon: 'chevron-down' %}
         </button>
-        <div class="markets-selectors__dropdown">
+        <div class="markets-selectors__dropdown" id="MarketsCurrencies-{{ ms_suffixe }}">
           {%- for country in localization.available_countries -%}
             <button
               type="button"
@@ -219,9 +269,9 @@
               {%- endif -%}
               <span class="markets-selectors__label">
                 {%- case settings.currency_format -%}
-                  {%- when 'code' -%}{{ country.currency.iso_code }}
-                  {%- when 'name' -%}{{ country.currency.name }}
-                  {%- else -%}{{ country.currency.symbol }} {{ country.currency.iso_code }}
+                  {%- when 'code' -%}{{ country.name }} ({{ country.currency.iso_code }})
+                  {%- when 'name' -%}{{ country.name }} ({{ country.currency.name }})
+                  {%- else -%}{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
                 {%- endcase -%}
               </span>
               <svg class="markets-selectors__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -241,12 +291,42 @@
 
     Sans return_to, Shopify redirige vers l'accueil apres un changement de pays,
     de langue ou de devise.
+
+    SANS JAVASCRIPT, les listes ci-dessus ne peuvent rien envoyer : le
+    <noscript> du formulaire montre deux listes natives et un bouton d'envoi.
+    Le choix ne part qu'au clic sur le bouton (WCAG 3.2.2), jamais au
+    changement de la liste.
   {%- endcomment -%}
   {%- if avec_formulaire -%}
-  {%- form 'localization', id: 'MarketForm', class: 'visually-hidden' -%}
+  {%- form 'localization', id: 'MarketForm', class: 'markets-selectors__form' -%}
     <input type="hidden" name="return_to" value="{{ request.path }}">
     <input type="hidden" name="country_code" data-market-country value="{{ localization.country.iso_code }}">
     <input type="hidden" name="language_code" data-market-language value="{{ localization.language.iso_code }}">
+    {%- comment -%}
+      Apres les champs caches : sans JavaScript, la valeur choisie dans la
+      liste est la derniere du formulaire, donc celle que Shopify retient.
+    {%- endcomment -%}
+    <noscript>
+      <div class="markets-selectors__noscript">
+        {%- if localization.available_countries.size > 1 -%}
+          <label for="MarketFormCountry">{{ 'markets.country' | t }}</label>
+          <select id="MarketFormCountry" name="country_code">
+            {%- for country in localization.available_countries -%}
+              <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+            {%- endfor -%}
+          </select>
+        {%- endif -%}
+        {%- if localization.available_languages.size > 1 -%}
+          <label for="MarketFormLanguage">{{ 'markets.language' | t }}</label>
+          <select id="MarketFormLanguage" name="language_code">
+            {%- for language in localization.available_languages -%}
+              <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name }}</option>
+            {%- endfor -%}
+          </select>
+        {%- endif -%}
+        <button type="submit" class="btn btn--secondary">{{ 'markets.apply' | t }}</button>
+      </div>
+    </noscript>
   {%- endform -%}
   {%- endif -%}
 

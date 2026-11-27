@@ -1,6 +1,6 @@
 {% comment %}
   Section: Quick View Modal
-  Modal invisible, remplie dynamiquement par JS
+  Panneau invisible, rempli a l'ouverture par la section quick-view-product
 {% endcomment %}
 
 {%- style -%}
@@ -73,9 +73,11 @@
     transition: opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   }
 
-  .quick-view__close:hover {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+  @media (hover: hover) {
+    .quick-view__close:hover {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
   }
 
   .quick-view__gallery {
@@ -85,16 +87,8 @@
     overflow: hidden;
   }
 
-  /* object-fit: contain et non cover.
-     Cette image est remplie en JavaScript depuis les donnees produit
-     (data-quick-view-image), et le JSON produit de Shopify ne porte PAS le
-     point de focus choisi par le marchand : le theme ne peut donc pas le
-     respecter ici, alors que l'image etait recadree en cover — mesure 1.7.2,
-     l'une des 4 images recadrees du theme sans focal ni object-position, et la
-     seule a ne jamais pouvoir appeler focal. En contain, plus aucun recadrage :
-     le cadrage du marchand est montre en entier et la question du point de
-     focus devient sans objet. L'apercu rapide est d'ailleurs l'endroit ou l'on
-     veut voir le produit complet ; le fond de la boite est deja #f5f5f5. */
+  /* object-fit: contain et non cover : l'apercu rapide montre le produit en
+     entier, cadrage du marchand compris (le fond de la boite est #f5f5f5). */
   .quick-view__gallery img {
     width: 100%;
     height: 100%;
@@ -107,14 +101,17 @@
     flex-direction: column;
   }
 
-  .quick-view__vendor {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--color-accent-text);
-    margin-bottom: var(--spacing-xs);
+  /* Le contenu vient de sections/quick-view-product.liquid (API de rendu de
+     section) : ses deux colonnes restent les cases de la grille du panneau. */
+  .quick-view__body,
+  .quick-view-product {
+    display: contents;
+  }
+
+  .quick-view__loading {
+    grid-column: 1 / -1;
+    padding: var(--spacing-lg);
+    text-align: center;
   }
 
   .quick-view__title {
@@ -125,32 +122,6 @@
     margin-bottom: var(--spacing-sm);
   }
 
-  .quick-view__price {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    margin-bottom: var(--spacing-md);
-  }
-
-  .quick-view__price + .quick-view__tax {
-    margin: calc(var(--spacing-md) * -1 + 0.35rem) 0 var(--spacing-md);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    color: var(--color-text-light);
-  }
-
-  .quick-view__tax a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .quick-view__price-compare {
-    font-size: 1rem;
-    color: var(--color-text-light);
-    text-decoration: line-through;
-    margin-left: 0.75rem;
-  }
-
   .quick-view__description {
     font-family: var(--font-body);
     font-size: 0.9375rem;
@@ -158,68 +129,6 @@
     color: var(--color-text-light);
     margin-bottom: var(--spacing-md);
     flex: 1;
-  }
-
-  .quick-view__variants {
-    margin-bottom: var(--spacing-md);
-  }
-
-  .quick-view__actions {
-    display: flex;
-    gap: var(--spacing-sm);
-  }
-
-  .quick-view__qty {
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--color-border);
-    height: 48px;
-  }
-
-  .quick-view__qty-btn {
-    width: 40px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-  }
-
-  .quick-view__qty-input {
-    width: 50px;
-    height: 100%;
-    text-align: center;
-    border: none;
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    -moz-appearance: textfield;
-  }
-
-  .quick-view__qty-input::-webkit-outer-spin-button,
-  .quick-view__qty-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-
-  .quick-view__add-btn {
-    flex: 1;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
-  }
-
-  .quick-view__add-btn:hover {
-    background: var(--color-primary-hover);
   }
 
   .quick-view__link {
@@ -233,28 +142,10 @@
     transition: color var(--transition-fast);
   }
 
-  .quick-view__link:hover {
-    color: var(--color-primary);
-  }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .quick-view__spinner {
-    display: none;
-    width: 18px;
-    height: 18px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-
-  .quick-view__add-btn.is-loading .quick-view__spinner {
-    display: block;
-  }
-
-  .quick-view__add-btn.is-loading .quick-view__add-text {
-    display: none;
+  @media (hover: hover) {
+    .quick-view__link:hover {
+      color: var(--color-primary);
+    }
   }
 
   @media screen and (max-width: 749px) {
@@ -278,7 +169,6 @@
   data-quick-view
   role="dialog"
   aria-modal="true"
-  aria-labelledby="QuickViewTitle"
   aria-label="{{ 'products.product.quick_view' | t }}"
   aria-hidden="true"
 >
@@ -289,46 +179,13 @@
       {% render 'icon', icon: 'close' %}
     </button>
 
-    <div class="quick-view__gallery">
-      <img alt="" data-quick-view-image loading="lazy" width="600" height="800" hidden>
-    </div>
-
-    <div class="quick-view__info">
-      <span class="quick-view__vendor" data-quick-view-vendor></span>
-      <h2 class="quick-view__title" id="QuickViewTitle" data-quick-view-title></h2>
-      <div class="quick-view__price">
-        <span data-quick-view-price></span>
-        <span class="quick-view__price-compare" data-quick-view-compare hidden></span>
-      </div>
-      {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
-        <p class="quick-view__tax">
-          {%- if cart.taxes_included -%}
-            {{ 'products.product.include_taxes' | t }}
-          {%- endif -%}
-          {%- if shop.shipping_policy.body != blank %}
-            {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-          {%- endif -%}
-        </p>
-      {%- endif -%}
-      <p class="quick-view__description" data-quick-view-description></p>
-
-      <div class="quick-view__variants" data-quick-view-variants></div>
-
-      <div class="quick-view__actions">
-        <div class="quick-view__qty">
-          <button type="button" class="quick-view__qty-btn" data-qty="-1" aria-label="{{ 'accessibility.decrease_quantity' | t }}">&minus;</button>
-          <label class="visually-hidden" for="QuickViewQty">{{ 'products.product.quantity' | t }}</label>
-          <input type="number" id="QuickViewQty" value="1" min="1" class="quick-view__qty-input" data-quick-view-qty>
-          <button type="button" class="quick-view__qty-btn" data-qty="1" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
-        </div>
-        <button type="button" class="quick-view__add-btn" data-quick-view-add>
-          <span class="quick-view__spinner" aria-hidden="true"></span>
-          <span class="quick-view__add-text" data-quick-view-add-text>{{ 'products.product.add_to_cart' | t }}</span>
-        </button>
-      </div>
-
-      <a href="" class="quick-view__link" data-quick-view-link>{{ 'products.product.view_details' | t }}</a>
-    </div>
+    {%- comment -%}
+      Rempli a l'ouverture par sections/quick-view-product.liquid, demandee a
+      l'API de rendu de section sur l'adresse du produit : prix, variantes,
+      regles de quantite, abonnements et bouton d'ajout sont ceux du serveur,
+      comme sur la fiche (snippets/product-info-bloc.liquid).
+    {%- endcomment -%}
+    <div class="quick-view__body" data-quick-view-body></div>
   </div>
 </div>
 

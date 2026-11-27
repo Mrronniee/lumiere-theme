@@ -21,10 +21,48 @@
       {%- for line_item in order.line_items -%}
         <tr>
           <td>
-            <a href="{{ line_item.product.url }}">{{ line_item.title }}</a>
+            <a href="{{ line_item.product.url }}">{{ line_item.title | escape }}</a>
+            {%- comment -%}
+              Plan d'abonnement de la ligne, et chaque remise de ligne (titre et
+              montant) : la ligne dit pourquoi son prix differe du prix public.
+            {%- endcomment -%}
+            {%- if line_item.selling_plan_allocation -%}
+              <span class="account__line-plan">{{ line_item.selling_plan_allocation.selling_plan.name | escape }}</span>
+            {%- endif -%}
+            {%- if line_item.line_level_discount_allocations.size > 0 -%}
+              <ul class="account__line-discounts">
+                {%- for allocation in line_item.line_level_discount_allocations -%}
+                  {%- capture remise_ligne -%}{% render 'money', amount: allocation.amount %}{%- endcapture -%}
+                  <li>{{ 'customer.order.discount_line' | t: title: allocation.discount_application.title, amount: remise_ligne }}</li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
           </td>
           <td>{{ line_item.sku }}</td>
-          <td>{% render 'money', amount: line_item.final_price %}</td>
+          <td>
+            {%- if line_item.original_price != line_item.final_price -%}
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              <s>{% render 'money', amount: line_item.original_price %}</s>
+              <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+            {%- endif -%}
+            {% render 'money', amount: line_item.final_price %}
+            {%- comment -%} Prix unitaire (vente au poids, au volume, a la longueur). {%- endcomment -%}
+            {%- if line_item.unit_price_measurement -%}
+              {%- liquid
+                capture ligne_unit_money
+                  render 'money', amount: line_item.unit_price
+                endcapture
+                assign ligne_unit = line_item.unit_price_measurement.reference_unit
+                if line_item.unit_price_measurement.reference_value != 1
+                  assign ligne_unit = line_item.unit_price_measurement.reference_value | append: ' ' | append: line_item.unit_price_measurement.reference_unit
+                endif
+              -%}
+              <span class="account__unit-price">
+                <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+                {{ 'products.product.price.unit_price_format' | t: price: ligne_unit_money, unit: ligne_unit }}
+              </span>
+            {%- endif -%}
+          </td>
           <td>{{ line_item.quantity }}</td>
           <td>{% render 'money', amount: line_item.final_line_price %}</td>
         </tr>
@@ -35,6 +73,13 @@
         <th scope="row" colspan="4">{{ 'customer.order.subtotal' | t }}</th>
         <td>{% render 'money', amount: order.line_items_subtotal_price %}</td>
       </tr>
+      {%- comment -%} Remises de commande, par titre et montant. {%- endcomment -%}
+      {%- for discount in order.cart_level_discount_applications -%}
+        <tr>
+          <th scope="row" colspan="4">{{ discount.title | escape }}</th>
+          <td>&minus;{% render 'money', amount: discount.total_allocated_amount %}</td>
+        </tr>
+      {%- endfor -%}
       {%- for shipping_method in order.shipping_methods -%}
         <tr>
           <th scope="row" colspan="4">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</th>
@@ -57,12 +102,12 @@
   <div class="account__addresses">
     <div>
       <h2 class="customer__subtitle">{{ 'customer.order.billing_address' | t }}</h2>
-      <p>{{ 'customer.order.payment_status' | t }}{{ 'general.punctuation.colon' | t }}{{ order.financial_status_label }}</p>
+      <p>{{ 'customer.order.payment_status_value' | t: status: order.financial_status_label }}</p>
       {{ order.billing_address | format_address }}
     </div>
     <div>
       <h2 class="customer__subtitle">{{ 'customer.order.shipping_address' | t }}</h2>
-      <p>{{ 'customer.order.fulfillment_status' | t }}{{ 'general.punctuation.colon' | t }}{{ order.fulfillment_status_label }}</p>
+      <p>{{ 'customer.order.fulfillment_status_value' | t: status: order.fulfillment_status_label }}</p>
       {{ order.shipping_address | format_address }}
     </div>
   </div>

@@ -11,11 +11,14 @@ attribution on your storefront; and keep using it if KIOSK stops distributing it
 
 **You may not** resell LUMIERE as a theme, modified or not; redistribute it
 publicly (repository, marketplace, theme bundle), even for free — point people
-to kioskthemes.com instead; or strip this licence from copies you hand to a
+to kioskthemes.com instead; or strip this license from copies you hand to a
 client.
 
-Agencies and freelancers may install and customise LUMIERE for clients, including
+Agencies and freelancers may install and customize LUMIERE for clients, including
 as paid work. You are charging for your integration work, not for the theme.
+
+**Termination.** This license ends automatically if you breach any of its
+terms. You must then stop using LUMIERE and delete every copy you hold.
 
 LUMIERE is provided "as is", without warranty of any kind. KIOSK is not liable for
 lost revenue, data or time arising from its use. Always test on an unpublished
@@ -52,6 +55,12 @@ qui suit.
 Prestataires et agences : installer et personnaliser LUMIERE pour un client est
 expressément autorisé, y compris de façon facturée. C'est votre travail
 d'intégration que vous facturez, pas le thème.
+
+## Résiliation
+
+Cette licence prend fin automatiquement en cas de manquement à l'une de ses
+conditions : vous devez alors cesser d'utiliser LUMIERE et en supprimer toutes
+les copies.
 
 ## Garantie
 

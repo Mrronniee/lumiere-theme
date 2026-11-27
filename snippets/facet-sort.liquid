@@ -25,8 +25,8 @@
     Il porte donc son propre formulaire en GET, avec name="sort_by" et un bouton
     d'envoi sous <noscript>. Les filtres actifs et les termes de recherche sont
     rejoues en champs caches : sans eux, trier sans JavaScript aurait EFFACE les
-    filtres du client. Avec JavaScript, rien ne change : theme.js ecoute
-    toujours [data-sort-select] et navigue lui-meme, le bouton reste masque.
+    filtres du client. Avec ou sans JavaScript, le tri s'applique par ce
+    bouton : changer la liste ne recharge pas la page a elle seule (WCAG 3.2.2).
   {%- endcomment -%}
   <form method="get" class="collection-grid__sort-form" data-sort-form>
     {%- if filterable.terms != blank -%}
@@ -70,8 +70,6 @@
       {%- endfor -%}
     </select>
 
-    <noscript>
-      <button type="submit" class="btn btn--secondary">{{ 'sections.collection.sort_by' | t }}</button>
-    </noscript>
+    <button type="submit" class="btn btn--secondary collection-grid__sort-apply">{{ 'sections.collection.sort_apply' | t }}</button>
   </form>
 {%- endif -%}

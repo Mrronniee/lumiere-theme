@@ -101,8 +101,10 @@
     transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
   }
 
-  .cart-footer__checkout:hover {
-    background: var(--color-primary-hover);
+  @media (hover: hover) {
+    .cart-footer__checkout:hover {
+      background: var(--color-primary-hover);
+    }
   }
 
   /* Barre « livraison offerte » : meme rendu que dans le tiroir
@@ -197,17 +199,38 @@
         <span>{{ 'cart.general.calculated_at_checkout' | t }}</span>
       </div>
 
-      {%- if cart.total_discounts > 0 -%}
+      {%- comment -%}
+        Chaque remise de commande par son titre et son montant
+        (cart.cart_level_discount_applications) : le code promo ou la remise
+        automatique que le client a obtenus, et non une somme anonyme.
+      {%- endcomment -%}
+      {%- for discount in cart.cart_level_discount_applications -%}
         <div class="cart-footer__line">
-          <span>{{ 'cart.general.discounts' | t }}</span>
-          <span class="cart-footer__discount">&minus;{% render 'money', amount: cart.total_discounts %}</span>
+          <span>{{ discount.title | escape }}</span>
+          <span class="cart-footer__discount">&minus;{% render 'money', amount: discount.total_allocated_amount %}</span>
         </div>
-      {%- endif -%}
+      {%- endfor -%}
 
       <div class="cart-footer__line cart-footer__line--total">
         <span>{{ 'cart.general.total' | t }}</span>
         <span data-cart-total>{% render 'money', amount: cart.total_price %}</span>
       </div>
+
+      {%- comment -%}
+        Achat differe (precommande, essai, abonnement paye plus tard) : le
+        montant debite au paiement n'est pas le total ; on dit les deux.
+      {%- endcomment -%}
+      {%- if cart.checkout_charge_amount != cart.total_price -%}
+        {%- assign reste_a_payer = cart.total_price | minus: cart.checkout_charge_amount -%}
+        <div class="cart-footer__line">
+          <span>{{ 'cart.general.due_today' | t }}</span>
+          <span>{% render 'money', amount: cart.checkout_charge_amount %}</span>
+        </div>
+        <div class="cart-footer__line">
+          <span>{{ 'cart.general.due_later' | t }}</span>
+          <span>{% render 'money', amount: reste_a_payer %}</span>
+        </div>
+      {%- endif -%}
 
       <p class="cart-footer__note-shipping">{% render 'cart-taxes-note' %}</p>
 
@@ -227,13 +250,23 @@
         </div>
       {%- endif -%}
 
-      {%- comment -%} Blocs d'application du panier (financement, assurance...). {%- endcomment -%}
+      {%- comment -%}
+        Blocs d'application du panier (financement, assurance...) et Liquid
+        personnalise, la ou une app sans bloc doit pouvoir se poser.
+      {%- endcomment -%}
       {%- for block in section.blocks -%}
-        {%- if block.type == '@app' -%}
-          <div class="cart-footer__app-block" {{ block.shopify_attributes }}>
-            {% render block %}
-          </div>
-        {%- endif -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div class="cart-footer__app-block" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+          {%- when 'custom_liquid' -%}
+            {%- if block.settings.custom_liquid != blank -%}
+              <div class="cart-footer__app-block" {{ block.shopify_attributes }}>
+                {{ block.settings.custom_liquid }}
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
       {%- endfor -%}
     </div>
   </div>
@@ -250,6 +283,19 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label",
+          "info": "t:blocs_communs.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
     }
   ]
 }

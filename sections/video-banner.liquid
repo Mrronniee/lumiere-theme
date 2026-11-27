@@ -174,6 +174,7 @@
     align-items: center;
     justify-content: center;
     min-height: {{ section.settings.height }}vh;
+    min-height: calc({{ section.settings.height }} * 1svh);
     overflow: hidden;
   }
 
@@ -302,9 +303,11 @@
     height: 4.5rem;
   }
 
-  .video-banner__control:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-    border-color: #ffffff;
+  @media (hover: hover) {
+    .video-banner__control:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+      border-color: #ffffff;
+    }
   }
 
   {%- comment -%}
@@ -364,8 +367,8 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.05em);
+    text-transform: var(--btn-transform, uppercase);
     text-decoration: none;
     border: none;
     background-color: {{ section.settings.color_scheme.settings.primary_button }};
@@ -373,10 +376,12 @@
     transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
   }
 
-  .video-banner__button:hover {
-    background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  @media (hover: hover) {
+    .video-banner__button:hover {
+      background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -388,6 +393,7 @@
   @media screen and (max-width: 749px) {
     .video-banner--background {
       min-height: {{ section.settings.height_mobile }}vh;
+      min-height: calc({{ section.settings.height_mobile }} * 1svh);
     }
     .video-banner--inline .video-banner__media-wrap {
       aspect-ratio: 4 / 3;
@@ -404,11 +410,15 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .video-banner__button:hover {
-      transform: none;
+    @media (hover: hover) {
+      .video-banner__button:hover {
+        transform: none;
+      }
     }
-    .video-banner__control:hover {
-      transform: none;
+    @media (hover: hover) {
+      .video-banner__control:hover {
+        transform: none;
+      }
     }
   }
 {%- endstyle -%}
@@ -439,13 +449,6 @@
   <div class="video-banner__media-wrap">
     <div
       class="video-banner__media{% if has_native_video and section.settings.cover_image != blank %} video-banner__media--poster{% endif %}"
-      {% if has_external_video %}
-        data-video-embed
-        data-video-type="{{ section.settings.video_url.type | escape }}"
-        data-video-id="{{ section.settings.video_url.id | escape }}"
-        data-iframe-title="{{ 'sections.video_banner.iframe_title' | t }}"
-        {% if section.settings.autoplay %}data-autoplay="true"{% endif %}
-      {% endif %}
     >
       {%- if has_native_video -%}
         {%- comment -%}
@@ -490,7 +493,7 @@
               sizes="{{ vb_sizes_d }}"
               alt=""
               class="video-banner__cover"
-              {% if section.index > 2 -%}
+              {% if section.index > 3 -%}
                 loading="lazy"
               {%- else %}
                 loading="eager"
@@ -516,6 +519,49 @@
             <source src="{{ source.url }}" type="{{ source.mime_type }}">
           {%- endfor -%}
         </video>
+      {%- elsif has_external_video -%}
+        {%- comment -%}
+          VIDEO YOUTUBE OU VIMEO : LECTEUR AU CLIC. Le lecteur d'un tiers
+          depose des traceurs ; il ne se pose qu'au clic sur l'apercu, qui
+          nomme le fournisseur, la finalite et sa politique, ou, lecture
+          automatique cochee, une fois le consentement marketing donne
+          (snippets/embed-tiers.liquid, assets/theme.js ThirdPartyEmbed).
+          YouTube passe par youtube-nocookie.com.
+        {%- endcomment -%}
+        {%- liquid
+          assign vb_id = section.settings.video_url.id | url_encode
+          if section.settings.video_url.type == 'vimeo'
+            assign vb_src = 'https://player.vimeo.com/video/' | append: vb_id | append: '?loop=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0&autoplay=1'
+            assign vb_provider = 'Vimeo'
+            assign vb_policy = 'https://vimeo.com/privacy'
+            if section.settings.autoplay
+              assign vb_src = vb_src | append: '&muted=1'
+            endif
+          else
+            assign vb_src = 'https://www.youtube-nocookie.com/embed/' | append: vb_id | append: '?loop=1&rel=0&playsinline=1&autoplay=1&playlist=' | append: vb_id
+            assign vb_provider = 'YouTube'
+            assign vb_policy = 'https://policies.google.com/privacy'
+            if section.settings.autoplay
+              assign vb_src = vb_src | append: '&mute=1'
+            endif
+          endif
+          assign vb_title = 'sections.video_banner.iframe_title' | t
+          assign vb_loading = 'eager'
+          if section.index > 3
+            assign vb_loading = 'lazy'
+          endif
+        -%}
+        {% render 'embed-tiers',
+          src: vb_src,
+          provider: vb_provider,
+          policy: vb_policy,
+          title: vb_title,
+          image: section.settings.cover_image,
+          alt: section.settings.cover_image.alt,
+          loading: vb_loading,
+          sizes: '100vw',
+          auto: section.settings.autoplay
+        %}
       {%- elsif section.settings.cover_image != blank -%}
         {%- comment -%}
           loading et fetchpriority : cette section porte un preset, elle peut
@@ -538,7 +584,7 @@
             sizes="{{ vb_sizes_d }}"
             alt="{{ section.settings.cover_image.alt | escape }}"
             class="video-banner__cover"
-            {% if section.index > 2 -%}
+            {% if section.index > 3 -%}
               loading="lazy"
             {%- else %}
               loading="eager"
@@ -574,17 +620,6 @@
           <span class="video-banner__icon" data-icon-play hidden>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
           </span>
-        </button>
-      </div>
-    {%- elsif has_external_video -%}
-      <div class="video-banner__controls video-banner__controls--center" data-video-controls>
-        <button
-          type="button"
-          class="video-banner__control video-banner__control--play"
-          data-video-play
-          aria-label="{{ 'sections.video_banner.play' | t }}"
-        >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
     {%- endif -%}
@@ -624,8 +659,11 @@
     if (root.dataset.videoBannerInit === 'true') return;
     root.dataset.videoBannerInit = 'true';
 
-    var prefersReducedMotion =
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Mouvement reduit : la preference est ECOUTEE, pas lue une seule fois.
+       Activee pendant la visite, elle arrete la video ; retiree, la lecture
+       automatique reprend si le marchand l'a choisie. */
+    var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var prefersReducedMotion = !!(motionQuery && motionQuery.matches);
 
     /* Vidéo Shopify : l'attribut autoplay est ajouté en JS pour ne jamais
        démarrer une lecture chez un visiteur qui réduit les animations. */
@@ -663,7 +701,13 @@
       if (toggle) {
         toggle.addEventListener('click', function () {
           if (video.paused) {
-            video.play();
+            var reprise = video.play();
+            if (reprise && typeof reprise.catch === 'function') {
+              reprise.catch(function () {
+                video.setAttribute('controls', '');
+                syncToggle();
+              });
+            }
           } else {
             video.pause();
           }
@@ -672,61 +716,16 @@
         video.addEventListener('pause', syncToggle);
         syncToggle();
       }
-    }
 
-    /* Vidéo externe : la façade (image + bouton) ne charge le lecteur
-       tiers qu'au clic, ou au chargement si la lecture auto est demandée. */
-    var facade = root.querySelector('[data-video-embed]');
-    if (facade) {
-      var loaded = false;
-
-      var loadEmbed = function (autoplay) {
-        if (loaded) return;
-        loaded = true;
-
-        var type = facade.getAttribute('data-video-type');
-        var id = encodeURIComponent(facade.getAttribute('data-video-id') || '');
-        var src;
-
-        if (type === 'vimeo') {
-          src =
-            'https://player.vimeo.com/video/' +
-            id +
-            '?loop=1&playsinline=1&dnt=1&title=0&byline=0&portrait=0' +
-            (autoplay ? '&autoplay=1&muted=1' : '');
-        } else {
-          src =
-            'https://www.youtube.com/embed/' +
-            id +
-            '?loop=1&rel=0&playsinline=1&playlist=' +
-            id +
-            (autoplay ? '&autoplay=1&mute=1' : '');
-        }
-
-        var iframe = document.createElement('iframe');
-        iframe.className = 'video-banner__iframe';
-        iframe.setAttribute('src', src);
-        iframe.setAttribute('title', facade.getAttribute('data-iframe-title') || '');
-        iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-        iframe.setAttribute('allowfullscreen', '');
-        iframe.setAttribute('loading', 'lazy');
-
-        facade.innerHTML = '';
-        facade.appendChild(iframe);
-
-        var controls = root.querySelector('[data-video-controls]');
-        if (controls) controls.hidden = true;
-      };
-
-      var trigger = root.querySelector('[data-video-play]');
-      if (trigger) {
-        trigger.addEventListener('click', function () {
-          loadEmbed(true);
+      if (motionQuery && typeof motionQuery.addEventListener === 'function' && video.hasAttribute('data-autoplay')) {
+        motionQuery.addEventListener('change', function (event) {
+          if (event.matches) {
+            video.pause();
+          } else {
+            var relance = video.play();
+            if (relance && typeof relance.catch === 'function') relance.catch(syncToggle);
+          }
         });
-      }
-
-      if (facade.hasAttribute('data-autoplay') && !prefersReducedMotion) {
-        loadEmbed(true);
       }
     }
   })();
@@ -758,7 +757,7 @@
       "type": "text",
       "id": "button_label",
       "label": "t:sections.video_banner.settings.button_label.label",
-      "default": "View the collection"
+      "default": "Shop new arrivals"
     },
     {
       "type": "url",
@@ -784,7 +783,8 @@
       ],
       "label": "t:sections.video_banner.settings.video_url.label",
       "info": "t:sections.video_banner.settings.video_url.info",
-      "placeholder": "t:sections.video_banner.settings.video_url.placeholder"
+      "placeholder": "t:sections.video_banner.settings.video_url.placeholder",
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
     },
     {
       "type": "image_picker",
@@ -797,7 +797,7 @@
       "id": "autoplay",
       "label": "t:sections.video_banner.settings.autoplay.label",
       "info": "t:sections.video_banner.settings.autoplay.info",
-      "default": true
+      "default": false
     },
     {
       "type": "header",

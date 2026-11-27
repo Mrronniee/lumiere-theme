@@ -337,7 +337,7 @@
             data-tab
             {{ block.shopify_attributes }}
           >
-            {{ tab_label | escape }}
+            {{ tab_label | escape_once }}
           </button>
         {%- endfor -%}
       </div>
@@ -362,7 +362,7 @@
             aria-labelledby="Tab-{{ section.id }}-{{ block.id }}"
             data-tab-panel
           >
-            <h3 class="tabs__panel-title">{{ tab_label | escape }}</h3>
+            <h3 class="tabs__panel-title">{{ tab_label | escape_once }}</h3>
 
             <div class="{{ panel_classes }}">
               {%- if panel_image != blank -%}
@@ -610,7 +610,7 @@
         {
           "type": "tab",
           "settings": {
-            "title": "Shipping & returns",
+            "title": "Shipping and returns",
             "content": "<p>Explain how orders are shipped and how returns work. A few sentences are enough.</p>"
           }
         }

@@ -8,6 +8,10 @@
   {%- assign errors_id = 'ActivateErrors-' | append: section.id -%}
   {%- form 'activate_customer_password', class: 'customer__form' -%}
     {% render 'form-errors', form: form, id: errors_id %}
+    {%- if form.errors contains 'password' -%}
+      <p class="form__hint" id="{{ errors_id }}-password">{{ 'general.forms.password_format' | t }}</p>
+    {%- endif -%}
+    {% render 'required-note' %}
 
     <label for="ActivatePassword">
       {{ 'customer.activate_account.password' | t }}
@@ -19,7 +23,8 @@
       name="customer[password]"
       autocomplete="new-password"
       required
-      {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
+      aria-required="true"
+      {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ errors_id }} {{ errors_id }}-password"{% endif -%}
     >
 
     <label for="ActivatePasswordConfirm">
@@ -32,10 +37,10 @@
       name="customer[password_confirmation]"
       autocomplete="new-password"
       required
+      aria-required="true"
       {%- if form.errors contains 'password_confirmation' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
     >
 
-    {% render 'required-note' %}
 
     <button type="submit" class="btn btn--primary">{{ 'customer.activate_account.submit' | t }}</button>
     {%- comment -%}

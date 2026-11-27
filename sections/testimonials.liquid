@@ -120,14 +120,18 @@
     height: 16px;
     flex: 0 0 auto;
     fill: none;
-    stroke: {{ card_muted }};
+    /* currentColor : en couleurs forcees (Contraste Windows) l'etoile prend
+       la couleur systeme du texte au lieu de disparaitre. */
+    color: {{ card_muted }};
+    stroke: currentColor;
     stroke-width: 1.5;
     stroke-linejoin: round;
   }
 
   .testimonials__star--filled {
-    fill: {{ star_filled }};
-    stroke: {{ star_filled }};
+    color: {{ star_filled }};
+    fill: currentColor;
+    stroke: currentColor;
   }
 
   .testimonials__quote {
@@ -168,6 +172,24 @@
     font-family: var(--font-body);
     font-size: 0.8125rem;
     color: {{ card_muted }};
+  }
+
+  .testimonials__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .testimonials__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    color: {{ section.settings.color_scheme.settings.text }};
+    background: transparent;
   }
 
   .testimonials__list--carousel {
@@ -237,8 +259,23 @@
         assign carousel_label = 'sections.testimonials.carousel_label' | t
       -%}
 
+      {%- comment -%}
+        Carrousel : deux boutons precedent / suivant font defiler la rangee
+        (commande a un seul pointeur, WCAG 2.5.7) ; le glisser reste possible.
+      {%- endcomment -%}
+      {%- if section.settings.layout == 'carousel' -%}
+        <div class="testimonials__controls">
+          <button type="button" class="testimonials__control" data-scroll-target="TestimonialsList-{{ section.id }}" data-scroll-dir="-1" aria-controls="TestimonialsList-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
+            {% render 'icon', icon: 'arrow-left' %}
+          </button>
+          <button type="button" class="testimonials__control" data-scroll-target="TestimonialsList-{{ section.id }}" data-scroll-dir="1" aria-controls="TestimonialsList-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+            {% render 'icon', icon: 'arrow-right' %}
+          </button>
+        </div>
+      {%- endif -%}
       <ul
         class="{{ list_classes }}"
+        id="TestimonialsList-{{ section.id }}"
         {%- if section.settings.layout == 'carousel' %}
           tabindex="0"
           role="group"
@@ -247,12 +284,12 @@
       >
         {%- for block in section.blocks -%}
           {%- liquid
-            assign rating = block.settings.rating | at_least: 1 | at_most: 5
+            assign rating = block.settings.rating | at_most: 5
             assign rating_label = 'sections.testimonials.rating' | t: rating: rating
           -%}
           <li class="testimonials__item" {{ block.shopify_attributes }}>
             <figure class="testimonials__card">
-              {%- if section.settings.show_stars -%}
+              {%- if section.settings.show_stars and rating > 0 -%}
                 <div class="testimonials__stars">
                   <span class="visually-hidden">{{ rating_label }}</span>
                   {%- for i in (1..5) -%}
@@ -407,28 +444,28 @@
           "type": "textarea",
           "id": "quote",
           "label": "t:sections.testimonials.blocks.testimonial.settings.quote.label",
-          "default": "Flawless quality and impeccable service. I recommend them without hesitation."
+          "default": "Add a review a customer shared with you"
         },
         {
           "type": "text",
           "id": "author",
           "label": "t:sections.testimonials.blocks.testimonial.settings.author.label",
-          "default": "Camille"
+          "default": "Customer name"
         },
         {
           "type": "text",
           "id": "role",
-          "label": "t:sections.testimonials.blocks.testimonial.settings.role.label",
-          "default": "Paris"
+          "label": "t:sections.testimonials.blocks.testimonial.settings.role.label"
         },
         {
           "type": "range",
           "id": "rating",
-          "min": 1,
+          "min": 0,
           "max": 5,
           "step": 1,
-          "default": 5,
-          "label": "t:sections.testimonials.blocks.testimonial.settings.rating.label"
+          "default": 0,
+          "label": "t:sections.testimonials.blocks.testimonial.settings.rating.label",
+          "info": "t:sections.testimonials.blocks.testimonial.settings.rating.info"
         },
         {
           "type": "image_picker",

@@ -1,0 +1,57 @@
+{% doc %}
+  Details d'une ligne de panier, communs a la page panier et au tiroir :
+  options de la variante (nom et valeur), plan d'abonnement, composants d'un
+  lot, proprietes visibles.
+
+  Les options passent par options_with_values (nom ET valeur, exigence du
+  Theme Store) et non par variant.title, qui ne donne que les valeurs. Une
+  ligne qui est un lot (Shopify Bundles, Cart Transform) liste ce qu'il
+  contient. Chaque paire nom et valeur est UNE cle traduite : la ponctuation
+  (« : » en anglais, «  : » en francais) appartient a la langue.
+
+  @param {object} item - La ligne de panier.
+  @param {string} prefix - Prefixe des classes BEM (cart-items ou mini-cart).
+
+  @example
+  {% render 'cart-line-details', item: item, prefix: 'cart-items' %}
+{% enddoc %}
+{%- unless item.product.has_only_default_variant -%}
+  <ul class="{{ prefix }}__options cart-line__options">
+    {%- for option in item.options_with_values -%}
+      <li>{{ 'cart.general.option' | t: name: option.name, value: option.value }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endunless -%}
+{%- comment -%}
+  ABONNEMENT : le nom du plan choisi, affiche sur la ligne (exigence du Theme
+  Store, « selling plans ») ; nil hors abonnement.
+{%- endcomment -%}
+{%- if item.selling_plan_allocation -%}
+  <span class="{{ prefix }}__product-plan cart-line__plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>
+{%- endif -%}
+{%- if item.item_components.size > 0 -%}
+  <ul class="cart-line__components" aria-label="{{ 'cart.general.components' | t }}">
+    {%- for component in item.item_components -%}
+      <li>
+        {{- component.title | escape -}}
+        {%- if component.quantity > 1 %} {{ 'cart.general.component_quantity' | t: quantity: component.quantity }}{% endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+{%- comment -%}
+  Proprietes visibles (les cachees commencent par _ ; `chaine[0]` vaut nil en
+  Liquid, d'ou le slice). Construite, puis affichee seulement si elle n'est pas
+  vide.
+{%- endcomment -%}
+{%- capture item_properties -%}
+  {%- for property in item.properties -%}
+    {%- assign property_first_char = property.first | slice: 0 -%}
+    {%- unless property.last == blank or property_first_char == '_' -%}
+      <li>{{ 'cart.general.option' | t: name: property.first, value: property.last }}</li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if item_properties != blank -%}
+  <ul class="{{ prefix }}__properties">{{ item_properties }}</ul>
+{%- endif -%}

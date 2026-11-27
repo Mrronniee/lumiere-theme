@@ -187,9 +187,11 @@
       transition: none;
     }
 
-    .featured-collections__card:hover .featured-collections__image,
-    .featured-collections__card:focus-visible .featured-collections__image {
-      transform: none;
+    @media (hover: hover) {
+      .featured-collections__card:hover .featured-collections__image,
+      .featured-collections__card:focus-visible .featured-collections__image {
+        transform: none;
+      }
     }
   }
 {%- endstyle -%}

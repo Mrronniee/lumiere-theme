@@ -10,7 +10,8 @@
 <article class="page-shell page-shell--narrow">
   <div class="page-shell__header">
     <time class="article__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
-      {{ 'blogs.article.posted_on' | t }} {{ article.published_at | date: format: 'date' }}
+      {%- assign article_date = article.published_at | date: format: 'date' -%}
+      {{ 'blogs.article.posted_on' | t: date: article_date }}
     </time>
     <h1 class="page-shell__title">{{ article.title | escape }}</h1>
     {%- if article.author != blank -%}
@@ -43,11 +44,18 @@
     marchand dans l'editeur.
   {%- endcomment -%}
   {%- for block in section.blocks -%}
-    {%- if block.type == '@app' -%}
-      <div class="article__app-block" {{ block.shopify_attributes }}>
-        {% render block %}
-      </div>
-    {%- endif -%}
+    {%- case block.type -%}
+      {%- when '@app' -%}
+        <div class="article__app-block" {{ block.shopify_attributes }}>
+          {% render block %}
+        </div>
+      {%- when 'custom_liquid' -%}
+        {%- if block.settings.custom_liquid != blank -%}
+          <div class="article__app-block" {{ block.shopify_attributes }}>
+            {{ block.settings.custom_liquid }}
+          </div>
+        {%- endif -%}
+    {%- endcase -%}
   {%- endfor -%}
 
   <a href="{{ blog.url }}" class="article__back">
@@ -97,7 +105,7 @@
             Blog modere : le commentaire n'apparait pas tout de suite. Le dire,
             sinon le visiteur croit que son envoi a echoue et recommence.
           {%- endcomment -%}
-          <p class="form__success" role="status" tabindex="-1" autofocus>
+          <p class="form__success" role="status" tabindex="-1" data-focus-on-load>
             {%- if blog.moderated? -%}
               {{ 'blogs.comments.success_moderated' | t }}
             {%- else -%}
@@ -107,8 +115,14 @@
         {%- endif -%}
 
         {% render 'form-errors', form: form, id: comment_errors_id %}
+    {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
+    {%- if form.errors contains 'email' -%}
+      <p class="form__hint" id="{{ comment_errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
+    {%- endif -%}
 
         <h3 class="article__comment-form-title">{{ 'blogs.comments.form_title' | t }}</h3>
+
+        {% render 'required-note' %}
 
         <label for="CommentAuthor-{{ section.id }}">
           {{ 'blogs.comments.author' | t }}
@@ -121,6 +135,7 @@
           value="{{ form.author }}"
           autocomplete="name"
           required
+          aria-required="true"
           {%- if form.errors contains 'author' %} aria-invalid="true" aria-describedby="{{ comment_errors_id }}"{% endif -%}
         >
 
@@ -137,7 +152,8 @@
           autocorrect="off"
           autocapitalize="off"
           required
-          {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ comment_errors_id }}"{% endif -%}
+          aria-required="true"
+          {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ comment_errors_id }} {{ comment_errors_id }}-email"{% endif -%}
         >
 
         <label for="CommentBody-{{ section.id }}">
@@ -149,10 +165,11 @@
           name="comment[body]"
           rows="6"
           required
+          aria-required="true"
           {%- if form.errors contains 'body' %} aria-invalid="true" aria-describedby="{{ comment_errors_id }}"{% endif -%}
         >{{ form.body }}</textarea>
 
-        {% render 'required-note' %}
+        {% render 'privacy-notice', purpose: 'comment' %}
 
         {%- if blog.moderated? -%}
           <p class="article__comments-moderated">{{ 'blogs.comments.moderated_note' | t }}</p>
@@ -181,6 +198,19 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label",
+          "info": "t:blocs_communs.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
     }
   ]
 }

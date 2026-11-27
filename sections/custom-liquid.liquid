@@ -64,6 +64,11 @@
   }
 {%- endstyle -%}
 
+{%- comment -%}
+  Sans code, la section ne rend rien en boutique (ni enveloppe, ni marges) :
+  seul l'editeur montre le message qui invite a saisir le code.
+{%- endcomment -%}
+{%- if section.settings.custom_liquid != blank or request.design_mode -%}
 <div
   class="custom-liquid color-{{ section.settings.color_scheme }} custom-liquid--{{ section.id }} custom-liquid--{{ section.settings.width }}"
   data-section-id="{{ section.id }}"
@@ -76,6 +81,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {

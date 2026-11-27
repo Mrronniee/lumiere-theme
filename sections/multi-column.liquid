@@ -242,8 +242,10 @@
     transition: color var(--transition-base), opacity var(--transition-base);
   }
 
-  .multi-column__link:hover {
-    color: var(--color-primary);
+  @media (hover: hover) {
+    .multi-column__link:hover {
+      color: var(--color-primary);
+    }
   }
 
   .multi-column__link .icon {
@@ -296,9 +298,11 @@
       transition: none;
     }
 
-    .multi-column__card:hover .multi-column__image,
-    .multi-column__link:hover .icon {
-      transform: none;
+    @media (hover: hover) {
+      .multi-column__card:hover .multi-column__image,
+      .multi-column__link:hover .icon {
+        transform: none;
+      }
     }
   }
 {%- endstyle -%}
@@ -617,14 +621,13 @@
           "type": "richtext",
           "id": "text",
           "label": "t:sections.multi_column.blocks.column.settings.text.label",
-          "default": "<p>Describe a service, a commitment or a category here. Keep it short — two or three lines is plenty.</p>"
+          "default": "<p>Describe a service, a commitment or a category here. Keep it short: two or three lines is plenty.</p>"
         },
         {
           "type": "text",
           "id": "link_label",
           "label": "t:sections.multi_column.blocks.column.settings.link_label.label",
-          "info": "t:sections.multi_column.blocks.column.settings.link_label.info",
-          "default": "Learn more"
+          "info": "t:sections.multi_column.blocks.column.settings.link_label.info"
         },
         {
           "type": "url",
@@ -642,25 +645,22 @@
         {
           "type": "column",
           "settings": {
-            "title": "Sustainable materials",
-            "text": "<p>Fabrics selected from European ateliers, traced from thread to finished garment.</p>",
-            "link_label": "Learn more"
+            "title": "Our materials",
+            "text": "<p>Describe your materials and how they are made.</p>"
           }
         },
         {
           "type": "column",
           "settings": {
-            "title": "Local production",
-            "text": "<p>Each piece is assembled in small runs, as close as possible to our partner ateliers.</p>",
-            "link_label": "Learn more"
+            "title": "Our workshops",
+            "text": "<p>Describe where and how your pieces are made.</p>"
           }
         },
         {
           "type": "column",
           "settings": {
-            "title": "Delivered with care",
-            "text": "<p>Recycled packaging and careful preparation, order after order.</p>",
-            "link_label": "Learn more"
+            "title": "Our delivery",
+            "text": "<p>Describe how you prepare and ship each order.</p>"
           }
         }
       ]

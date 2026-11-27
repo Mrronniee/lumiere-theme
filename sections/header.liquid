@@ -81,18 +81,29 @@
           {%- for link in section.settings.menu.links -%}
             <li class="header__nav-item{% if link.links != blank %} header__nav-item--has-dropdown{% endif %}">
               {%- if link.links != blank -%}
+                {%- comment -%}
+                  Le lien mene a sa page ; le bouton voisin ouvre le sous-menu au
+                  clic, au toucher et au clavier (aria-expanded). Le lien seul ne
+                  l'ouvrait qu'au survol ou au focus, et Entree suivait le lien.
+                {%- endcomment -%}
                 <a
                   href="{{ link.url }}"
                   class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
-                  aria-expanded="false"
-                  aria-haspopup="true"
-                  data-dropdown-trigger
                 >
                   {{ link.title }}
-                  {% render 'icon', icon: 'chevron-down', class: 'header__nav-chevron' %}
                 </a>
+                <button
+                  type="button"
+                  class="header__nav-toggle"
+                  aria-expanded="false"
+                  aria-controls="HeaderDropdown-{{ section.id }}-{{ forloop.index }}"
+                  data-dropdown-trigger
+                >
+                  <span class="visually-hidden">{{ 'accessibility.toggle_submenu' | t: title: link.title }}</span>
+                  {% render 'icon', icon: 'chevron-down', class: 'header__nav-chevron' %}
+                </button>
 
-                <div class="header__dropdown">
+                <div class="header__dropdown" id="HeaderDropdown-{{ section.id }}-{{ forloop.index }}">
                   <div class="header__dropdown-inner">
                     <ul class="header__dropdown-list">
                       {%- for childlink in link.links -%}
@@ -133,11 +144,18 @@
           bouton de fidelite...) : exige par le Theme Store.
         {%- endcomment -%}
         {%- for block in section.blocks -%}
-          {%- if block.type == '@app' -%}
-            <div class="header__app-block" {{ block.shopify_attributes }}>
-              {% render block %}
-            </div>
-          {%- endif -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="header__app-block" {{ block.shopify_attributes }}>
+                {% render block %}
+              </div>
+            {%- when 'custom_liquid' -%}
+              {%- if block.settings.custom_liquid != blank -%}
+                <div class="header__app-block" {{ block.shopify_attributes }}>
+                  {{ block.settings.custom_liquid }}
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
         {%- endfor -%}
 
         {%- if settings.show_search -%}
@@ -372,6 +390,19 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label",
+          "info": "t:blocs_communs.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
     }
   ]
 }

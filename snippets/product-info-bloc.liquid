@@ -1,0 +1,137 @@
+{% doc %}
+  Un element de la colonne d'information produit, rendu par son type de bloc.
+
+  La fiche produit (sections/main-product.liquid) et l'apercu rapide
+  (sections/quick-view-product.liquid) rendent le meme marquage : titre, prix,
+  selecteur de variante, quantite, boutons d'achat, description. Chaque element
+  est un bloc que le marchand retire et reordonne dans l'editeur ; un gabarit
+  d'avant ces blocs les recoit dans l'ordre par defaut (voir la section).
+
+  La quantite, hors du formulaire, y est rattachee par l'attribut form="…" :
+  le marchand peut la placer avant ou apres les boutons, FormData(form)
+  l'envoie quand meme. Les choix d'options n'ont pas a partir : la variante
+  part dans le champ cache « id ».
+
+  Les parties qui dependent de la variante portent data-variant-swap : au
+  changement de variante, assets/theme.js redemande la section par l'API de
+  rendu de section (option_values) et remplace ces parties par celles que
+  rend le serveur (prix, disponibilite, regles de quantite, retrait).
+
+  @param {string} type - vendor, title, price ou description (variantes, quantite et achat : snippets product-variant-picker, product-quantity et product-buy-buttons).
+  @param {object} product - Le produit.
+  @param {object} variant - La variante affichee (selected_or_first_available_variant).
+  @param {string} section_id - L'identifiant de la section, pour des id uniques.
+  @param {object} [block] - Le bloc de la section, quand il y en a un.
+
+  @example
+  {% render 'product-info-bloc', type: block.type, block: block, product: product, variant: current_variant, section_id: section.id %}
+{% enddoc %}
+{%- liquid
+  assign bloc_attrs = ''
+  if block != blank
+    assign bloc_attrs = block.shopify_attributes
+  endif
+-%}
+{%- case type -%}
+  {%- when 'vendor' -%}
+    {%- if product.vendor != blank -%}
+      <p class="product-info__vendor" {{ bloc_attrs }}>{{ product.vendor | escape }}</p>
+    {%- endif -%}
+
+  {%- when 'title' -%}
+    <h1 class="product-info__title" {{ bloc_attrs }}>{{ product.title | escape }}</h1>
+
+  {%- when 'price' -%}
+    {%- liquid
+      assign on_sale = false
+      if variant.compare_at_price > variant.price
+        assign on_sale = true
+      endif
+      comment
+        Prix le plus bas des 30 jours precedant la reduction (directive
+        Omnibus, art. 6 bis de la directive 98/6/CE) : un metachamp de variante
+        pricing.prior_price (type argent, acces vitrine PUBLIC_READ) que le
+        marchand renseigne ; affiche a cote du prix barre quand il existe.
+      endcomment
+      assign prior_price = variant.metafields.pricing.prior_price.value
+    -%}
+    <div class="product-info__price-wrap" {{ bloc_attrs }}>
+      {%- comment -%}
+        Region live : au changement de variante, le prix rendu par le serveur
+        remplace celui-ci et le lecteur d'ecran dit le nouveau prix (libelles
+        « prix promotionnel » et « prix habituel » compris).
+      {%- endcomment -%}
+      <div class="product-info__price" data-variant-swap="price" aria-live="polite" aria-atomic="true">
+        {%- if on_sale -%}
+          <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+        {%- endif -%}
+        <span class="product-info__price-amount{% if on_sale %} product-info__price-amount--sale{% endif %}">
+          {%- render 'money', amount: variant.price -%}
+        </span>
+        {%- if on_sale -%}
+          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+          <s class="product-info__price-compare">{% render 'money', amount: variant.compare_at_price %}</s>
+          {%- assign remise = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
+          <span class="product-info__price-badge">{{ 'products.product.price.discount_percent' | t: percent: remise }}</span>
+          {%- if prior_price != blank -%}
+            {%- capture prior_money -%}{%- render 'money', amount: prior_price -%}{%- endcapture -%}
+            <span class="product-info__price-prior">{{ 'products.product.price.prior_price' | t: price: prior_money }}</span>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if variant.unit_price_measurement -%}
+          {%- liquid
+            capture unit_money
+              render 'money', amount: variant.unit_price
+            endcapture
+            assign unit_label = variant.unit_price_measurement.reference_unit
+            if variant.unit_price_measurement.reference_value != 1
+              assign unit_label = variant.unit_price_measurement.reference_value | append: ' ' | append: variant.unit_price_measurement.reference_unit
+            endif
+          -%}
+          <span class="product-info__price-unit">
+            <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+            {{ 'products.product.price.unit_price_format' | t: price: unit_money, unit: unit_label }}
+          </span>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%}
+        Taxes, droits de douane et expedition : une mention pour chaque cas
+        (taxes incluses ou calculees au paiement, droits inclus), et le lien
+        vers la politique d'expedition quand la boutique en a une.
+      {%- endcomment -%}
+      <p class="product-info__tax">
+        <span class="product-info__tax-line">
+          {%- if cart.duties_included and cart.taxes_included -%}
+            {{ 'products.product.duties_and_taxes_included' | t }}
+          {%- elsif cart.taxes_included -%}
+            {{ 'products.product.include_taxes' | t }}
+          {%- elsif cart.duties_included -%}
+            {{ 'products.product.duties_included' | t }}
+          {%- else -%}
+            {{ 'products.product.taxes_at_checkout' | t }}
+          {%- endif -%}
+        </span>
+        <span class="product-info__tax-line">
+          {%- if shop.shipping_policy.body != blank -%}
+            {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+          {%- else -%}
+            {{ 'products.product.shipping_at_checkout' | t }}
+          {%- endif -%}
+        </span>
+      </p>
+    </div>
+
+  {%- when 'description' -%}
+    {%- if product.description != blank -%}
+      <div class="product-details" {{ bloc_attrs }}>
+        <details class="product-details__item" open>
+          <summary class="product-details__summary">
+            {{ 'products.product.description' | t }}
+            {% render 'icon', icon: 'chevron-down' %}
+          </summary>
+          <div class="product-details__content rte">{{ product.description }}</div>
+        </details>
+      </div>
+    {%- endif -%}
+{%- endcase -%}

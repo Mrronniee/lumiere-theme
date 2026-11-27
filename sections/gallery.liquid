@@ -161,9 +161,11 @@
       transition: none;
     }
 
-    .gallery__link:hover .gallery__image,
-    .gallery__link:focus-visible .gallery__image {
-      transform: none;
+    @media (hover: hover) {
+      .gallery__link:hover .gallery__image,
+      .gallery__link:focus-visible .gallery__image {
+        transform: none;
+      }
     }
   }
 {%- endstyle -%}

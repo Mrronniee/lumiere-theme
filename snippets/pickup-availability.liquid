@@ -17,7 +17,12 @@
   {% render 'pickup-availability', variant: product.selected_or_first_available_variant %}
 {% enddoc %}
 {%- liquid
-  assign availabilities = variant.store_availabilities
+  comment
+    Seuls les lieux qui proposent le retrait : un entrepot sans retrait ne
+    s'affiche pas comme point de retrait, et le bloc reste vide quand aucun
+    lieu ne le propose.
+  endcomment
+  assign availabilities = variant.store_availabilities | where: 'pick_up_enabled', true
   assign pickup_count = availabilities | size
   assign list_id = 'PickupStores'
   if id != blank

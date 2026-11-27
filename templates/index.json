@@ -24,7 +24,6 @@
         "pretitle": "",
         "title": "",
         "description": "",
-        "collection": "frontpage",
         "products_to_show": 4,
         "show_vendor": "inherit",
         "show_view_all": true,

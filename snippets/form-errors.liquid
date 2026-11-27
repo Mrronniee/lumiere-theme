@@ -1,8 +1,10 @@
 {% doc %}
   Bloc d'erreurs d'un formulaire, rendu partout de la meme facon : role=alert
-  pour que le lecteur d'ecran l'annonce, tabindex=-1 + autofocus pour que le
-  focus y arrive apres l'envoi, et un id stable pour que chaque champ en faute
-  pointe dessus avec aria-describedby.
+  pour que le lecteur d'ecran l'annonce, tabindex=-1 + data-focus-on-load pour
+  que le focus y arrive apres l'envoi (pose par assets/theme.js, FormFeedback,
+  et non par l'attribut autofocus, qui sautait hors de l'ordre de lecture), et
+  un id stable pour que chaque champ en faute pointe dessus avec
+  aria-describedby.
 
   @param {object} form - L'objet form de la balise form englobante.
   @param {string} id - Id du conteneur, cible des aria-describedby des champs en faute.
@@ -17,16 +19,20 @@
     class="form__error{% if class != blank %} {{ class }}{% endif %}"
     role="alert"
     tabindex="-1"
-    autofocus
+    data-focus-on-load
   >
     <p class="form__error-heading">{{ 'general.forms.error_heading' | t }}</p>
     <ul class="form__error-list">
       {%- for field in form.errors -%}
         <li>
+          {%- comment -%}
+            L'erreur de Shopify, traduite ; le format attendu, avec un exemple,
+            s'affiche sous cette liste dans le formulaire (form__hint).
+          {%- endcomment -%}
           {%- if field == 'form' -%}
             {{ form.errors.messages[field] }}
           {%- else -%}
-            {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+            {{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}
           {%- endif -%}
         </li>
       {%- endfor -%}

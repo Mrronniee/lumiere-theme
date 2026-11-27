@@ -48,7 +48,7 @@
         <div class="collection-grid__controls">
           {%- if search.filters.size > 0 -%}
             <button type="button" class="collection-grid__filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="CollectionFilters">
-              {{ 'sections.collection.filters' | t }}
+              {{ 'sections.collection.show_filters' | t }}
             </button>
           {%- endif -%}
           {% render 'facet-sort', filterable: search, section_id: section.id %}
@@ -83,9 +83,9 @@
                 </h2>
                 <p class="search-page__page-excerpt">
                   {%- if item.object_type == 'article' -%}
-                    {{ item.excerpt_or_content | strip_html | truncatewords: 30 }}
+                    {{ item.excerpt_or_content | strip_html | truncatewords: 30, '…' }}
                   {%- else -%}
-                    {{ item.content | strip_html | truncatewords: 30 }}
+                    {{ item.content | strip_html | truncatewords: 30, '…' }}
                   {%- endif -%}
                 </p>
               </article>
@@ -98,11 +98,34 @@
         {%- endif -%}
       {%- endpaginate -%}
     {%- else -%}
+      {%- comment -%}
+        Aucun resultat : pas de cul-de-sac. Le message propose de verifier
+        l'orthographe, puis la page donne des suites (tous les produits, les
+        collections, le contact).
+      {%- endcomment -%}
       <div class="page-shell__empty">
         <p>{{ 'general.search.no_results' | t: terms: search.terms }}</p>
-        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
-          {{ 'cart.general.continue_shopping' | t }}
-        </a>
+        <p class="search-page__help">{{ 'general.search.help' | t }}</p>
+        <ul class="search-page__suggestions" role="list">
+          <li><a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'general.search.browse_all' | t }}</a></li>
+          <li><a href="{{ routes.collections_url }}" class="btn btn--secondary">{{ 'collections.general.browse' | t }}</a></li>
+          {%- if pages.contact != blank -%}
+            <li><a href="{{ pages.contact.url }}" class="btn btn--link">{{ 'general.search.contact' | t }}</a></li>
+          {%- endif -%}
+        </ul>
+        {%- comment -%}
+          Quatre produits du catalogue pour repartir : la page ne s'arrete pas
+          sur un message (collection « all », presente dans toute boutique).
+        {%- endcomment -%}
+        {%- assign search_suggestions = collections['all'].products -%}
+        {%- if search_suggestions.size > 0 -%}
+          <h2 class="search-page__suggestions-title">{{ 'general.search.popular_products' | t }}</h2>
+          <div class="collection-grid__products search-page__results">
+            {%- for product in search_suggestions limit: 4 -%}
+              {% render 'product-card', product: product, heading: 'h3' %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
       </div>
     {%- endif -%}
   {%- endif -%}

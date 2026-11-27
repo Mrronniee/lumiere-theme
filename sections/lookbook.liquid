@@ -168,8 +168,10 @@
     transition: border-color var(--transition-fast);
   }
 
-  .lookbook__item-link:hover {
-    border-color: #ffffff;
+  @media (hover: hover) {
+    .lookbook__item-link:hover {
+      border-color: #ffffff;
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -302,6 +304,10 @@
                 {%- else -%}
                   {{- 'sections.lookbook.default_link_label' | t -}}
                 {%- endif -%}
+                {%- comment -%} Le lien dit ce qu'il ouvre : le titre du look, masque. {%- endcomment -%}
+                <span class="visually-hidden">
+                  {%- if block.settings.title != blank %} {{ block.settings.title | escape }}{% else %} {{ 'sections.lookbook.default_item_title' | t: number: forloop.index }}{% endif -%}
+                </span>
                 {% render 'icon', icon: 'arrow-right' %}
               </a>
             {%- endif -%}

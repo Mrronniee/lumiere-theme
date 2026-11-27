@@ -24,22 +24,9 @@
 
   .map__media {
     position: relative;
-    order: 1;
     overflow: hidden;
     border: 1px solid {{ section.settings.color_scheme.settings.text | color_modify: 'alpha', 0.15 }};
     border-radius: var(--radius);
-  }
-
-  .map__content {
-    order: 2;
-  }
-
-  .map--image-right .map__media {
-    order: 2;
-  }
-
-  .map--image-right .map__content {
-    order: 1;
   }
 
   .map__media-link {
@@ -166,16 +153,6 @@
       grid-template-columns: 1fr;
     }
 
-    .map__media,
-    .map--image-right .map__media {
-      order: 1;
-    }
-
-    .map__content,
-    .map--image-right .map__content {
-      order: 2;
-    }
-
     .map__image,
     .map__media .placeholder-svg {
       height: {{ section.settings.image_height | times: 0.7 | round }}px;
@@ -192,8 +169,10 @@
       transition: none;
     }
 
-    .map__media-link:hover .map__image {
-      transform: none;
+    @media (hover: hover) {
+      .map__media-link:hover .map__image {
+        transform: none;
+      }
     }
   }
 {%- endstyle -%}
@@ -250,6 +229,11 @@
   {% endif %}
 >
   <div class="map__inner">
+    {%- comment -%}
+      Ordre du balisage = ordre affiche (et de tabulation) : la carte a droite
+      est rendue apres le texte, sans « order » CSS.
+    {%- endcomment -%}
+    {%- capture bloc_media -%}
     <div class="map__media">
       {%- if map_url != blank -%}
         <a
@@ -303,7 +287,8 @@
         {%- endif -%}
       {%- endif -%}
     </div>
-
+    {%- endcapture -%}
+    {%- capture bloc_texte -%}
     <div class="map__content">
       {%- if section.settings.title != blank -%}
         <h2 class="map__title" id="MapTitle-{{ section.id }}">{{ section.settings.title | escape }}</h2>
@@ -345,6 +330,14 @@
         </div>
       {%- endif -%}
     </div>
+    {%- endcapture -%}
+    {%- if section.settings.image_position == 'right' -%}
+      {{ bloc_texte }}
+      {{ bloc_media }}
+    {%- else -%}
+      {{ bloc_media }}
+      {{ bloc_texte }}
+    {%- endif -%}
   </div>
 </div>
 

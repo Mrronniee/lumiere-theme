@@ -18,6 +18,11 @@
   }
 {%- endstyle -%}
 
+{%- comment -%}
+  Sans bloc d'application, la section ne rend rien en boutique (ni enveloppe,
+  ni marges) : seul l'editeur montre le message qui explique quoi y poser.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 or request.design_mode -%}
 <div class="apps" data-section-id="{{ section.id }}">
   <div class="apps__inner">
     {%- if section.blocks.size > 0 -%}
@@ -35,6 +40,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {

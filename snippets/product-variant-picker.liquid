@@ -1,0 +1,153 @@
+{% doc %}
+  Selecteur de variante de la fiche produit et de l'apercu rapide.
+
+  Une valeur sans variante vendable avec les autres choix reste visible et
+  selectionnable ; son libelle le dit (product_option_value.available,
+  calcule par Shopify). Au changement, assets/theme.js (VariantSwap)
+  redemande la section avec les valeurs choisies (option_values) et remplace
+  les parties data-variant-swap par celles du serveur.
+
+  @param {object} product - Le produit.
+  @param {object} variant - La variante affichee (selected_or_first_available_variant).
+  @param {string} section_id - L'identifiant de la section, pour des id uniques.
+  @param {string} form_id - L'id du formulaire produit.
+  @param {object} [block] - Le bloc de la section, quand il y en a un.
+
+  @example
+  {% render 'product-variant-picker', product: product, variant: current_variant, section_id: section.id, form_id: product_form_id %}
+{% enddoc %}
+{%- liquid
+  assign bloc_attrs = ''
+  if block != blank
+    assign bloc_attrs = block.shopify_attributes
+  endif
+-%}
+{%- unless product.has_only_default_variant -%}
+  {%- liquid
+    comment
+      Option de couleur : celle dont les valeurs ont une pastille definie
+      dans Shopify, ou dont le nom figure dans la liste que le marchand
+      saisit (settings.swatch_option_names). Aucun nom d'option n'est
+      compare a un texte ecrit dans le code : une boutique traduite garde
+      ses pastilles.
+    endcomment
+    assign noms_couleur = settings.swatch_option_names | downcase | split: ','
+    assign swatch_lines = settings.swatch_map | newline_to_br | split: '<br />'
+  -%}
+  <div class="product-variants" data-variant-swap="picker" {{ bloc_attrs }}>
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign option_index = forloop.index0
+        assign option_key = option.name | downcase | strip
+        assign is_color = false
+        if option.values.first.swatch != blank
+          assign is_color = true
+        endif
+        for nom in noms_couleur
+          assign nom_net = nom | strip
+          if nom_net != blank and nom_net == option_key
+            assign is_color = true
+          endif
+        endfor
+      -%}
+      <div class="product-variant" data-option-index="{{ option_index }}">
+        {%- if settings.variant_style == 'dropdown' and is_color == false -%}
+          <label class="product-variant__label" for="OptionSelect-{{ section_id }}-{{ option.position }}">
+            {{ option.name | escape }}
+          </label>
+          <select
+            class="product-variant__select"
+            id="OptionSelect-{{ section_id }}-{{ option.position }}"
+            name="options[{{ option.name | escape }}]"
+            data-option-value
+            data-option-index="{{ option_index }}"
+          >
+            {%- comment -%}
+              Valeur sans variante vendable avec les autres choix : elle
+              reste dans la liste, desactivee, et son libelle le dit
+              (product_option_value.available, calcule par Shopify).
+            {%- endcomment -%}
+            {%- for value in option.values -%}
+              <option
+                value="{{ value | escape }}"
+                data-option-value-id="{{ value.id }}"
+                {% if value.selected %}selected{% endif %}
+                {% unless value.available %}disabled{% endunless %}
+              >
+                {{- value | escape -}}
+                {%- unless value.available %} ({{ 'products.product.unavailable' | t }}){% endunless -%}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- else -%}
+          <span class="product-variant__label" id="OptionLabel-{{ section_id }}-{{ option.position }}">
+            {{ option.name | escape }}
+            <span data-option-selected>{{ option.selected_value | escape }}</span>
+          </span>
+          <div class="product-variant__options" role="radiogroup" aria-labelledby="OptionLabel-{{ section_id }}-{{ option.position }}">
+            {%- for value in option.values -%}
+              {%- liquid
+                assign input_id = 'Option-' | append: section_id | append: '-' | append: option.position | append: '-' | append: forloop.index
+                assign swatch_colour = ''
+                assign swatch_image = ''
+                if is_color
+                  if value.swatch.image != blank
+                    assign swatch_image = value.swatch.image | image_url: width: 120
+                  elsif value.swatch.color != blank
+                    assign swatch_colour = value.swatch.color
+                  else
+                    for line in swatch_lines
+                      assign pair = line | strip | split: ':'
+                      if pair.size > 1
+                        assign pair_name = pair[0] | strip | downcase
+                        assign value_key = value | strip | downcase
+                        if pair_name == value_key
+                          assign swatch_colour = pair[1] | strip
+                        endif
+                      endif
+                    endfor
+                    if swatch_colour == blank
+                      assign swatch_colour = value | downcase | strip
+                    endif
+                  endif
+                endif
+              -%}
+              <div class="product-variant__option">
+                <input
+                  type="radio"
+                  id="{{ input_id }}"
+                  name="options[{{ option.name | escape }}]-{{ section_id }}"
+                  value="{{ value | escape }}"
+                  class="product-variant__option-input"
+                  data-option-value
+                  data-option-value-id="{{ value.id }}"
+                  data-option-index="{{ option_index }}"
+                  {% if value.selected %}checked{% endif %}
+                  {% unless value.available %}aria-disabled="true"{% endunless %}
+                >
+                <label
+                  for="{{ input_id }}"
+                  class="product-variant__option-label{% if is_color %} product-variant__option-label--color{% endif %}"
+                  {% if is_color %}title="{{ value | escape }}"{% endif %}
+                >
+                  {%- if is_color and settings.swatch_enable -%}
+                    <span
+                      class="product-variant__swatch"
+                      style="forced-color-adjust: none; {% if swatch_image != blank %}background-image: url({{ swatch_image }}); background-size: cover;{% else %}background-color: {{ swatch_colour | escape }};{% endif %}"
+                    ></span>
+                    <span class="visually-hidden">{{ value | escape }}</span>
+                  {%- else -%}
+                    {{ value | escape }}
+                  {%- endif -%}
+                  {%- unless value.available -%}
+                    <span class="visually-hidden">{{ 'products.product.unavailable' | t }}</span>
+                  {%- endunless -%}
+                </label>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endunless -%}

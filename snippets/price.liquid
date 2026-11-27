@@ -51,9 +51,17 @@
     <s class="price__compare">{% render 'money', amount: compare_at_price %}</s>
 
     {%- if show_badge -%}
-      <span class="price__badge-sale">
-        -{{ compare_at_price | minus: price | times: 100 | divided_by: compare_at_price }}%
-      </span>
+      {%- assign remise = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price -%}
+      <span class="price__badge-sale">{{ 'products.product.price.discount_percent' | t: percent: remise }}</span>
+    {%- endif -%}
+    {%- comment -%}
+      Prix le plus bas des 30 jours precedant la reduction (directive Omnibus) :
+      metachamp de variante pricing.prior_price, quand le marchand le renseigne.
+    {%- endcomment -%}
+    {%- assign prior_price = unit_variant.metafields.pricing.prior_price.value -%}
+    {%- if prior_price != blank -%}
+      {%- capture prior_money -%}{%- render 'money', amount: prior_price -%}{%- endcapture -%}
+      <span class="price__prior">{{ 'products.product.price.prior_price' | t: price: prior_money }}</span>
     {%- endif -%}
   {%- else -%}
     <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
@@ -69,7 +77,16 @@
   {%- if unit_variant.unit_price_measurement -%}
     <span class="price__unit">
       <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-      {% render 'money', amount: unit_variant.unit_price %} / {% if unit_variant.unit_price_measurement.reference_value != 1 %}{{ unit_variant.unit_price_measurement.reference_value }} {% endif %}{{ unit_variant.unit_price_measurement.reference_unit }}
+      {%- liquid
+        capture unit_money
+          render 'money', amount: unit_variant.unit_price
+        endcapture
+        assign unit_label = unit_variant.unit_price_measurement.reference_unit
+        if unit_variant.unit_price_measurement.reference_value != 1
+          assign unit_label = unit_variant.unit_price_measurement.reference_value | append: ' ' | append: unit_variant.unit_price_measurement.reference_unit
+        endif
+      -%}
+      {{ 'products.product.price.unit_price_format' | t: price: unit_money, unit: unit_label }}
     </span>
   {%- endif -%}
 

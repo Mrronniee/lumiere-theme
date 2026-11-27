@@ -1,0 +1,71 @@
+{% comment %}
+  Section: contenu de l'apercu rapide.
+
+  Jamais posee dans un gabarit : assets/theme.js (QuickView) la demande a
+  l'API de rendu de section sur l'adresse du produit
+  (/products/<handle>?section_id=quick-view-product), et le changement de
+  variante la redemande avec les valeurs d'option choisies (option_values).
+  Le prix, la disponibilite, les regles de quantite, les abonnements et le
+  bouton d'ajout sont donc rendus par le serveur, avec le meme marquage que
+  la fiche produit (snippets/product-info-bloc.liquid).
+{% endcomment %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign qv_form_id = 'QuickViewForm-' | append: section.id
+  assign qv_media = current_variant.featured_media | default: product.featured_media
+-%}
+{%- if product != blank -%}
+  <div
+    class="quick-view-product"
+    data-product-root
+    data-section-id="{{ section.id }}"
+    data-product-url="{{ product.url }}"
+  >
+    <div class="quick-view__gallery" data-variant-swap="qv-image">
+      {%- if qv_media != blank -%}
+        {%- comment -%}
+          Image rendue par Liquid : srcset et sizes, et le texte alternatif du
+          media lui-meme (vide s'il n'en a pas, l'image est alors decorative a
+          cote du titre).
+        {%- endcomment -%}
+        {{
+          qv_media.preview_image
+          | image_url: width: 900
+          | image_tag:
+            widths: '300, 450, 600, 900',
+            sizes: '(min-width: 750px) 500px, 100vw',
+            alt: qv_media.alt,
+            loading: 'eager',
+            class: 'quick-view__image'
+        }}
+      {%- else -%}
+        <span class="placeholder-wrap" aria-hidden="true">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="quick-view__info">
+      {% render 'product-info-bloc', type: 'vendor', product: product, variant: current_variant, section_id: section.id %}
+      <h2 class="quick-view__title" id="QuickViewTitle">{{ product.title | escape }}</h2>
+      {% render 'product-info-bloc', type: 'price', product: product, variant: current_variant, section_id: section.id %}
+      {%- if product.description != blank -%}
+        <p class="quick-view__description">{{ product.description | strip_html | truncatewords: 40, '…' }}</p>
+      {%- endif -%}
+      {% render 'product-variant-picker', product: product, variant: current_variant, section_id: section.id, form_id: qv_form_id %}
+      {% render 'product-quantity', product: product, variant: current_variant, section_id: section.id, form_id: qv_form_id %}
+      {% render 'product-buy-buttons', product: product, variant: current_variant, section_id: section.id, form_id: qv_form_id, context: 'quick', show_payment_button: false %}
+      <a href="{{ product.url }}" class="quick-view__link">
+        {{- 'products.product.view_details' | t -}}
+        <span class="visually-hidden"> {{ product.title | escape }}</span>
+      </a>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.quick_view_product.name",
+  "tag": "div",
+  "class": "section-quick-view-product",
+  "settings": []
+}
+{% endschema %}

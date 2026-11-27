@@ -132,14 +132,28 @@
       padding-right: {{ logo_gap }}px;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .logo-list__marquee:hover .logo-list__track {
-        animation-play-state: paused;
-      }
+    /* Defilement arrete par le bouton Pause (WCAG 2.2.2) : classe d'etat
+       posee par assets/theme.js (Marquee). */
+    .logo-list__marquee.is-paused .logo-list__track {
+      animation-play-state: paused;
     }
 
-    .logo-list__marquee:focus-within .logo-list__track {
-      animation-play-state: paused;
+    .logo-list__controls {
+      display: flex;
+      justify-content: center;
+    }
+
+    .logo-list__pause {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      margin: 0 auto var(--spacing-sm);
+      padding: 0.5rem 1rem;
+      border: 1px solid currentColor;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
     }
 
     @keyframes logo-list-scroll {
@@ -231,7 +245,7 @@
             height="{{ logo_height }}"
           >
         {%- else -%}
-          <span class="placeholder-wrap" aria-hidden="true">{{ 'image' | placeholder_svg_tag: 'logo-list__placeholder' }}</span>
+          <span class="placeholder-wrap" aria-hidden="true">{{ 'logo' | placeholder_svg_tag: 'logo-list__placeholder' }}</span>
         {%- endif -%}
       {%- if block.settings.link != blank -%}</a>{%- endif -%}
     </li>
@@ -269,7 +283,7 @@
             height="{{ logo_height }}"
           >
         {%- else -%}
-          <span class="placeholder-wrap" aria-hidden="true">{{ 'image' | placeholder_svg_tag: 'logo-list__placeholder' }}</span>
+          <span class="placeholder-wrap" aria-hidden="true">{{ 'logo' | placeholder_svg_tag: 'logo-list__placeholder' }}</span>
         {%- endif -%}
       </li>
     {%- endfor -%}
@@ -285,7 +299,17 @@
 
   {%- if section.blocks.size > 0 -%}
     {%- if enable_scroll -%}
-      <div class="logo-list__marquee">
+      <div class="logo-list__controls">
+        <button
+          type="button"
+          class="logo-list__pause"
+          data-marquee-toggle
+          data-label-pause="{{ 'sections.logo_list.pause' | t }}"
+          data-label-play="{{ 'sections.logo_list.play' | t }}"
+          aria-controls="LogoMarquee-{{ section.id }}"
+        >{{ 'sections.logo_list.pause' | t }}</button>
+      </div>
+      <div class="logo-list__marquee" id="LogoMarquee-{{ section.id }}" data-marquee>
         <div class="logo-list__track">
           <ul class="logo-list__group" role="list" aria-label="{{ 'sections.logo_list.aria_label' | t }}">
             {{ logo_items }}

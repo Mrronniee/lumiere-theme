@@ -78,8 +78,10 @@
     display: none;
   }
 
-  .faq__question:hover {
-    color: var(--color-accent-dark);
+  @media (hover: hover) {
+    .faq__question:hover {
+      color: var(--color-accent-dark);
+    }
   }
 
 
@@ -247,7 +249,8 @@
       if (!item.open) item.dataset.openedByEditor = 'true';
       item.open = true;
       if (typeof item.scrollIntoView === 'function') {
-        item.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        var mouvementReduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        item.scrollIntoView({ block: 'center', behavior: mouvementReduit ? 'auto' : 'smooth' });
       }
     });
 
@@ -317,7 +320,7 @@
       "type": "textarea",
       "id": "description",
       "label": "t:sections.faq.settings.description.label",
-      "default": "Shipping, returns, care — the answers to the questions we are asked most."
+      "default": "Shipping, returns and care: the answers to the questions we are asked most."
     },
     {
       "type": "checkbox",

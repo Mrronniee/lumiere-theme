@@ -1,0 +1,24 @@
+{% doc %}
+  Information au point de collecte des donnees (RGPD art. 13, lois sur la vie
+  privee des pays anglophones) : ce que la boutique fait des donnees saisies,
+  et le lien vers sa politique de confidentialite quand elle en a une.
+
+  @param {string} purpose - contact, account ou comment : la finalite dite.
+
+  @example
+  {% render 'privacy-notice', purpose: 'contact' %}
+{% enddoc %}
+{%- liquid
+  case purpose
+    when 'account'
+      assign notice = 'general.legal.notice_account' | t: shop: shop.name
+    when 'comment'
+      assign notice = 'general.legal.notice_comment' | t: shop: shop.name
+    else
+      assign notice = 'general.legal.notice_contact' | t: shop: shop.name
+  endcase
+-%}
+<p class="form__privacy">
+  {{ notice }}
+  {%- if shop.privacy_policy.url != blank %} <a href="{{ shop.privacy_policy.url }}">{{ 'general.legal.privacy_policy' | t }}</a>{%- endif -%}
+</p>

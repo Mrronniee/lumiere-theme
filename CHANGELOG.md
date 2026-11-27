@@ -56,8 +56,8 @@
 ### Fixed
 - **Images sized to their frame.** Image with text, video banner and map
   images are now cropped by the image server to the shape of their frame when
-  your focal point is the centre, so phones and computers no longer download
-  pixels that are never shown. With an off-centre focal point the full image is
+  your focal point is the center, so phones and computers no longer download
+  pixels that are never shown. With an off-center focal point the full image is
   still served and framed around it.
 - **Lighter product cards and tab images.** Product cards and tab images get
   intermediate sizes, and the collection grid and tabs now tell the browser
@@ -67,9 +67,9 @@
 
 ### Fixed
 - **Multi-column images keep your focal point.** The column images were always
-  cropped around the centre by the image server, so a focal point set off-centre
+  cropped around the center by the image server, so a focal point set off-center
   in the admin could be cut away. They are now cropped at the server only when
-  the focal point is the centre; otherwise the full image is served and framed
+  the focal point is the center; otherwise the full image is served and framed
   around your focal point.
 - **French typography.** Non-breaking spaces before the dash and the colon in
   the gift card QR code description and in four default texts of the French
@@ -83,7 +83,7 @@
   every selected state (variant, layout, current page, slideshow dot) are now
   derived so the measured pixels clear 4.5:1 and 3:1 in every color scheme. The
   focus ring of the filter price fields, the gallery thumbnails, the tabs and
-  the slideshow button is drawn against the right neighbour.
+  the slideshow button is drawn against the right neighbor.
 - **Cart messages that were missing.** A quantity capped by stock, a quantity
   refused for stock and an entry typed during another update now all show and
   announce the theme's own message, in both languages.
@@ -95,7 +95,7 @@
 - **Images.** Collection, lookbook, gallery, tabs and banner images ask the CDN
   for a file that matches the painted box: a portrait photo used as a
   full-width banner is cropped to 5/4 when the merchant's focal point is the
-  centre, instead of shipping the cropped-away pixels.
+  center, instead of shipping the cropped-away pixels.
 
 ## 1.9.2 — 2026-10-28
 
@@ -263,28 +263,28 @@
   720&nbsp;px width on small screens, and that width escaped its own scrolling
   box: the whole page could be dragged 275&nbsp;px to the side. The table still
   scrolls on its own, inside its box, and the page does not.
-- **Your colour choices are respected on filled shapes.** Buttons, badges, the
-  cart counter, pagination and the market bar picked their text colour between
-  white and your body text colour only. On a dark palette both are light, so a
+- **Your color choices are respected on filled shapes.** Buttons, badges, the
+  cart counter, pagination and the market bar picked their text color between
+  white and your body text color only. On a dark palette both are light, so a
   light shape got light text — unreadable. A dark ink is now considered too, so
   a filled shape always gets the readable one.
 - **Sale prices and form errors stay readable on any background.** The sale
-  colour was used raw outside sections that set their own background, so sale
+  color was used raw outside sections that set their own background, so sale
   prices on the collection grid, search, cart and product page — and every form
-  error message, which shares the colour — could fall well below the contrast
+  error message, which shares the color — could fall well below the contrast
   minimum. It is now derived from your background everywhere, as it already was
   inside sections.
-- **Buttons without their own colour no longer turn black.** Two controls on the
-  collection page fell back to the browser's default button colour, invisible on
-  any dark palette. Every button now inherits the surrounding text colour, the
+- **Buttons without their own color no longer turn black.** Two controls on the
+  collection page fell back to the browser's default button color, invisible on
+  any dark palette. Every button now inherits the surrounding text color, the
   way links already did.
-- **The countdown respects its digit colour setting.** The colour was applied as
+- **The countdown respects its digit color setting.** The color was applied as
   typed, so leaving it white on a light section made the digits and the keyboard
   focus ring disappear. Digits, label and focus ring are now each derived for
   the surface they sit on.
 - **Hero text stays readable over a light image.** The readability veil was fixed
-  at one strength and one colour: white text over a pale photo sat just under
-  3:1. The veil now follows your text colour — dark under light text, light under
+  at one strength and one color: white text over a pale photo sat just under
+  3:1. The veil now follows your text color — dark under light text, light under
   dark text — and is strong enough to hold the contrast minimum.
 - **The hero loads its first image far faster on a phone.** The video poster was
   served at a single 1920&nbsp;px width to every screen, around 88&nbsp;KB more
@@ -336,15 +336,15 @@
 ## 1.7.2 — 2026-10-23
 
 ### Fixed
-- **"Hide unavailable variants" now works with drop-down selectors.** The
+- **"Hide unavailable variants" now works with dropdown selectors.** The
   setting only filtered the button and swatch selectors: if you had chosen
-  drop-downs, every option value stayed in the list, so a size with nothing
+  dropdowns, every option value stayed in the list, so a size with nothing
   left to sell still looked buyable. Both selectors now read the setting from
   the same source — a value is available as soon as one sellable variant
   carries it.
 - **With the setting off, an unavailable option value now says so.** It used to
   look exactly like the others in both selectors. It is now struck through and
-  dimmed as a button, greyed out in a drop-down, announced as unavailable by
+  dimmed as a button, grayed out in a dropdown, announced as unavailable by
   screen readers, and it cannot be selected or added to the cart.
 - **Quick view follows the same rule.** It built its option list in the browser
   from the full variant list, so it showed values the product page was hiding.
@@ -355,20 +355,20 @@
   for reduced motion only shortened the animations: cards, images and buttons
   still jumped to their enlarged or shifted position instead of sliding there.
   Nothing slides, zooms or rotates on hover any more under that preference —
-  the fades, colours and shadows stay.
+  the fades, colors and shadows stay.
 
 ## 1.7.1 — 2026-10-23
 
 ### Fixed
 - **The video pause button of the hero banner was dimmed by half.** Its
   controls were painted *under* the banner's readability veil, so a white
-  button rendered mid-grey: its border, its icon and its focus ring all came
-  out the same grey, and nothing told you where the keyboard was. The controls
+  button rendered mid-gray: its border, its icon and its focus ring all came
+  out the same gray, and nothing told you where the keyboard was. The controls
   now sit above the veil, and the focus ring measures 15.8:1 against the button
   instead of 1.2:1.
 - **The focus ring of the slideshow arrows, its dots and the video banner
   button no longer depends on your image.** Those four controls drew a
-  single-colour ring *on top of* the picture or the video, so the ring faded
+  single-color ring *on top of* the picture or the video, so the ring faded
   into a light slide (2.5:1 on a pale photo, and anywhere from 6.6 to 14.5:1
   depending on the video frame). The arrows and the banner button now carry the
   ring inside their own opaque plate, and the dots — which have no plate — carry
@@ -389,15 +389,6 @@
 
 ## 1.7.0 — 2026-10-23
 
-### Action required if you are updating over 1.6.4 or earlier
-- **The header and the footer are now section groups.** You can add, remove and
-  reorder sections inside them from the theme editor, which a static header
-  could not do. Their settings move out of the theme settings file into
-  `sections/header-group.json` and `sections/footer-group.json`, so after the
-  update open Customize → Header and Footer once and set them again if they came
-  back to the defaults (`Main menu` for the header menu, `Footer` for the footer
-  column, and your announcement bar text).
-
 ### Added
 - **Header and footer section groups.** `sections/header-group.json` (type
   `header`: the announcement bar, then the header) and
@@ -406,6 +397,15 @@
   lets you compose both areas in the editor.
 
 ### Changed
+Action required if you are updating over 1.6.4 or earlier:
+- **The header and the footer are now section groups.** You can add, remove and
+  reorder sections inside them from the theme editor, which a static header
+  could not do. Their settings move out of the theme settings file into
+  `sections/header-group.json` and `sections/footer-group.json`, so after the
+  update open Customize → Header and Footer once and set them again if they came
+  back to the defaults (`Main menu` for the header menu, `Footer` for the footer
+  column, and your announcement bar text).
+
 - **The customer reviews section no longer writes `Product` structured data.**
   Those reviews are typed by you in the editor, so the rating was built from
   editor settings rather than from verified buyers, and the product was marked
@@ -443,13 +443,13 @@
   section is not the first of its template: added under a page that already has
   its title, they used to add a second `h1`.
 
-### Note
 - The 1.6.4 entry below was dated 2026-10-23 by mistake; it was released on
   2026-10-22.
 
 ## 1.6.4 — 2026-10-22
 
-### Action required if you are updating over 1.6.3 or earlier
+### Changed
+Action required if you are updating over 1.6.3 or earlier:
 - **Free shipping threshold.** You now type it in your store currency, not in
   cents: `100` means 100.00. If your setting still holds a value in cents,
   divide it by 100 — a saved `10000` would otherwise ask for 10,000.00 before
@@ -460,7 +460,6 @@
   Wishlist; until you do, the wishlist links stay hidden rather than leading to
   a page that may not exist in your store.
 
-### Changed
 - **Quick view and quick add are always visible on product cards.** They only
   appeared on hover on a computer, while they were already visible on a phone:
   a control that exists only on hover cannot be reached any other way, and its
@@ -492,7 +491,7 @@
   and any filter kind Shopify adds later will too.
 - **The highlighted column of the comparison table had invisible text.**
   "Signature", "€59" and "Our most popular offer" measured 1:1, dark on dark.
-  That column is painted in your highlight colour while its cells use a tinted
+  That column is painted in your highlight color while its cells use a tinted
   version of it: each ink is now derived against the surface it is actually laid
   on. The check and cross marks and the countdown unit labels had the same
   fault.
@@ -516,7 +515,7 @@
 - The video banner's cover image is no longer loaded lazily when the section
   opens the page, which delayed the largest image of the first screen.
 
-### For developers
+### Added
 - All 24 rendered snippets now carry a `{% doc %}` header with typed
   `@param`s, so Theme Check verifies their variables and arguments.
 - `INSTALLATION.md` ships with the theme.
@@ -528,7 +527,7 @@
   1.6.2 its outer tone followed the ink the section computes, which is white on
   a section whose text is light — so both tones of the ring were white, and on
   the lookbook tiles it measured between 1.23:1 and 1.81:1. Over an image no
-  colour derived from your palette can promise anything, so those controls use
+  color derived from your palette can promise anything, so those controls use
   a fixed dark-and-white pair again; inside a section, where the ring is
   measured against a known background, it still follows the section's ink.
 - The ring also no longer fades in. `box-shadow` was listed among the
@@ -548,18 +547,18 @@
 ## 1.6.2 — 2026-10-18
 
 ### Fixed
-- Brand colours used as ink are no longer printed raw. The header icons, the
+- Brand colors used as ink are no longer printed raw. The header icons, the
   search field you type into, the wishlist heart and the quick-view and
-  quick-add buttons on product cards took your brand colour, or no colour at
+  quick-add buttons on product cards took your brand color, or no color at
   all, and measured between 1.06:1 and 1.79:1 under a dark palette — the
   quick-view and quick-add icons had no `color` declared, so the browser used
   its own black. They now follow the ink the section computes. The "On sale"
-  badge had white text hard-coded and fell to 2.47:1 once the sale colour is
+  badge had white text hard-coded and fell to 2.47:1 once the sale color is
   recomputed per section; its ink is now derived from the badge itself.
 - The focus ring is visible again on every control. A component that declares
   its own `box-shadow` — a button, the wishlist heart, the newsletter button —
   was erasing the white half of the two-tone ring, and the dark half was your
-  brand colour, which on a dark section measured 1.00:1. The ring is now put
+  brand color, which on a dark section measured 1.00:1. The ring is now put
   back after the component, and it follows the section's ink; over a photo or a
   video it uses a fixed white-and-dark pair, which no image can swallow.
 - Cart drawer and cart page: the "Tax included", "View cart" and shipping notes
@@ -567,14 +566,14 @@
   background, not against the lighter surface they sit on.
 - The comparison table: "not included" was marked only by an icon at 35%
   opacity (2.20:1), and two more texts relied on opacity. All three now use a
-  derived colour.
+  derived color.
 - The page could be dragged sideways on the sections page: 665 pixels of
   scrollable width for a 390-pixel screen, and it really scrolled on a narrow
   desktop window and at 400% zoom. The cause was the comparison table's
   scrolling box, which was imposing its content's width on the document.
 - The free-shipping progress bar was 1.53:1 against its track, and its text was
   announced by nothing; it now carries the derived accent ink and `role="status"`.
-- The active tab took the colour you choose without any contrast correction
+- The active tab took the color you choose without any contrast correction
   (2.03:1 on an accent background).
 - The localization form was rendered twice, so `MarketForm` was a duplicated id
   on every page; it is now rendered once. Escape on the market panels of the
@@ -583,7 +582,7 @@
   window added in 1.6.1 was too short — something takes the focus back later —
   and a hidden error container from another form could be picked instead of the
   visible one.
-- The video banner's guard against double initialisation was global, so after a
+- The video banner's guard against double initialization was global, so after a
   section reload its pause button went dead and a second video banner on the
   same page never started. The login and address sections never received their
   guard at all.
@@ -593,10 +592,10 @@
   being served.
 - Three French strings: a pair of apostrophes used as quotation marks, and the
   last two colons of cart line properties, which needed a non-breaking space.
-- Product gallery images and thumbnails honour the focal point set in Shopify
+- Product gallery images and thumbnails honor the focal point set in Shopify
   admin, like the rest of the theme.
 
-### Performance
+### Changed
 - The hero video no longer downloads 2,128KB before anyone asks for it. With
   `preload="metadata"` the browser pulled two HLS variants — 581KB and 1,596KB,
   half the bytes of the home page — even for visitors who ask for less motion,
@@ -612,9 +611,9 @@
 
 ### Fixed
 - Three faults introduced by 1.6.0 are gone. Slideshow arrows and dots had
-  turned invisible (dark on dark) because the section recomputes its colours
+  turned invisible (dark on dark) because the section recomputes its colors
   from a text setting it does not have — the ink is now derived from the
-  background whenever a section has no text colour of its own. Gallery links
+  background whenever a section has no text color of its own. Gallery links
   built from the shipped preset had lost their name for screen readers. And
   the market banner, moved out of the flow to stop it shifting the page, was
   covering the last 54 to 75 pixels of every page: it now gives that space
@@ -622,18 +621,18 @@
 - Store pickup no longer empties itself when you pick another variant: the
   theme was asking Shopify for the wrong address, and a reply with no pickup
   now leaves what is on screen alone.
-- Brand colours used as text (card titles, prices, secondary buttons, eyebrow
+- Brand colors used as text (card titles, prices, secondary buttons, eyebrow
   links, sale prices) are recomputed per section, so a section with its own
   dark, inverted or accent background no longer prints them at 1:1.
 - Secondary text no longer relies on opacity: 31 rules across 20 sections now
-  use a derived colour, which keeps its contrast on any background. The review
+  use a derived color, which keeps its contrast on any background. The review
   date and "Verified" line, measured at 4.45:1 and 4.21:1, are derived against
   the card they sit on.
 - Cart drawer and cart page under a dark palette: six surfaces that were
   hard-coded light now follow your background, and the quantity and close
-  buttons, which had no colour at all, no longer inherit the browser's black.
+  buttons, which had no color at all, no longer inherit the browser's black.
   The search and menu close buttons use panel ink instead of your brand
-  colour.
+  color.
 - The video hero now has a pause button and stops for visitors who ask for
   less motion, like the video banner already did. It also declares its size
   and no longer pulls two megabytes of video before it knows it should play.
@@ -649,7 +648,7 @@
   they created on eight pages out of nine.
 - Editor: three inline scripts stacked one more document listener on every
   section reload — after two, the "forgot password" link stopped working.
-- Image focal points are honoured in nine more places: product gallery, cart
+- Image focal points are honored in nine more places: product gallery, cart
   and drawer thumbnails, map, testimonials, reviews, featured product and the
   video banner cover.
 - French editor labels: ten missing accents or apostrophes, three missing
@@ -658,7 +657,7 @@
 - Country, language and currency can be changed on phones: the selectors were
   simply hidden below 990px, with no replacement.
 - Two fields were still under 16px (the cart note and the featured-product
-  variant picker), so iPhones zoomed in on them; filter checkboxes on the
+  variant picker), so iPhone devices zoomed in on them; filter checkboxes on the
   search page were 13 by 13 pixels.
 - The image zoom dialog has a name, the cart counter announces its change, and
   the one-pixel update button is out of the tab order.
@@ -672,13 +671,13 @@
   them the focal point landed as `loading="eager"style="object-position:…"`.
   Comments and conditional attributes now keep the space that separates them.
 - The slideshow no longer asks for a section setting it does not have. Its
-  text colour is set per slide, so the colour tokens of the section were being
+  text color is set per slide, so the color tokens of the section were being
   computed from `section.settings.text_color`, which is always empty; they are
   derived from the background instead, which is what the page already showed.
 - Three French editor labels had lost their accent: "panneau latéral",
   "Tiroir latéral" and "Onglet dépliant".
 
-### Performance
+### Changed
 - The image of "image with text" loads immediately when its section is first
   or second in the page, not only first: on the demo page a text block comes
   before it and its image still carried the largest paint, at 4.3 seconds.
@@ -706,16 +705,16 @@
 - A "Custom Liquid" block on the product page, for your own snippet — a payment
   badge, a legal notice, a call to an app that has no block of its own.
 - The featured product section now accepts app blocks.
-- Image focal points set in Shopify admin are now honoured wherever an image is
+- Image focal points set in Shopify admin are now honored wherever an image is
   cropped: product cards, hero, slideshow, image with text, collection banner,
   lookbook, gallery, columns, blog cards and collection lists.
 
 ### Fixed
 - Readability of text over images: slideshow captions sat as low as 2.9:1 on a
   pale photo. Slides and the video banner now keep a readability floor, like
-  the hero, and it flips with the text colour — dark under light text, light
+  the hero, and it flips with the text color — dark under light text, light
   under dark text.
-- Colours now follow the section they are in. A section with its own dark,
+- Colors now follow the section they are in. A section with its own dark,
   inverted or accent background kept the eyebrow, secondary text, borders and
   button ink derived from the theme background, which could fall to 1:1 — 70 of
   120 background combinations failed. Each section with its own background now
@@ -723,7 +722,7 @@
 - Panels that were white whatever your palette: mobile menu, header dropdown,
   cart drawer, quick view, filter panel, sort control, market selectors, and
   the card buttons. With a dark first palette they turned white-on-white.
-- Button ink on your primary colour is now computed instead of always white: a
+- Button ink on your primary color is now computed instead of always white: a
   light primary left "Add to cart" at 2.2:1.
 - Field borders now reach the 3:1 the standard asks (they were at 1.3:1), and
   every field is at least 16px so Safari on iPhone no longer zooms the page
@@ -735,7 +734,7 @@
   back everywhere, and links over an image get a ring drawn on top of the
   picture.
 - Touch targets under 24px: sort control, filter button, price bounds, comment
-  fields, filter checkboxes and the gift-card checkbox.
+  fields, filter checkboxes and the gift card checkbox.
 - The mobile menu, search and filter panels now announce themselves as dialogs
   while they are open, and search has a name.
 - "Remove" buttons in the cart and drawer now say which product they remove.
@@ -756,7 +755,7 @@
 - After a form error, the focus stayed on the page body instead of moving to
   the message (contact, newsletter, comments). The contact form also marks the
   field at fault and explains the required asterisk.
-- Sections whose behaviour lives in an inline script (tabs, FAQ, countdown,
+- Sections whose behavior lives in an inline script (tabs, FAQ, countdown,
   slideshow, video banner) stopped working after being reloaded in the theme
   editor.
 - A section set to hide the vendor showed it anyway if it had been set before
@@ -768,7 +767,7 @@
   number and thousands spacing, and mixed apostrophes. The market banner no
   longer says "en États-Unis".
 
-### Performance
+### Changed
 - The market banner is no longer laid out in the flow: revealed after a request,
   it pushed the whole page down by 77px and was on its own 95% of the layout
   shift measured on every page (0.125 at 360px wide, for a 0.1 threshold).
@@ -935,14 +934,14 @@
 ### Security
 - Quick view: product option names and values are inserted as text, never
   as HTML.
-- Product page: option names, values and the selected value, and the colour
+- Product page: option names, values and the selected value, and the color
   of option swatches, are HTML-escaped. So is the variant title in the cart
   page and the cart drawer.
 - Security issues can be reported privately through
   https://kioskthemes.com/support/ rather than in a public issue.
 
 ### Fixed
-- Line item properties (engraving, personalisation…) were never displayed,
+- Line item properties (engraving, personalization…) were never displayed,
   neither on the cart page nor in the cart drawer. They now are; hidden
   properties (names starting with "_") stay hidden.
 - Quick view opened from a collection page: option buttons were unstyled
@@ -950,7 +949,7 @@
   page.
 - Home page as installed: the six lookbook links and the hero's second
   button pointed to pages and collections that do not exist on a new store
-  (page not found). The lookbook links now open the catalogue; the second
+  (page not found). The lookbook links now open the catalog; the second
   hero button appears once you give it a link.
 - Theme editor in French: section categories in the "Add section" picker are
   translated.
@@ -958,10 +957,10 @@
 ## 1.4.2 — 2026-09-24
 
 ### Fixed
-- Hero: the small line above the heading (pre-title) had no styling of its
-  own and showed in the page's dark text colour on the dark hero (2.3:1
-  measured). It now uses the theme's pre-title style, in the hero's text
-  colour.
+- Hero: the small line above the heading (eyebrow) had no styling of its
+  own and showed in the page's dark text color on the dark hero (2.3:1
+  measured). It now uses the theme's eyebrow style, in the hero's text
+  color.
 - Lookbook: the gradient behind each look's title and link now covers the
   whole text area. On light images the title fell to 1.9:1.
 - Closing a dialog always returns keyboard focus to the button that opened
@@ -1002,12 +1001,12 @@
 - Account component in the header: Shopify's `<shopify-account>` replaces the
   account icon, on desktop and mobile. Shoppers sign in (passwordless, Shop,
   social providers) and open their account menu without leaving the store.
-  Colours and fonts follow the theme settings. Required by the Shopify Theme
+  Colors and fonts follow the theme settings. Required by the Shopify Theme
   Store since 30 July 2026.
 - "Tax included" notice: the product page, the quick view, the cart page and
   the cart drawer now say whether taxes are included in the prices (a store
   setting), with a link to your shipping policy when you have one.
-- The cart drawer shows line item properties (personalisation, engraving…),
+- The cart drawer shows line item properties (personalization, engraving…),
   like the cart page.
 - The order note is saved to the cart as soon as it is typed, so it also
   reaches checkout when the shopper checks out from the drawer.
@@ -1042,7 +1041,7 @@
   when that button had not received focus (Safari, mouse users).
 - Accessibility: the cart drawer quantity field and the collection filter
   checkboxes have an id and a label; slideshow dots, product card titles,
-  text buttons and sub-menu links reach 24 × 24 px touch targets; the page
+  text buttons and submenu links reach 24 × 24 px touch targets; the page
   title of a tagged collection no longer contains a hard-coded English word;
   search results show article excerpts.
 
@@ -1093,10 +1092,10 @@
   you close it. Escape always closes the drawer, including after adding a
   product or changing a quantity. The drawer is announced by name.
 - "Added to cart" and other messages are now read aloud by screen readers.
-- Text contrast: headings, eyebrows, links on hover and secondary grey text are
-  adjusted automatically to stay readable (WCAG AA) on the colours you pick,
-  light or dark, without changing your accent colour on buttons and borders.
-  The lookbook eyebrow follows the lookbook's own background colour.
+- Text contrast: headings, eyebrows, links on hover and secondary gray text are
+  adjusted automatically to stay readable (WCAG AA) on the colors you pick,
+  light or dark, without changing your accent color on buttons and borders.
+  The lookbook eyebrow follows the lookbook's own background color.
 - The hero keeps its text readable over light photos, and uses a single main
   heading per page: the hero title is the page heading on the home page only.
 - Decorative icons (header, footer, trust badges) are no longer read out by
@@ -1171,9 +1170,9 @@ First public release.
   list, trust badges, comparison, countdown, size guide, map, featured
   collection(s), related products, blog posts, newsletter, contact, wishlist,
   divider and custom Liquid.
-- 74 theme settings across 24 groups — colours, typography, theme style
+- 74 theme settings across 24 groups — colors, typography, theme style
   (density and borders), layout, buttons, inputs, icons, badges, product cards,
-  prices, variant pickers, colour swatches, cart, drawers, popovers and modals,
+  prices, variant pickers, color swatches, cart, drawers, popovers and modals,
   animations, search, wishlist, social media, Shopify Markets, custom CSS.
 - AJAX cart drawer re-rendered server-side through the Section Rendering API,
   with upsells and a free-shipping progress bar.
@@ -1187,7 +1186,7 @@ First public release.
 - Full customer account area, plus search, blog, article, collection list,
   password and gift card templates.
 
-### Notes
+### Changed
 - No external dependencies, no tracking, no CDN call, no map iframe.
 - Every drawer and modal traps focus and restores it on close; the tabs section
   follows the ARIA pattern; animations respect `prefers-reduced-motion`.

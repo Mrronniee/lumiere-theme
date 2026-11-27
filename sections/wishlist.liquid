@@ -123,10 +123,23 @@
         {{ 'wishlist.share' | t }}
       </button>
     {%- endif -%}
-    <button type="button" class="btn btn--secondary" data-wishlist-clear>
+    <button type="button" class="btn btn--secondary" data-wishlist-clear aria-haspopup="dialog">
       {{ 'wishlist.clear' | t }}
     </button>
   </div>
+
+  {%- comment -%}
+    Confirmation dans un dialogue du theme (et non window.confirm, dont les
+    boutons disaient « OK / Annuler ») : la question nomme la liste, les
+    boutons disent l'action.
+  {%- endcomment -%}
+  <dialog class="confirm-dialog" id="WishlistConfirm-{{ section.id }}" aria-labelledby="WishlistConfirmTitle-{{ section.id }}" data-wishlist-confirm>
+    <h2 class="confirm-dialog__title" id="WishlistConfirmTitle-{{ section.id }}">{{ 'wishlist.clear_confirm' | t }}</h2>
+    <div class="confirm-dialog__actions">
+      <button type="button" class="btn btn--primary" data-wishlist-confirm-yes>{{ 'wishlist.clear' | t }}</button>
+      <button type="button" class="btn btn--secondary" data-wishlist-confirm-no>{{ 'wishlist.keep' | t }}</button>
+    </div>
+  </dialog>
 
   {%- comment -%}
     REGION D'ETAT, VIDE AU CHARGEMENT. assets/theme.js y ecrit ce qui n'a pas

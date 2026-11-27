@@ -3,9 +3,15 @@
 {% endcomment %}
 
 {%- style -%}
+  .collection-banner__description a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .collection-banner {
     position: relative;
     min-height: 40vh;
+    min-height: 40dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -93,8 +99,26 @@
   <div class="collection-banner__content">
     <h1 class="collection-banner__title">{{ collection.title | escape }}</h1>
     {%- if collection.description != blank -%}
-      <p class="collection-banner__description">{{ collection.description }}</p>
+      {%- comment -%}
+        La description est du HTML avec ses propres paragraphes : un <div>
+        (jamais un <p> dans un <p>), en texte riche qui souligne ses liens.
+      {%- endcomment -%}
+      <div class="collection-banner__description rte">{{ collection.description }}</div>
     {%- endif -%}
+    {%- comment -%}
+      Blocs d'application (avis, badges, filtres d'une app) poses par le
+      marchand dans cette section.
+    {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          <div class="section-app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- when 'custom_liquid' -%}
+          {%- if block.settings.custom_liquid != blank -%}
+            <div class="section-app-block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
   </div>
 </div>
 
@@ -103,6 +127,22 @@
   "name": "t:sections.main_collection_banner.name",
   "tag": "section",
   "class": "section-collection-banner",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:blocs_communs.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:blocs_communs.custom_liquid.settings.custom_liquid.label"
+        }
+      ]
+    }
+  ],
   "settings": [
     {
       "type": "checkbox",

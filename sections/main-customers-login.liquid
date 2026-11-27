@@ -13,9 +13,14 @@
     <p>{{ 'customer.recover_password.subtext' | t }}</p>
     {%- form 'recover_customer_password', class: 'customer__form' -%}
       {%- if form.posted_successfully? -%}
-        <p class="form__success" role="status" tabindex="-1" autofocus>{{ 'customer.recover_password.success' | t }}</p>
+        <p class="form__success" role="status" tabindex="-1" data-focus-on-load>{{ 'customer.recover_password.success' | t }}</p>
       {%- endif -%}
       {% render 'form-errors', form: form, id: recover_errors_id %}
+    {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
+    {%- if form.errors contains 'email' -%}
+      <p class="form__hint" id="{{ recover_errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
+    {%- endif -%}
+      {% render 'required-note' %}
       <label for="RecoverEmail">
         {{ 'customer.login.email' | t }}
         <span class="form__required-mark" aria-hidden="true">*</span>
@@ -26,9 +31,9 @@
         name="email"
         autocomplete="email"
         required
-        {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ recover_errors_id }}"{% endif -%}
+        aria-required="true"
+        {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ recover_errors_id }} {{ recover_errors_id }}-email"{% endif -%}
       >
-      {% render 'required-note' %}
       <button type="submit" class="btn btn--primary">{{ 'customer.recover_password.submit' | t }}</button>
       <button type="button" class="btn btn--link" data-toggle-recover>{{ 'customer.recover_password.cancel' | t }}</button>
     {%- endform -%}
@@ -37,6 +42,11 @@
   <div id="LoginPanel" class="customer__panel">
     {%- form 'customer_login', class: 'customer__form' -%}
       {% render 'form-errors', form: form, id: login_errors_id %}
+    {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
+    {%- if form.errors contains 'email' -%}
+      <p class="form__hint" id="{{ login_errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
+    {%- endif -%}
+      {% render 'required-note' %}
       <label for="LoginEmail">
         {{ 'customer.login.email' | t }}
         <span class="form__required-mark" aria-hidden="true">*</span>
@@ -47,7 +57,8 @@
         name="customer[email]"
         autocomplete="email"
         required
-        {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ login_errors_id }}"{% endif -%}
+        aria-required="true"
+        {%- if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ login_errors_id }} {{ login_errors_id }}-email"{% endif -%}
       >
 
       <label for="LoginPassword">
@@ -60,10 +71,9 @@
         name="customer[password]"
         autocomplete="current-password"
         required
+        aria-required="true"
         {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ login_errors_id }}"{% endif -%}
       >
-
-      {% render 'required-note' %}
 
       <button type="button" class="btn btn--link" data-toggle-recover>{{ 'customer.login.forgot_password' | t }}</button>
       <button type="submit" class="btn btn--primary">{{ 'customer.login.sign_in' | t }}</button>

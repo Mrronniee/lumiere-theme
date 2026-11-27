@@ -13,7 +13,7 @@ contact — running this exact theme. No signup, nothing to install.
 
 - **Version**: 1.9.11
 - **Author**: Kiosk
-- **Licence**: see [LICENSE.md](LICENSE.md)
+- **License**: see [LICENSE.md](LICENSE.md)
 - **Languages**: English (default) and French
 
 ## What's inside

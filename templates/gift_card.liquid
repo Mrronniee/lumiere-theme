@@ -4,10 +4,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>{{ 'gift_cards.issued.subtext' | t }} — {{ shop.name }}</title>
-  {{ content_for_header }}
+  <meta property="og:locale" content="{{ request.locale.iso_code | split: '-' | first }}_{{ localization.country.iso_code }}">
+  {%- comment -%}
+    Jetons et feuille du theme AVANT content_for_header : ressources
+    critiques de la premiere peinture.
+  {%- endcomment -%}
   {% render 'css-variables' %}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
 
   {%- comment -%}
     L'ENCODEUR QR EST SERVI PAR SHOPIFY, PAS PAR LE THEME.
@@ -55,6 +61,18 @@
 
     <div class="gift-card">
       <p class="gift-card__value">{% render 'money', amount: gift_card.balance %}</p>
+      {%- comment -%}
+        Carte desactivee ou expiree : elle ne s'affiche plus comme valable.
+      {%- endcomment -%}
+      {%- if gift_card.enabled == false or gift_card.expired -%}
+        <p class="gift-card__state">
+          {%- if gift_card.expired -%}
+            {{ 'gift_cards.issued.expired' | t }}
+          {%- else -%}
+            {{ 'gift_cards.issued.disabled' | t }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
       <p class="gift-card__code"><code>{{ gift_card.code | format_code }}</code></p>
 
       {%- comment -%}

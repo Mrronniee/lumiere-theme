@@ -1,0 +1,63 @@
+{% doc %}
+  Selecteur de quantite de la fiche produit et de l'apercu rapide, rattache au
+  formulaire produit par l'attribut form. Les regles de quantite de la
+  variante (minimum, maximum, vente par lot) bornent le champ et sont dites.
+
+  @param {object} product - Le produit.
+  @param {object} variant - La variante affichee (selected_or_first_available_variant).
+  @param {string} section_id - L'identifiant de la section, pour des id uniques.
+  @param {string} form_id - L'id du formulaire produit.
+  @param {object} [block] - Le bloc de la section, quand il y en a un.
+
+  @example
+  {% render 'product-quantity', product: product, variant: current_variant, section_id: section.id, form_id: product_form_id %}
+{% enddoc %}
+{%- liquid
+  assign bloc_attrs = ''
+  if block != blank
+    assign bloc_attrs = block.shopify_attributes
+  endif
+-%}
+{%- liquid
+  assign regle = variant.quantity_rule
+  assign q_min = regle.min | default: 1
+  assign q_step = regle.increment | default: 1
+  assign q_max = regle.max
+  assign rules_id = 'QuantityRules-' | append: section_id
+-%}
+<div class="product-quantity-wrap" {{ bloc_attrs }}>
+  <div class="product-quantity">
+    <button type="button" class="product-quantity__btn product-quantity__btn--minus" data-product-qty="-1" aria-label="{{ 'accessibility.decrease_quantity' | t: title: product.title }}">&minus;</button>
+    <label class="visually-hidden" for="Quantity-{{ section_id }}">{{ 'products.product.quantity' | t }}</label>
+    <input
+      type="number"
+      id="Quantity-{{ section_id }}"
+      name="quantity"
+      form="{{ form_id }}"
+      value="{{ variant.quantity_rule.min | default: 1 }}"
+      min="{{ variant.quantity_rule.min | default: 1 }}"
+      step="{{ variant.quantity_rule.increment | default: 1 }}"
+      {% if variant.quantity_rule.max != null %}max="{{ variant.quantity_rule.max }}"{% endif %}
+      class="product-quantity__input"
+      data-quantity-input
+      aria-describedby="{{ rules_id }}"
+    >
+    <button type="button" class="product-quantity__btn product-quantity__btn--plus" data-product-qty="1" aria-label="{{ 'accessibility.increase_quantity' | t: title: product.title }}">+</button>
+  </div>
+  {%- comment -%}
+    Regles de quantite de la variante (vente par lot, minimum, maximum) :
+    dites en clair et liees au champ. Le paragraphe existe toujours, pour
+    que aria-describedby pointe sur un id present.
+  {%- endcomment -%}
+  <p class="product-quantity__rules" id="{{ rules_id }}" data-variant-swap="qty-rules" data-min="{{ q_min }}" data-step="{{ q_step }}" data-max="{{ q_max }}">
+    {%- if q_min > 1 -%}
+      <span>{{ 'products.product.quantity_rules.minimum' | t: count: q_min }}</span>
+    {%- endif -%}
+    {%- if q_step > 1 -%}
+      <span>{{ 'products.product.quantity_rules.increment' | t: count: q_step }}</span>
+    {%- endif -%}
+    {%- if q_max != null -%}
+      <span>{{ 'products.product.quantity_rules.maximum' | t: count: q_max }}</span>
+    {%- endif -%}
+  </p>
+</div>

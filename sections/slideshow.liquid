@@ -22,6 +22,7 @@
   .slideshow__viewport {
     position: relative;
     height: {{ section.settings.height }}vh;
+    height: calc({{ section.settings.height }} * 1svh);
     overflow: hidden;
   }
 
@@ -75,6 +76,37 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  /* Point de focus : celui de l'image d'ordinateur en variable sur la balise img
+     (--focal-desktop), celui de l'image mobile en variable sur la balise
+     picture (--focal-mobile), qui prend le relais sous 750 px. Deux variables
+     et aucun style en ligne d'object-position : la regle mobile n'a plus a
+     passer devant un style en ligne par !important. */
+  .slideshow__media img {
+    object-position: var(--focal-desktop, 50% 50%);
+  }
+
+  @media screen and (max-width: 749px) {
+    .slideshow__media[style*='--focal-mobile'] img {
+      object-position: var(--focal-mobile);
+    }
+  }
+
+  .slideshow__rotation {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    color: #ffffff;
   }
 
   .slideshow__overlay {
@@ -141,8 +173,8 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.05em);
+    text-transform: var(--btn-transform, uppercase);
     text-decoration: none;
     border: 1px solid transparent;
     border-radius: var(--btn-radius, 0);
@@ -405,6 +437,7 @@
   @media screen and (max-width: 749px) {
     .slideshow__viewport {
       height: {{ section.settings.height_mobile }}vh;
+      height: calc({{ section.settings.height_mobile }} * 1svh);
     }
 
     .slideshow__content {
@@ -440,6 +473,7 @@
     .slideshow__viewport {
       height: auto;
       min-height: {{ section.settings.height }}vh;
+      min-height: calc({{ section.settings.height }} * 1svh);
     }
 
     .slideshow__track {
@@ -449,6 +483,7 @@
     .slideshow__slide {
       height: auto;
       min-height: {{ section.settings.height }}vh;
+      min-height: calc({{ section.settings.height }} * 1svh);
     }
 
     .slideshow__content {
@@ -469,6 +504,7 @@
     .slideshow__viewport,
     .slideshow__slide {
       min-height: {{ section.settings.height_mobile }}vh;
+      min-height: calc({{ section.settings.height_mobile }} * 1svh);
     }
   }
 
@@ -493,6 +529,7 @@
   endif
 
   assign carousel_label = 'sections.slideshow.carousel_label' | t
+  assign carousel_roledescription = 'sections.slideshow.carousel_roledescription' | t
   assign slide_roledescription = 'sections.slideshow.slide_roledescription' | t
   assign previous_label = 'sections.slideshow.previous' | t
   assign next_label = 'sections.slideshow.next' | t
@@ -525,9 +562,34 @@
     data-transition="{{ section.settings.transition }}"
     data-header-overlay
     role="group"
-    aria-roledescription="carousel"
+    aria-roledescription="{{ carousel_roledescription }}"
     aria-label="{{ carousel_label }}"
   >
+    {%- comment -%}
+      BOUTON DE ROTATION, premier element du carrousel dans l'ordre de
+      tabulation (motif APG Carousel) : la rotation automatique s'arrete et
+      reprend au clic. Un survol, un focus ou un geste du visiteur l'arretent
+      pour de bon ; seul ce bouton la relance.
+    {%- endcomment -%}
+    {%- if autoplay_value == 'true' -%}
+      <button
+        type="button"
+        class="slideshow__rotation"
+        data-slideshow-rotation
+        data-label-stop="{{ 'sections.slideshow.stop_rotation' | t }}"
+        data-label-start="{{ 'sections.slideshow.start_rotation' | t }}"
+        aria-controls="SlideshowTrack-{{ section.id }}"
+        hidden
+      >
+        <span class="slideshow__rotation-icon" data-icon-pause aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+        </span>
+        <span class="slideshow__rotation-icon" data-icon-play aria-hidden="true" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="visually-hidden" data-rotation-label>{{ 'sections.slideshow.stop_rotation' | t }}</span>
+      </button>
+    {%- endif -%}
     <div class="slideshow__viewport">
       <div
         class="slideshow__track"
@@ -688,7 +750,15 @@
             {{ block.shopify_attributes }}
           >
             {%- if slide_image != blank -%}
-              <picture class="slideshow__media">
+              {%- comment -%}
+                Point de focus de l'image MOBILE : la source mobile remplace
+                l'image, mais l'object-position de l'<img> est celui de l'image
+                d'ordinateur ; la variable --focal-mobile le corrige sous 750 px.
+              {%- endcomment -%}
+              <picture
+                class="slideshow__media"
+                {% if slide_image_mobile != blank and slide_image_mobile.presentation.focal_point != blank %}style="--focal-mobile: {{ slide_image_mobile.presentation.focal_point }}"{% endif %}
+              >
                 {%- if slide_image_mobile != blank -%}
                   <source
                     media="(max-width: 749px)"
@@ -714,14 +784,16 @@
                   src="{{ slide_src }}"
                   sizes="{{ slide_sizes }}"
                   alt="{{ slide_image.alt | escape }}"
-                  {% render 'focal', image: slide_image %}
+                  {% if slide_image.presentation.focal_point != blank %}style="--focal-desktop: {{ slide_image.presentation.focal_point }}"{% endif %}
                   width="{{ slide_image.width }}"
                   height="{{ slide_attr_h }}"
                   {% if is_first and section.index == 1 %}
                     loading="eager"
                     fetchpriority="high"
-                  {% elsif is_first %}
+                  {% elsif is_first and section.index > 3 %}
                     loading="lazy"
+                  {% elsif is_first %}
+                    loading="eager"
                   {% else %}
                     loading="lazy"
                     fetchpriority="low"
@@ -839,12 +911,25 @@
           window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
         var prefersReducedMotion = reducedMotionQuery ? reducedMotionQuery.matches : false;
 
+        /* Rotation automatique : ordinateur seulement (pointeur fin, 990 px et
+           plus), jamais avec le mouvement reduit. */
+        var desktopQuery =
+          window.matchMedia && window.matchMedia('(min-width: 990px) and (hover: hover)');
+        var rotationButton = root.querySelector('[data-slideshow-rotation]');
+        var rotationLabel = rotationButton ? rotationButton.querySelector('[data-rotation-label]') : null;
+        var listeners = new AbortController();
+        var signal = { signal: listeners.signal };
+
         var timer = null;
-        var paused = false;
+        var stopped = false;
         var current = 0;
 
         function isRunning() {
           return timer !== null;
+        }
+
+        function canRotate() {
+          return autoplayEnabled && !prefersReducedMotion && (!desktopQuery || desktopQuery.matches);
         }
 
         function syncLiveRegion() {
@@ -852,6 +937,18 @@
           /* Pendant le defilement auto la zone reste muette, sinon chaque
              changement declenche par le visiteur est annonce. */
           track.setAttribute('aria-live', isRunning() ? 'off' : 'polite');
+        }
+
+        function syncRotationButton() {
+          if (!rotationButton) return;
+          rotationButton.hidden = !canRotate();
+          var running = isRunning();
+          var label = running ? rotationButton.dataset.labelStop : rotationButton.dataset.labelStart;
+          if (rotationLabel) rotationLabel.textContent = label;
+          var iconPause = rotationButton.querySelector('[data-icon-pause]');
+          var iconPlay = rotationButton.querySelector('[data-icon-play]');
+          if (iconPause) iconPause.hidden = !running;
+          if (iconPlay) iconPlay.hidden = running;
         }
 
         function render() {
@@ -889,108 +986,153 @@
           render();
         }
 
-        function stop() {
+        function clearTimer() {
           if (timer !== null) {
             window.clearInterval(timer);
             timer = null;
           }
           syncLiveRegion();
+          syncRotationButton();
         }
 
         function tick() {
           /* Si la section a ete retiree du DOM (navigation, editeur), on s'arrete. */
           if (!root.isConnected) {
-            stop();
+            clearTimer();
+            listeners.abort();
             return;
           }
           goTo(current + 1);
         }
 
         function start() {
-          if (!autoplayEnabled || prefersReducedMotion || paused) return;
-          if (document.hidden) return;
-          stop();
+          if (!canRotate() || stopped || document.hidden) {
+            syncRotationButton();
+            return;
+          }
+          if (timer !== null) window.clearInterval(timer);
           timer = window.setInterval(tick, intervalSeconds * 1000);
           syncLiveRegion();
+          syncRotationButton();
         }
 
-        function pause() {
-          paused = true;
-          stop();
+        /* Arret DEFINITIF : apres un survol, un focus ou un geste du visiteur,
+           la rotation ne reprend que par le bouton de rotation. */
+        function stopForGood() {
+          stopped = true;
+          clearTimer();
         }
 
-        function resume() {
-          paused = false;
-          start();
+        if (rotationButton) {
+          rotationButton.addEventListener('click', function () {
+            if (isRunning()) {
+              stopForGood();
+            } else {
+              stopped = false;
+              start();
+            }
+          });
         }
 
         if (prevButton) {
           prevButton.addEventListener('click', function () {
+            stopForGood();
             goTo(current - 1);
-            if (isRunning()) start();
           });
         }
 
         if (nextButton) {
           nextButton.addEventListener('click', function () {
+            stopForGood();
             goTo(current + 1);
-            if (isRunning()) start();
           });
         }
 
         dots.forEach(function (dot) {
           dot.addEventListener('click', function () {
+            stopForGood();
             goTo(parseInt(dot.getAttribute('data-slide-to'), 10) || 0);
-            if (isRunning()) start();
           });
         });
 
         root.addEventListener('keydown', function (event) {
           if (event.key === 'ArrowLeft') {
             event.preventDefault();
+            stopForGood();
             goTo(current - 1);
           } else if (event.key === 'ArrowRight') {
             event.preventDefault();
+            stopForGood();
             goTo(current + 1);
           }
         });
 
-        /* Editeur de theme : le bloc choisi est montre, et la rotation attend
-           que le marchand le quitte. */
+        /* Editeur de theme : le bloc choisi est montre et la rotation s'arrete. */
         root.addEventListener('shopify:block:select', function (event) {
           var index = slides.indexOf(event.target.closest('[data-slide]'));
           if (index < 0) return;
-          pause();
+          stopForGood();
           goTo(index);
         });
-        root.addEventListener('shopify:block:deselect', resume);
 
-        root.addEventListener('mouseenter', pause);
-        root.addEventListener('mouseleave', resume);
-        root.addEventListener('focusin', pause);
-        root.addEventListener('focusout', function (event) {
-          if (root.contains(event.relatedTarget)) return;
-          resume();
+        root.addEventListener('mouseenter', function (event) {
+          if (rotationButton && rotationButton.contains(event.target)) return;
+          if (isRunning()) stopForGood();
+        });
+        root.addEventListener('focusin', function (event) {
+          if (rotationButton && event.target === rotationButton) return;
+          if (isRunning()) stopForGood();
         });
 
-        document.addEventListener('visibilitychange', function () {
-          if (!root.isConnected) return;
-          if (document.hidden) {
-            stop();
-          } else if (!paused) {
-            start();
-          }
-        });
-
-        if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
-          reducedMotionQuery.addEventListener('change', function (event) {
-            prefersReducedMotion = event.matches;
-            if (prefersReducedMotion) {
-              stop();
+        /* Onglet cache : la rotation s'interrompt et reprend au retour, sauf
+           si le visiteur l'a arretee. Ecouteur retire quand la section est
+           dechargee (editeur) ou retiree du document. */
+        document.addEventListener(
+          'visibilitychange',
+          function () {
+            if (!root.isConnected) {
+              listeners.abort();
+              return;
+            }
+            if (document.hidden) {
+              clearTimer();
             } else {
               start();
             }
-          });
+          },
+          signal
+        );
+        document.addEventListener(
+          'shopify:section:unload',
+          function (event) {
+            if (event.detail && event.detail.sectionId === sectionId) {
+              clearTimer();
+              listeners.abort();
+            }
+          },
+          signal
+        );
+
+        if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener(
+            'change',
+            function (event) {
+              prefersReducedMotion = event.matches;
+              if (prefersReducedMotion) clearTimer();
+              else start();
+            },
+            signal
+          );
+        }
+        if (desktopQuery && typeof desktopQuery.addEventListener === 'function') {
+          desktopQuery.addEventListener(
+            'change',
+            function () {
+              if (desktopQuery.matches) start();
+              else clearTimer();
+            },
+            signal
+          );
         }
 
         render();
@@ -1071,17 +1213,18 @@
       "id": "autoplay",
       "label": "t:sections.slideshow.settings.autoplay.label",
       "info": "t:sections.slideshow.settings.autoplay.info",
-      "default": true
+      "default": false
     },
     {
       "type": "range",
       "id": "autoplay_interval",
       "min": 5,
-      "max": 12,
+      "max": 10,
       "step": 1,
       "default": 6,
       "unit": "s",
-      "label": "t:sections.slideshow.settings.autoplay_interval.label"
+      "label": "t:sections.slideshow.settings.autoplay_interval.label",
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "checkbox",
@@ -1113,6 +1256,10 @@
       "name": "t:sections.slideshow.blocks.slide.name",
       "settings": [
         {
+          "type": "header",
+          "content": "t:sections.slideshow.blocks.slide.settings.header__media.content"
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "t:sections.slideshow.blocks.slide.settings.image.label",
@@ -1123,6 +1270,10 @@
           "id": "image_mobile",
           "label": "t:sections.slideshow.blocks.slide.settings.image_mobile.label",
           "info": "t:sections.slideshow.blocks.slide.settings.image_mobile.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.slideshow.blocks.slide.settings.header__content.content"
         },
         {
           "type": "text",
@@ -1153,6 +1304,10 @@
           "type": "url",
           "id": "button_link",
           "label": "t:sections.slideshow.blocks.slide.settings.button_link.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.slideshow.blocks.slide.settings.header__style.content"
         },
         {
           "type": "select",
@@ -1214,8 +1369,8 @@
           "settings": {
             "pretitle": "Limited edition",
             "title": "The winter wardrobe",
-            "text": "Soft wools, clean cuts and responsible materials, in limited quantities.",
-            "button_label": "View the selection"
+            "text": "Soft wools and clean cuts, in limited quantities.",
+            "button_label": "View selection"
           }
         },
         {

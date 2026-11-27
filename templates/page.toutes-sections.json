@@ -41,9 +41,9 @@
         "column_1": {
           "type": "column",
           "settings": {
-            "title": "Sustainable materials",
+            "title": "Our materials",
             "text": "<p>Fabrics selected from European ateliers, traced from thread to finished garment.</p>",
-            "link_label": "Learn more",
+            "link_label": "Shop all products",
             "link": "shopify://collections/all"
           }
         },
@@ -52,7 +52,7 @@
           "settings": {
             "title": "Local production",
             "text": "<p>Each piece is assembled in small runs, as close as possible to our partner ateliers.</p>",
-            "link_label": "Learn more",
+            "link_label": "Shop all products",
             "link": "shopify://collections/all"
           }
         },
@@ -60,8 +60,8 @@
           "type": "column",
           "settings": {
             "title": "Delivered with care",
-            "text": "<p>Dispatch within 48 hours, recycled packaging and free returns for 30 days.</p>",
-            "link_label": "Learn more",
+            "text": "<p>Dispatch within 48 hours and free returns for 30 days.</p>",
+            "link_label": "Shop all products",
             "link": "shopify://collections/all"
           }
         }
@@ -90,8 +90,8 @@
           "settings": {
             "pretitle": "Limited edition",
             "title": "The winter wardrobe",
-            "text": "Soft wools, clean cuts and responsible materials, in limited quantities.",
-            "button_label": "View the selection",
+            "text": "Soft wools and clean cuts, in limited quantities.",
+            "button_label": "Shop limited edition",
             "button_link": "shopify://collections/all"
           }
         },
@@ -101,7 +101,7 @@
             "pretitle": "Savoir-faire",
             "title": "Made in Europe",
             "text": "Every piece is made in partner ateliers, to our exacting standards.",
-            "button_label": "Our story",
+            "button_label": "Read our story",
             "button_link": "shopify://collections/all"
           }
         }
@@ -241,34 +241,28 @@
         "review_1": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "heading": "Exactly what I hoped for",
-            "text": "The cut is perfect and the fabric holds up beautifully in the wash. Delivered in three days, carefully packed.",
-            "author": "Camille D.",
-            "date": "March 12, 2026",
-            "verified": true
+            "rating": 0,
+            "heading": "Review title",
+            "text": "Add a review a customer shared with you",
+            "author": "Customer name"
           }
         },
         "review_2": {
           "type": "review",
           "settings": {
-            "rating": 5,
-            "heading": "Quality you can see",
-            "text": "The finishing is impeccable, you can feel the difference from the first try-on. I'll order again without hesitation.",
-            "author": "Julien M.",
-            "date": "February 28, 2026",
-            "verified": true
+            "rating": 0,
+            "heading": "Review title",
+            "text": "Add a review a customer shared with you",
+            "author": "Customer name"
           }
         },
         "review_3": {
           "type": "review",
           "settings": {
-            "rating": 4,
-            "heading": "Very happy with the service",
-            "text": "I exchanged for another size, the process was simple and the refund quick. One star off for the shipping time.",
-            "author": "Sophie L.",
-            "date": "February 16, 2026",
-            "verified": true
+            "rating": 0,
+            "heading": "Review title",
+            "text": "Add a review a customer shared with you",
+            "author": "Customer name"
           }
         }
       },
@@ -286,7 +280,7 @@
           "settings": {
             "icon": "truck",
             "title": "Free shipping",
-            "text": "Free shipping on orders over €100."
+            "text": "Free shipping on eligible orders."
           }
         },
         "item_2": {
@@ -309,7 +303,7 @@
           "type": "item",
           "settings": {
             "icon": "headset",
-            "title": "Personalised advice",
+            "title": "Personalized advice",
             "text": "Our team is on hand Monday to Friday."
           }
         }
@@ -329,7 +323,7 @@
           "settings": {
             "title": "Essential",
             "subtitle": "A first taste of the house",
-            "price": "€29",
+            "price": "On request",
             "highlight": false,
             "button_label": "Choose this plan",
             "has_1": true,
@@ -346,7 +340,7 @@
           "settings": {
             "title": "Signature",
             "subtitle": "Our most popular offer",
-            "price": "€59",
+            "price": "On request",
             "highlight": true,
             "button_label": "Choose this plan",
             "has_1": true,
@@ -355,7 +349,7 @@
             "has_4": false,
             "has_5": true,
             "has_6": true,
-            "feature_1": "From €50",
+            "feature_1": "Included",
             "feature_5": "Response within 24 hours",
             "button_link": "shopify://collections/all"
           }
@@ -365,7 +359,7 @@
           "settings": {
             "title": "Atelier",
             "subtitle": "Tailored support",
-            "price": "€99",
+            "price": "On request",
             "highlight": false,
             "button_label": "Choose this plan",
             "has_1": true,
@@ -458,7 +452,7 @@
           "type": "tab",
           "settings": {
             "title": "Services",
-            "content": "<p>Shipped within 48 working hours, free delivery over €120. Free returns for 30 days after receipt.</p>"
+            "content": "<p>Shipped within 48 working hours. Free returns for 30 days after receipt.</p>"
           }
         }
       },

@@ -36,6 +36,7 @@
           {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
         {%- else -%}
           <p>{{ 'customer.orders.none' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
         {%- endif -%}
       {%- endpaginate -%}
     </div>
@@ -46,6 +47,15 @@
       <a href="{{ routes.account_addresses_url }}" class="btn btn--secondary">
         {{ 'customer.account.view_addresses' | t }}
       </a>
+      {%- comment -%}
+        Acces a la fonction de retractation du marchand depuis l'espace client
+        (exige dans l'UE depuis le 19 juin 2026) : lien reglable.
+      {%- endcomment -%}
+      {%- if section.settings.withdrawal_link != blank -%}
+        <p class="account__withdrawal">
+          <a href="{{ section.settings.withdrawal_link }}">{{ 'general.legal.withdrawal' | t }}</a>
+        </p>
+      {%- endif -%}
     </aside>
   </div>
 </div>
@@ -55,6 +65,13 @@
   "name": "t:sections.main_customers_account.name",
   "tag": "section",
   "class": "section-customers",
-  "settings": []
+  "settings": [
+    {
+      "type": "url",
+      "id": "withdrawal_link",
+      "label": "t:sections.footer.settings.withdrawal_link.label",
+      "info": "t:sections.footer.settings.withdrawal_link.info"
+    }
+  ]
 }
 {% endschema %}

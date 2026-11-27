@@ -1,15 +1,22 @@
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code }}">
+<html class="no-js" lang="{{ request.locale.iso_code }}" data-animations="{% if settings.enable_animations %}on{% else %}off{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  {%- comment -%}
+    color-scheme AVANT la premiere feuille : champs natifs, cases et barres de
+    defilement suivent le schema clair du theme (le theme n'a pas de mode
+    sombre automatique ; les schemas sombres posent leur color-scheme dans
+    snippets/css-variables.liquid).
+  {%- endcomment -%}
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="{{ settings.color_primary }}">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
   {%- if settings.favicon != blank -%}
-    <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    <link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}" sizes="96x96">
   {%- endif -%}
 
   <title>
@@ -19,9 +26,11 @@
     {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
   </title>
 
-  {% if page_description %}
-    <meta name="description" content="{{ page_description | escape }}">
-  {% endif %}
+  {%- comment -%}
+    Toujours une description : celle de la page, sinon celle de la boutique,
+    sinon son nom (une page sans description SEO n'en avait aucune).
+  {%- endcomment -%}
+  <meta name="description" content="{{ page_description | default: shop.description | default: shop.name | escape }}">
 
   {% render 'meta-tags' %}
 
@@ -52,6 +61,7 @@
     assign heading_bold = settings.font_heading | font_modify: 'weight', 'bold'
     assign body_bold = settings.font_body | font_modify: 'weight', 'bold'
     assign body_italic = settings.font_body | font_modify: 'style', 'italic'
+    assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
   -%}
   {% style %}
     {{ settings.font_heading | font_face: font_display: 'swap' }}
@@ -59,6 +69,7 @@
     {{ settings.font_body | font_face: font_display: 'swap' }}
     {{ body_bold | font_face: font_display: 'swap' }}
     {{ body_italic | font_face: font_display: 'swap' }}
+    {{ body_bold_italic | font_face: font_display: 'swap' }}
   {% endstyle %}
 
   {%- comment -%}
@@ -90,70 +101,74 @@
   {{ content_for_header }}
 
   {%- capture money_sample -%}{% render 'money', amount: 123456 %}{%- endcapture -%}
-  <script>
-    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-    {%- if settings.enable_animations -%}
-      document.documentElement.classList.add('animations-on');
-    {%- endif -%}
-    window.Shopify = window.Shopify || {};
-    // Devise affichee et taux : poses par content_for_header, on ne les ecrase pas
-    // (le taux valait le code devise, et les apps qui le lisent se trompaient).
-    window.Shopify.currency = window.Shopify.currency || { active: {{ cart.currency.iso_code | json }}, rate: '1.0' };
-    window.shopUrl = {{ shop.url | json }};
-    window.themeLocale = {{ request.locale.iso_code | json }};
-    window.themeMoneyFormat = {{ shop.money_format | json }};
-    // Echantillon rendu dans la devise AFFICHEE (Markets) : theme.js en deduit
-    // symbole, separateurs, decimales ET suffixe au lieu du money_format de la
-    // devise de base. Il passe par snippets/money.liquid, donc il porte le code
-    // devise quand le reglage le demande : formatMoney le rend alors partout
-    // (panier re-rendu, changement de variante), sans logique en plus.
-    window.themeMoneySample = {{ money_sample | strip | json }};
-    window.routes = {
-      cart_add_url: {{ routes.cart_add_url | json }},
-      cart_change_url: {{ routes.cart_change_url | json }},
-      cart_update_url: {{ routes.cart_update_url | json }},
-      cart_url: {{ routes.cart_url | json }},
-      search_url: {{ routes.search_url | json }},
-      predictive_search_url: {{ routes.predictive_search_url | json }},
-      root_url: {{ routes.root_url | json }}
-    };
-    {%- comment -%}
-      Reglages du thème dont le JavaScript a besoin pour rendre comme Liquid.
-      L'apercu rapide construit ses options dans le navigateur : sans ce pont,
-      il ignorait « cacher les variantes indisponibles » que la fiche respecte.
-    {%- endcomment -%}
-    window.themeSettings = {
-      variantHideUnavailable: {{ settings.variant_hide_unavailable | json }}
-    };
-    window.themeStrings = {
-      addToCart: {{ 'products.product.add_to_cart' | t | json }},
-      soldOut: {{ 'products.product.sold_out' | t | json }},
-      unavailable: {{ 'products.product.unavailable' | t | json }},
-      cartAdded: {{ 'cart.notification.added' | t | json }},
-      cartError: {{ 'cart.general.cart_error' | t | json }},
-      cartQuantityLimited: {{ 'cart.general.quantity_limited' | t | json }},
-      cartAddError: {{ 'cart.notification.error' | t | json }},
-      wishlistAdded: {{ 'wishlist.added' | t | json }},
-      wishlistRemoved: {{ 'wishlist.removed' | t | json }},
-      wishlistCleared: {{ 'wishlist.cleared' | t | json }},
-      wishlistClearConfirm: {{ 'wishlist.clear_confirm' | t | json }},
-      wishlistShareTitle: {{ 'wishlist.share_title' | t | json }},
-      {%- comment -%}
-        Les DEUX formes partent d'ici : appelee avec la chaine « [count] »,
-        une cle pluralisee figerait la forme singulier (Shopify ne peut pas
-        choisir sans nombre), et le partage annoncait « I have 1 items in my
-        wishlist! ». assets/theme.js tranche avec Intl.PluralRules sur la
-        langue de la page (utils.pluralString).
-      {%- endcomment -%}
-      wishlistShareText: {
-        one: {{ 'wishlist.share_text.one' | t: count: '[count]' | json }},
-        other: {{ 'wishlist.share_text.other' | t: count: '[count]' | json }}
+  {%- comment -%}
+    Donnees du theme pour assets/theme.js : un bloc JSON inerte lu par
+    JSON.parse, et non des variables globales posees par un script executable
+    (une valeur Liquid dans un <script> s'execute si elle casse la chaine).
+    L'echantillon de prix est rendu dans la devise AFFICHEE (Markets) : theme.js
+    en deduit symbole, separateurs, decimales et suffixe.
+  {%- endcomment -%}
+  <script type="application/json" id="ThemeData">
+    {
+      "currency": {{ cart.currency.iso_code | json }},
+      "shopUrl": {{ shop.url | json }},
+      "locale": {{ request.locale.iso_code | json }},
+      "moneyFormat": {{ shop.money_format | json }},
+      "moneySample": {{ money_sample | strip | json }},
+      "routes": {
+        "cart_add_url": {{ routes.cart_add_url | json }},
+        "cart_change_url": {{ routes.cart_change_url | json }},
+        "cart_update_url": {{ routes.cart_update_url | json }},
+        "cart_url": {{ routes.cart_url | json }},
+        "search_url": {{ routes.search_url | json }},
+        "predictive_search_url": {{ routes.predictive_search_url | json }},
+        "root_url": {{ routes.root_url | json }}
       },
-      linkCopied: {{ 'wishlist.link_copied' | t | json }},
-      scrollableTable: {{ 'accessibility.scrollable_table' | t | json }},
-      marketBanner: {{ 'markets.banner_html' | t: country: '[country]' | json }},
-      searchError: {{ 'general.search.error' | t | json }}
-    };
+      "strings": {
+        "addToCart": {{ 'products.product.add_to_cart' | t | json }},
+        "soldOut": {{ 'products.product.sold_out' | t | json }},
+        "unavailable": {{ 'products.product.unavailable' | t | json }},
+        "discountPercent": {{ 'products.product.price.discount_percent' | t: percent: '[percent]' | json }},
+        "unitPriceFormat": {{ 'products.product.price.unit_price_format' | t: price: '[price]', unit: '[unit]' | json }},
+        "variantError": {{ 'products.product.variant_error' | t | json }},
+        "cartAdded": {{ 'cart.notification.added' | t | json }},
+        "cartError": {{ 'cart.general.cart_error' | t | json }},
+        "cartQuantityLimited": {
+          "one": {{ 'cart.general.quantity_limited.one' | t: count: '[quantity]' | json }},
+          "other": {{ 'cart.general.quantity_limited.other' | t: count: '[quantity]' | json }}
+        },
+        "cartAddError": {{ 'cart.notification.error' | t | json }},
+        "wishlistAdded": {{ 'wishlist.added' | t | json }},
+        "wishlistRemoved": {{ 'wishlist.removed' | t | json }},
+        "wishlistCleared": {{ 'wishlist.cleared' | t | json }},
+        "wishlistShareTitle": {{ 'wishlist.share_title' | t | json }},
+        "wishlistShareText": {
+          "one": {{ 'wishlist.share_text.one' | t: count: '[count]' | json }},
+          "other": {{ 'wishlist.share_text.other' | t: count: '[count]' | json }}
+        },
+        "linkCopied": {{ 'wishlist.link_copied' | t | json }},
+        "linkCopyError": {{ 'wishlist.link_copy_error' | t | json }},
+        "scrollableTable": {{ 'accessibility.scrollable_table' | t | json }},
+        "marketBanner": {{ 'markets.banner_html' | t: country: '[country]' | json }},
+        "searchError": {{ 'general.search.error' | t | json }},
+        "pickupError": {{ 'products.product.pickup_error' | t | json }},
+        "refresh": {{ 'general.refresh' | t | json }},
+        "charactersLeft": {
+          "one": {{ 'gift_cards.recipient.characters_left.one' | t: count: '[count]' | json }},
+          "other": {{ 'gift_cards.recipient.characters_left.other' | t: count: '[count]' | json }}
+        }
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      var racine = document.documentElement;
+      racine.className = racine.className.replace('no-js', 'js');
+      /* Animations d'apparition : la classe est posee par le script, jamais
+         par Liquid, pour qu'un contenu cache au repos ne le reste pas quand
+         le JavaScript manque. */
+      if (racine.getAttribute('data-animations') === 'on') racine.classList.add('animations-on');
+    })();
   </script>
 </head>
 
@@ -205,6 +220,8 @@
     aria-live="polite"
     aria-atomic="false"
   ></div>
+  {%- comment -%} Les erreurs s'annoncent ici (role="alert"), les succes au-dessus. {%- endcomment -%}
+  <div id="ThemeAlerts" class="visually-hidden" role="alert"></div>
 
   {%- comment -%}
     Bandeau de marché : hors du flux, en bas de la fenêtre, et rendu en fin de

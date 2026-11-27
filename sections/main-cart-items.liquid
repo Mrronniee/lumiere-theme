@@ -102,8 +102,10 @@
     transition: color var(--transition-fast);
   }
 
-  .cart-items__product-remove:hover {
-    color: #c0392b;
+  @media (hover: hover) {
+    .cart-items__product-remove:hover {
+      color: #c0392b;
+    }
   }
 
   .cart-items__price {
@@ -157,8 +159,10 @@
     transition: background var(--transition-fast);
   }
 
-  .cart-items__qty-btn:hover {
-    background: var(--color-background);
+  @media (hover: hover) {
+    .cart-items__qty-btn:hover {
+      background: var(--color-background);
+    }
   }
 
   .cart-items__qty-input {
@@ -189,8 +193,10 @@
     transition: color var(--transition-fast);
   }
 
-  .cart-items__remove-btn:hover {
-    color: #c0392b;
+  @media (hover: hover) {
+    .cart-items__remove-btn:hover {
+      color: #c0392b;
+    }
   }
 
   .cart-items__empty {
@@ -219,13 +225,15 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.05em);
+    text-transform: var(--btn-transform, uppercase);
     transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
   }
 
-  .cart-items__empty-btn:hover {
-    background: var(--color-primary-hover);
+  @media (hover: hover) {
+    .cart-items__empty-btn:hover {
+      background: var(--color-primary-hover);
+    }
   }
 
   @media screen and (max-width: 749px) {
@@ -254,6 +262,8 @@
 {%- endstyle -%}
 
 <div class="cart-items" data-cart-section data-section-id="{{ section.id }}">
+  {%- comment -%} Erreurs du panier, annoncees en role="alert" (assets/theme.js, Notify). {%- endcomment -%}
+  <p class="visually-hidden" role="alert" data-cart-alert></p>
   <h1 class="cart-items__title">{{ 'cart.general.title' | t }}</h1>
 
   {%- if cart.item_count > 0 -%}
@@ -282,7 +292,20 @@
       </div>
 
       {%- for item in cart.items -%}
-        <div class="cart-items__row" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+        {%- liquid
+          assign ligne_parent = item.parent_relationship.parent
+        -%}
+        {%- comment -%}
+          Ligne enfant (option ajoutee a un produit, composant) : rattachee a sa
+          ligne parente, visuellement (decalage) et dans son nom accessible.
+        {%- endcomment -%}
+        <div
+          class="cart-items__row{% if ligne_parent %} cart-item--nested{% endif %}"
+          data-cart-item
+          data-line="{{ forloop.index }}"
+          data-key="{{ item.key }}"
+          {% if ligne_parent %}data-parent-key="{{ ligne_parent.key }}"{% endif %}
+        >
           <div class="cart-items__product">
             <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
               {%- if item.image -%}
@@ -304,76 +327,67 @@
               {%- endif -%}
             </a>
             <div class="cart-items__product-info">
-              <a href="{{ item.url }}" class="cart-items__product-title">{{ item.product.title | escape }}</a>
-              {%- unless item.product.has_only_default_variant -%}
-                <span class="cart-items__product-variant">{{ item.variant.title | escape }}</span>
-              {%- endunless -%}
-              {%- comment -%}
-                ABONNEMENT : le nom du plan choisi, affiche sur la ligne.
-                Exigence du Theme Store (« selling plans »). Sans lui, un client
-                qui a choisi « Livraison tous les mois — 10 % » voyait une ligne
-                identique a un achat unique, au prix de l'abonnement, sans rien
-                qui le dise. selling_plan_allocation est nil hors abonnement,
-                donc la ligne ne change pas pour un achat simple.
-              {%- endcomment -%}
-              {%- if item.selling_plan_allocation -%}
-                <span class="cart-items__product-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>
+              <a href="{{ item.url }}" class="cart-items__product-title">
+                {%- if ligne_parent -%}
+                  <span aria-hidden="true">{{ item.product.title | escape }}</span>
+                  <span class="visually-hidden">{{ 'products.product.nested_label' | t: title: item.product.title, parent_title: item.parent_relationship.parent.product.title }}</span>
+                {%- else -%}
+                  {{ item.product.title | escape }}
+                {%- endif -%}
+              </a>
+              {% render 'cart-line-details', item: item, prefix: 'cart-items' %}
+              {%- if item.instructions.can_remove -%}
+                <button
+                  type="button"
+                  class="cart-items__product-remove"
+                  data-remove-item
+                  aria-label="{{ 'cart.general.remove_title' | t: title: item.product.title }}"
+                >
+                  {{ 'cart.general.remove' | t }}
+                </button>
               {%- endif -%}
-              {%- comment -%}
-                `item.properties.size` ne repond pas chez Shopify : la liste ne
-                s'affichait jamais. Elle est construite, puis affichee seulement si
-                elle contient une propriete visible (les cachees commencent par _ ;
-                `chaine[0]` vaut nil en Liquid, d'ou le slice).
-              {%- endcomment -%}
-              {%- capture item_properties -%}
-                {%- for property in item.properties -%}
-                  {%- assign property_first_char = property.first | slice: 0 -%}
-                  {%- unless property.last == blank or property_first_char == '_' -%}
-                    <li>{{ property.first }}{{ 'general.punctuation.colon' | t }}{{ property.last }}</li>
-                  {%- endunless -%}
-                {%- endfor -%}
-              {%- endcapture -%}
-              {%- if item_properties != blank -%}
-                <ul class="cart-items__properties">{{ item_properties }}</ul>
-              {%- endif -%}
-              <button
-                type="button"
-                class="cart-items__product-remove"
-                data-remove-item
-                aria-label="{{ 'cart.general.remove_title' | t: title: item.product.title }}"
-              >
-                {{ 'cart.general.remove' | t }}
-              </button>
             </div>
           </div>
 
           {% render 'cart-item-price', item: item, class: 'cart-items__price' %}
 
+          {%- comment -%}
+            Quantite : les regles de la variante (minimum, maximum, vente par
+            lot) bornent le champ ; une ligne que Shopify verrouille
+            (composant de lot, option ajoutee) n'est pas modifiable.
+          {%- endcomment -%}
           <div class="cart-items__qty">
-            <button type="button" class="cart-items__qty-btn cart-items__qty-btn--minus" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t }}">&minus;</button>
+            <button type="button" class="cart-items__qty-btn cart-items__qty-btn--minus" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>&minus;</button>
             <label class="visually-hidden" for="CartQty-{{ forloop.index }}">{{ 'accessibility.quantity' | t }}</label>
             <input
               type="number"
               id="CartQty-{{ forloop.index }}"
               name="updates[]"
               value="{{ item.quantity }}"
-              min="0"
+              min="{{ item.variant.quantity_rule.min | default: 1 }}"
+              step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+              {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
               class="cart-items__qty-input"
               data-qty-input
+              {% unless item.instructions.can_update_quantity %}disabled{% endunless %}
             >
-            <button type="button" class="cart-items__qty-btn cart-items__qty-btn--plus" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
+            <button type="button" class="cart-items__qty-btn cart-items__qty-btn--plus" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>+</button>
           </div>
 
           {% render 'cart-item-price', item: item, scope: 'line', class: 'cart-items__total' %}
 
-          <button
-            type="button"
-            class="cart-items__remove-btn"
-            data-remove-item
-            aria-label="{{ 'cart.general.remove_title' | t: title: item.product.title }}"
-          >
-            {% render 'icon', icon: 'close' %}
-          </button>
+          {%- if item.instructions.can_remove -%}
+            <button
+              type="button"
+              class="cart-items__remove-btn"
+              data-remove-item
+              aria-label="{{ 'cart.general.remove_title' | t: title: item.product.title }}"
+            >
+              {% render 'icon', icon: 'close' %}
+            </button>
+          {%- else -%}
+            <span class="cart-items__remove-btn" aria-hidden="true"></span>
+          {%- endif -%}
         </div>
       {%- endfor -%}
 

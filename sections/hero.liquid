@@ -82,6 +82,7 @@
   .hero {
     position: relative;
     min-height: {{ section.settings.height }}vh;
+    min-height: calc({{ section.settings.height }} * 1svh);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -162,8 +163,10 @@
     cursor: pointer;
   }
 
-  .hero__video-control:hover {
-    background-color: #000000;
+  @media (hover: hover) {
+    .hero__video-control:hover {
+      background-color: #000000;
+    }
   }
 
   .hero__video-icon {
@@ -228,8 +231,8 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: var(--btn-spacing, 0.05em);
+    text-transform: var(--btn-transform, uppercase);
     text-decoration: none;
     transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
     cursor: pointer;
@@ -241,10 +244,12 @@
     color: {{ section.settings.color_scheme.settings.on_primary_button }};
   }
 
-  .hero__button--primary:hover {
-    background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  @media (hover: hover) {
+    .hero__button--primary:hover {
+      background-color: {{ section.settings.color_scheme.settings.primary_button | color_darken: 10 }};
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
   }
 
   .hero__button--secondary {
@@ -253,10 +258,12 @@
     border: 1px solid {{ section.settings.color_scheme.settings.text }};
   }
 
-  .hero__button--secondary:hover {
-    background-color: {{ section.settings.color_scheme.settings.text }};
-    color: {{ section.settings.color_scheme.settings.background }};
-    border-color: {{ section.settings.color_scheme.settings.text }};
+  @media (hover: hover) {
+    .hero__button--secondary:hover {
+      background-color: {{ section.settings.color_scheme.settings.text }};
+      color: {{ section.settings.color_scheme.settings.background }};
+      border-color: {{ section.settings.color_scheme.settings.text }};
+    }
   }
 
   .hero__scroll-indicator {
@@ -266,7 +273,9 @@
     transform: translateX(-50%);
     z-index: 3;
     color: {{ section.settings.color_scheme.settings.text }};
-    animation: bounce 2s infinite;
+    /* Deux rebonds (4 s) puis l'indicateur s'immobilise : sous 5 s, un
+       mouvement n'a pas besoin de commande Pause (WCAG 2.2.2). */
+    animation: bounce 2s 2;
   }
 
   @keyframes bounce {
@@ -278,6 +287,7 @@
   @media screen and (max-width: 749px) {
     .hero {
       min-height: {{ section.settings.height_mobile }}vh;
+      min-height: calc({{ section.settings.height_mobile }} * 1svh);
     }
     .hero__buttons {
       flex-direction: column;
@@ -314,7 +324,12 @@
         poster suffit a peindre le premier ecran ; le play() de theme.js
         (HeroVideo) declenche lui-meme le chargement quand la lecture est permise.
       {%- endcomment -%}
-      {%- if section.settings.image != blank -%}
+      {%- comment -%}
+        Affiche de la video : l'image choisie, sinon l'image d'apercu de la
+        video elle-meme (iOS peut bloquer la lecture : il reste une image).
+      {%- endcomment -%}
+      {%- assign hero_poster = section.settings.image | default: section.settings.video.preview_image -%}
+      {%- if hero_poster != blank -%}
         {%- comment -%}
           POSTER RENDU EN BALISE IMG ET NON PAR L'ATTRIBUT poster.
 
@@ -339,14 +354,27 @@
           if section.index == 1
             assign hero_preload = true
           endif
-          assign hero_focal = section.settings.image.presentation.focal_point | default: '50% 50%' | prepend: 'object-position: '
+          comment
+            Priorite haute et chargement immediat reserves a l'image qui ouvre
+            la page : premiere section (ou index inconnu, editeur et API de
+            rendu de section) ; plus bas, l'image attend son tour.
+          endcomment
+          assign hero_loading = 'eager'
+          assign hero_priority = 'high'
+          if section.index > 3
+            assign hero_loading = 'lazy'
+          endif
+          if section.index > 1
+            assign hero_priority = 'auto'
+          endif
+          assign hero_focal = hero_poster.presentation.focal_point | default: '50% 50%' | prepend: 'object-position: '
         -%}
-        {{ section.settings.image | image_url: width: 1500 | image_tag:
+        {{ hero_poster | image_url: width: 1500 | image_tag:
           widths: '375, 750, 1100, 1500, 1920',
           sizes: hero_sizes,
           alt: '',
-          loading: 'eager',
-          fetchpriority: 'high',
+          loading: hero_loading,
+          fetchpriority: hero_priority,
           preload: hero_preload,
           style: hero_focal
         }}
@@ -381,7 +409,7 @@
         preload="none"
         width="{{ section.settings.video.sources.first.width | default: 1920 }}"
         height="{{ section.settings.video.sources.first.height | default: 1080 }}"
-        poster="{{ section.settings.image | image_url: width: 1500 }}"
+        {% if hero_poster != blank %}poster="{{ hero_poster | image_url: width: 1500 }}"{% endif %}
         data-hero-video
       >
         {%- for source in section.settings.video.sources -%}
@@ -389,6 +417,20 @@
         {%- endfor -%}
       </video>
     {%- elsif section.settings.image != blank -%}
+      {%- liquid
+        comment
+          Chargement immediat pour les trois premieres sections, priorite haute
+          pour celle qui ouvre la page (ou index inconnu : editeur, API de rendu).
+        endcomment
+        assign hero_img_loading = 'eager'
+        if section.index > 3
+          assign hero_img_loading = 'lazy'
+        endif
+        assign hero_img_priority = 'auto'
+        if section.index == nil or section.index == 1
+          assign hero_img_priority = 'high'
+        endif
+      -%}
       <img
         srcset="{%- if section.settings.image.width >= 375 -%}{{ section.settings.image | image_url: width: 375 }} 375w,{%- endif -%}
           {%- if section.settings.image.width >= 750 -%}{{ section.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
@@ -398,8 +440,8 @@
         src="{{ section.settings.image | image_url: width: 1920 }}"
         sizes="{{ hero_sizes }}"
         alt="{{ section.settings.image.alt | escape }}"
-        loading="eager"
-        fetchpriority="high"
+        loading="{{ hero_img_loading }}"
+        fetchpriority="{{ hero_img_priority }}"
         {% render 'focal', image: section.settings.image %}
         width="{{ section.settings.image.width }}"
         height="{{ section.settings.image.height }}"
@@ -444,7 +486,7 @@
   -%}
 
   <div class="hero__content">
-    <p class="hero__pretitle">{{ hero_pretitle | escape }}</p>
+    <p class="hero__pretitle">{{ hero_pretitle | escape_once }}</p>
 
     {%- comment -%}
       Un seul h1 par page : le hero porte le titre principal sur l'accueil,
@@ -452,25 +494,29 @@
       et le hero redescend en h2 pour ne pas casser la hierarchie.
     {%- endcomment -%}
     {%- if request.page_type == 'index' -%}
-      <h1 class="hero__title">{{ hero_title }}</h1>
+      <h1 class="hero__title" id="HeroTitle-{{ section.id }}">{{ hero_title }}</h1>
     {%- else -%}
-      <h2 class="hero__title">{{ hero_title }}</h2>
+      <h2 class="hero__title" id="HeroTitle-{{ section.id }}">{{ hero_title }}</h2>
     {%- endif -%}
 
-    <p class="hero__subtitle">{{ hero_description | escape }}</p>
+    <p class="hero__subtitle">{{ hero_description | escape_once }}</p>
 
     {%- comment -%} Le lien pilote l'affichage du bouton ; le libelle vient des locales s'il est vide. {%- endcomment -%}
     {%- if section.settings.button_link != blank or section.settings.button_link_2 != blank -%}
       <div class="hero__buttons">
         {%- if section.settings.button_link != blank -%}
-          <a href="{% render 'lien-localise', url: section.settings.button_link %}" class="hero__button hero__button--primary">
-            {{ hero_button_label | escape }}
+          {%- comment -%}
+            Le libelle du bouton ne nomme pas toujours sa destination : le
+            titre du heros le decrit (aria-describedby).
+          {%- endcomment -%}
+          <a href="{% render 'lien-localise', url: section.settings.button_link %}" class="hero__button hero__button--primary" aria-describedby="HeroTitle-{{ section.id }}">
+            {{ hero_button_label | escape_once }}
             {% render 'icon', icon: 'arrow-right' %}
           </a>
         {%- endif -%}
         {%- if section.settings.button_link_2 != blank -%}
-          <a href="{% render 'lien-localise', url: section.settings.button_link_2 %}" class="hero__button hero__button--secondary">
-            {{ hero_button_label_2 | escape }}
+          <a href="{% render 'lien-localise', url: section.settings.button_link_2 %}" class="hero__button hero__button--secondary" aria-describedby="HeroTitle-{{ section.id }}">
+            {{ hero_button_label_2 | escape_once }}
           </a>
         {%- endif -%}
       </div>

@@ -61,7 +61,7 @@
               {%- capture price_from -%}{% render 'money', amount: from_amount %}{%- endcapture -%}
               {%- capture price_to -%}{% render 'money', amount: to_amount %}{%- endcapture -%}
               <a href="{{ filter.url_to_remove }}" class="collection-filters__active-tag">
-                {{ filter.label }}{{ 'general.punctuation.colon' | t }}{{ price_from }} &ndash; {{ price_to }}
+                {{ 'collections.filters.price_range_active' | t: label: filter.label, from: price_from, to: price_to }}
                 {% render 'icon', icon: 'close' %}
               </a>
             {%- endif -%}
@@ -154,9 +154,11 @@
         </div>
       {%- endfor -%}
 
-      <noscript>
-        <button type="submit" class="btn btn--primary">{{ 'sections.collection.filters' | t }}</button>
-      </noscript>
+      {%- comment -%}
+        Les filtres s'appliquent par ce bouton, avec ou sans JavaScript : une
+        case cochee ne recharge pas la page a elle seule (WCAG 3.2.2).
+      {%- endcomment -%}
+      <button type="submit" class="btn btn--primary collection-filters__apply">{{ 'sections.collection.apply_filters' | t }}</button>
     </form>
   </aside>
 {%- endif -%}

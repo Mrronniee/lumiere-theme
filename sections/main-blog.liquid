@@ -40,7 +40,7 @@
                 {{ article.published_at | date: format: 'date' }}
               </time>
               <h2 class="blog-card__title">{{ article.title | escape }}</h2>
-              <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 25 }}</p>
+              <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 25, '…' }}</p>
               <span class="blog-card__more">{{ 'blogs.article.read_more' | t }}</span>
             </a>
           </article>

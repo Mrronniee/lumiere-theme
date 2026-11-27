@@ -1,0 +1,152 @@
+{% doc %}
+  Formulaire d'achat de la fiche produit et de l'apercu rapide : variante,
+  plans d'abonnement, carte cadeau a un destinataire, bouton d'ajout,
+  paiement accelere et retrait en magasin (fiche seulement).
+
+  @param {object} product - Le produit.
+  @param {object} variant - La variante affichee (selected_or_first_available_variant).
+  @param {string} section_id - L'identifiant de la section, pour des id uniques.
+  @param {string} form_id - L'id du formulaire produit.
+  @param {object} [block] - Le bloc de la section, quand il y en a un.
+  @param {string} [context] - « main » (fiche) ou « quick » (apercu rapide).
+  @param {boolean} [show_payment_button] - Paiement accelere sous le bouton d'ajout.
+
+  @example
+  {% render 'product-buy-buttons', product: product, variant: current_variant, section_id: section.id, form_id: product_form_id, context: 'main', show_payment_button: true %}
+{% enddoc %}
+{%- liquid
+  assign bloc_attrs = ''
+  if block != blank
+    assign bloc_attrs = block.shopify_attributes
+  endif
+-%}
+{%- if context == blank -%}{%- assign context = 'main' -%}{%- endif -%}
+<div class="product-buy" {{ bloc_attrs }}>
+  {%- form 'product', product, id: form_id, class: 'product-form', data-type: 'add-to-cart-form' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}" data-product-variant-id data-variant-swap-value="variant-id">
+
+    {% render 'product-selling-plans', product: product, variant: variant, section_id: section_id %}
+
+    {%- comment -%}
+      Carte cadeau : Shopify attend ces proprietes de ligne nommees
+      exactement ainsi, plus la case __shopify_send_gift_card_to_recipient.
+      Les champs restent desactives tant que la case n'est pas cochee : ils
+      ne bloquent pas l'envoi et ne partent pas vides.
+    {%- endcomment -%}
+    {%- if product.gift_card? -%}
+      {%- liquid
+        assign gc_today = 'now' | date: '%Y-%m-%d'
+        assign gc_max = 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%d'
+      -%}
+      <fieldset class="gift-card-recipient">
+        <legend class="gift-card-recipient__legend">{{ 'gift_cards.recipient.legend' | t }}</legend>
+
+        <label class="gift-card-recipient__checkbox" for="GiftCardSend-{{ section_id }}">
+          <input
+            type="checkbox"
+            id="GiftCardSend-{{ section_id }}"
+            name="properties[__shopify_send_gift_card_to_recipient]"
+            value="if_present"
+            data-gift-card-toggle
+          >
+          <span>{{ 'gift_cards.recipient.send_as_gift' | t }}</span>
+        </label>
+
+        <div class="gift-card-recipient__fields" data-gift-card-fields hidden>
+          {% render 'required-note' %}
+          <label for="GiftCardEmail-{{ section_id }}">
+            {{- 'gift_cards.recipient.email' | t -}}
+            <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="email"
+            id="GiftCardEmail-{{ section_id }}"
+            name="properties[Recipient email]"
+            autocomplete="off"
+            required
+            aria-required="true"
+            disabled
+          >
+
+          <label for="GiftCardName-{{ section_id }}">{{ 'gift_cards.recipient.name' | t }}</label>
+          <input
+            type="text"
+            id="GiftCardName-{{ section_id }}"
+            name="properties[Recipient name]"
+            autocomplete="off"
+            maxlength="255"
+            disabled
+          >
+
+          <label for="GiftCardMessage-{{ section_id }}">{{ 'gift_cards.recipient.message' | t }}</label>
+          <textarea
+            id="GiftCardMessage-{{ section_id }}"
+            name="properties[Message]"
+            rows="3"
+            maxlength="200"
+            aria-describedby="GiftCardMessageCount-{{ section_id }}"
+            data-gift-card-message
+            disabled
+          ></textarea>
+          <p class="gift-card-recipient__count" id="GiftCardMessageCount-{{ section_id }}" aria-live="polite" data-gift-card-count>
+            {{- 'gift_cards.recipient.characters_left' | t: count: 200 -}}
+          </p>
+
+          <label for="GiftCardSendOn-{{ section_id }}">{{ 'gift_cards.recipient.send_on' | t }}</label>
+          <input
+            type="date"
+            id="GiftCardSendOn-{{ section_id }}"
+            name="properties[Send on]"
+            min="{{ gc_today }}"
+            max="{{ gc_max }}"
+            aria-describedby="GiftCardSendOnNote-{{ section_id }}"
+            disabled
+          >
+          <p class="gift-card-recipient__note" id="GiftCardSendOnNote-{{ section_id }}">{{ 'gift_cards.recipient.send_on_note' | t }}</p>
+        </div>
+      </fieldset>
+    {%- endif -%}
+
+    <div class="product-actions">
+      <button
+        type="submit"
+        name="add"
+        class="product-add-to-cart"
+        {% unless variant.available %}disabled{% endunless %}
+        data-add-to-cart
+        data-variant-swap="add-button"
+      >
+        <span class="product-add-to-cart__spinner" aria-hidden="true"></span>
+        <span class="product-add-to-cart__text">
+          {%- if variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </span>
+      </button>
+    </div>
+
+    {%- comment -%}
+      Paiement accelere (Apple Pay, Google Pay, Shop Pay) : jamais pour une
+      carte cadeau, dont l'achat express perdrait les proprietes du
+      destinataire.
+    {%- endcomment -%}
+    {%- if show_payment_button and product.gift_card? == false -%}
+      <div class="lm-product__express">
+        {{ form | payment_button }}
+      </div>
+    {%- endif -%}
+    {{ form | payment_terms }}
+  {%- endform -%}
+
+  {%- if context == 'main' -%}
+    {%- comment -%}
+      Retrait en magasin, pour la variante affichee ; rendu a nouveau par
+      le serveur a chaque changement de variante (data-variant-swap).
+    {%- endcomment -%}
+    <div class="pickup-availability" data-pickup-availability data-variant-swap="pickup">
+      {% render 'pickup-availability', variant: variant, id: section_id %}
+    </div>
+  {%- endif -%}
+</div>

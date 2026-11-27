@@ -50,7 +50,7 @@
       "settings": {
         "font_heading": {
           "label": "Police des titres",
-          "info": "Utilisée pour les titres de sections, hero, produits"
+          "info": "Utilisée pour les titres de sections, bannière principale, produits"
         },
         "font_body": {
           "label": "Police du corps",
@@ -63,14 +63,14 @@
       "settings": {
         "logo": {
           "label": "Logo",
-          "info": "Format .svg ou .png transparent recommandé"
+          "info": "Fichier .svg ou .png transparent. 600 × 200 px conseillé"
         },
         "logo_width": {
           "label": "Largeur du logo (ordinateur)"
         },
         "favicon": {
           "label": "Favicon",
-          "info": "Format .ico ou .png, 32 × 32 px minimum"
+          "info": "Fichier .png de 32 × 32 px conseillé"
         }
       }
     },
@@ -99,13 +99,13 @@
           "label": "Deuxième image au survol"
         },
         "product_card_show_quick_add": {
-          "label": "Bouton ajout rapide"
+          "label": "Afficher le bouton d’ajout rapide"
         },
         "product_card_show_wishlist": {
-          "label": "Bouton favoris sur les cartes"
+          "label": "Afficher le bouton des favoris sur les cartes"
         },
         "product_enable_quick_view": {
-          "label": "Activer l’aperçu rapide",
+          "label": "Afficher l’aperçu rapide",
           "info": "Aperçu rapide depuis les listes de produits"
         }
       }
@@ -114,10 +114,10 @@
       "name": "Favoris",
       "settings": {
         "wishlist_enable": {
-          "label": "Activer les favoris"
+          "label": "Afficher les favoris"
         },
         "wishlist_show_share": {
-          "label": "Bouton partager les favoris"
+          "label": "Afficher le bouton de partage des favoris"
         },
         "wishlist_page": {
           "label": "Page des favoris",
@@ -146,15 +146,15 @@
       "name": "Shopify Markets",
       "settings": {
         "show_country_selector": {
-          "label": "Sélecteur de pays",
-          "info": "Pour les taxes et frais de port"
+          "label": "Afficher le sélecteur de pays",
+          "info": "Pour les taxes et frais d’expédition"
         },
         "show_country_flags": {
-          "label": "Drapeaux des pays"
+          "label": "Afficher les codes pays"
         },
         "show_language_selector": {
-          "label": "Sélecteur de langue",
-          "info": "Nécessite Shopify Markets configuré"
+          "label": "Afficher le sélecteur de langue",
+          "info": "Nécessite la configuration de [Shopify Markets](https://help.shopify.com/manual/international)"
         },
         "language_selector_style": {
           "label": "Style du sélecteur",
@@ -169,11 +169,11 @@
           }
         },
         "show_currency_selector": {
-          "label": "Sélecteur de devise",
-          "info": "Nécessite Shopify Markets configuré"
+          "label": "Afficher le sélecteur de devise",
+          "info": "Nécessite la configuration de [Shopify Markets](https://help.shopify.com/manual/international)"
         },
         "show_currency_flags": {
-          "label": "Afficher les drapeaux"
+          "label": "Afficher les codes pays dans le sélecteur de devise"
         },
         "currency_format": {
           "label": "Format d’affichage",
@@ -188,8 +188,8 @@
           }
         },
         "show_market_banner": {
-          "label": "Bannière de changement de marché",
-          "info": "Affiche une bannière quand le marché détecté diffère"
+          "label": "Afficher la bannière de changement de marché",
+          "info": "Affiche une bannière quand le [marché](https://help.shopify.com/manual/international) détecté diffère"
         }
       }
     },
@@ -257,18 +257,18 @@
             "label": "Tiroir latéral"
           },
           "options__2": {
-            "label": "Page dédiée"
+            "label": "Page réservée"
           }
         },
         "cart_show_note": {
           "label": "Afficher la note de commande"
         },
         "cart_show_free_shipping": {
-          "label": "Afficher la barre de livraison gratuite",
-          "info": "Désactivé par défaut : l’activer promet la livraison offerte à vos clients."
+          "label": "Afficher la barre d’expédition gratuite",
+          "info": "Désactivé par défaut : l’activer promet l’expédition gratuite à vos clients."
         },
         "cart_free_shipping_threshold": {
-          "label": "Seuil de livraison gratuite",
+          "label": "Seuil d’expédition gratuite",
           "info": "Dans la devise de votre boutique : 100 signifie 100,00. Affiche seulement si le client paie dans la devise de votre boutique."
         }
       }
@@ -287,15 +287,6 @@
           "options__2": {
             "label": "En haut à droite"
           }
-        }
-      }
-    },
-    "css_personnalise": {
-      "name": "CSS personnalisé",
-      "settings": {
-        "custom_css": {
-          "label": "CSS personnalisé",
-          "info": "Appliqué sur toutes les pages. À utiliser avec précaution."
         }
       }
     },
@@ -333,7 +324,7 @@
       "name": "Animations",
       "settings": {
         "enable_animations": {
-          "label": "Activer les animations",
+          "label": "Utiliser les animations",
           "info": "Toujours désactivées pour les visiteurs qui demandent de réduire les animations"
         },
         "animation_style": {
@@ -362,10 +353,10 @@
         "drawer_position": {
           "label": "Position du panier",
           "options__1": {
-            "label": "À gauche"
+            "label": "Gauche"
           },
           "options__2": {
-            "label": "À droite"
+            "label": "Droite"
           }
         },
         "drawer_overlay_opacity": {
@@ -384,6 +375,10 @@
         },
         "input_background": {
           "label": "Fond des champs"
+        },
+        "input_text": {
+          "label": "Texte des champs",
+          "info": "Laissez vide pour une couleur lisible tirée du texte du thème."
         }
       }
     },
@@ -430,7 +425,7 @@
             "label": "Couleur seule"
           },
           "options__2": {
-            "label": "Badge de remise seul"
+            "label": "Badge de réduction seul"
           },
           "options__3": {
             "label": "Couleur et badge"
@@ -447,12 +442,8 @@
             "label": "Boutons"
           },
           "options__2": {
-            "label": "Menu déroulant"
+            "label": "Liste déroulante"
           }
-        },
-        "variant_hide_unavailable": {
-          "label": "Masquer les variantes indisponibles",
-          "info": "Sinon elles sont barrées et désactivées"
         }
       }
     },
@@ -460,7 +451,7 @@
       "name": "Nuanciers",
       "settings": {
         "swatch_enable": {
-          "label": "Activer les nuanciers"
+          "label": "Afficher les nuanciers"
         },
         "swatch_size": {
           "label": "Taille des pastilles"
@@ -477,6 +468,10 @@
         "swatch_map": {
           "label": "Correspondance couleurs",
           "info": "Une par ligne, au format « Nom: #hexa ». Les noms absents de la liste tombent sur un gris neutre."
+        },
+        "swatch_option_names": {
+          "label": "Noms des options de couleur",
+          "info": "Options de produit affichées en pastilles, séparées par des virgules. Une option dont les pastilles sont définies dans Shopify les utilise toujours."
         }
       }
     },
@@ -484,7 +479,7 @@
       "name": "Recherche",
       "settings": {
         "predictive_search_enable": {
-          "label": "Activer la recherche prédictive",
+          "label": "Utiliser la recherche prédictive",
           "info": "Propose des produits, collections, pages et articles dans la recherche pendant la saisie"
         },
         "search_results_per_page": {
@@ -519,7 +514,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -541,7 +536,7 @@
           "options__no": "Non"
         },
         "show_view_all": {
-          "label": "Afficher le bouton « Voir tout »"
+          "label": "Afficher le bouton Voir tout"
         },
         "view_all_label": {
           "label": "Texte du bouton"
@@ -588,14 +583,24 @@
       "name": "Pied de page",
       "settings": {
         "show_follow_on_shop": {
-          "label": "Afficher le bouton « Suivre dans Shop »",
-          "info": "Permet aux visiteurs de suivre votre boutique dans l’application « Shop »."
+          "label": "Afficher le bouton de suivi de la boutique",
+          "info": "Permet aux visiteurs de suivre votre boutique dans l’[application mobile de Shopify](https://help.shopify.com/manual/online-sales-channels/shop)"
         },
         "show_payment_icons": {
           "label": "Afficher les logos des moyens de paiement"
         },
         "copyright_text": {
           "label": "Texte de copyright"
+        },
+        "header__legal": {
+          "content": "Liens de la barre inférieure"
+        },
+        "withdrawal_link": {
+          "label": "Page de rétractation",
+          "info": "Obligatoire dans l’UE : la page ou le formulaire où le client renonce au contrat en ligne."
+        },
+        "accessibility_link": {
+          "label": "Déclaration d’accessibilité"
         }
       },
       "blocks": {
@@ -610,7 +615,7 @@
             },
             "description": {
               "label": "Description",
-              "info": "Affichée dans le pied de page, sur toutes les pages. Traduisez-la dans Paramètres > Langues."
+              "info": "Affichée dans le pied de page de toutes les pages. Traduisez-la dans [Paramètres > Langues](https://help.shopify.com/manual/international/languages)."
             }
           }
         },
@@ -643,13 +648,13 @@
       "name": "Groupe de l’en-tête"
     },
     "hero": {
-      "name": "Bannière hero",
+      "name": "Bannière principale",
       "settings": {
         "header__1": {
           "content": "Contenu"
         },
         "subtitle": {
-          "label": "Sous-titre / Pré-titre"
+          "label": "Sous-titre ou surtitre"
         },
         "title": {
           "label": "Titre"
@@ -729,7 +734,7 @@
         }
       },
       "presets": {
-        "name": "Bannière hero"
+        "name": "Bannière principale"
       }
     },
     "lookbook": {
@@ -739,7 +744,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -881,11 +886,8 @@
     "main_product": {
       "name": "Page produit",
       "settings": {
-        "show_vendor": {
-          "label": "Afficher la marque"
-        },
         "show_sku": {
-          "label": "Afficher la référence (SKU)"
+          "label": "Afficher la référence SKU"
         },
         "show_stock": {
           "label": "Afficher l’alerte de stock faible"
@@ -894,7 +896,7 @@
           "label": "Seuil de stock faible"
         },
         "enable_zoom": {
-          "label": "Activer le zoom sur les images"
+          "label": "Afficher le zoom de l’image"
         },
         "enable_video_looping": {
           "label": "Lecture en boucle des vidéos"
@@ -905,6 +907,12 @@
         "show_payment_button": {
           "label": "Afficher les boutons de paiement express (Apple Pay, Shop Pay…)",
           "info": "Permet au client de payer en un geste, sans créer de compte."
+        },
+        "header__details": {
+          "content": "Détails du produit"
+        },
+        "header__media": {
+          "content": "Médias"
         }
       },
       "blocks": {
@@ -925,9 +933,35 @@
           "settings": {
             "custom_liquid": {
               "label": "Code Liquid",
-              "info": "Ajoutez un extrait d’app, un badge de paiement ou une mention légale."
+              "info": "Ajoutez un extrait d’application, un badge de paiement ou une mention légale."
             }
           }
+        },
+        "vendor": {
+          "name": "Fournisseur"
+        },
+        "title": {
+          "name": "Titre"
+        },
+        "price": {
+          "name": "Prix",
+          "settings": {
+            "paragraph__compare": {
+              "content": "Pour les ventes dans l’UE, saisissez comme prix barré le prix le plus bas des 30 jours précédant la réduction et ajoutez-le au [métachamp de variante](https://help.shopify.com/manual/custom-data/metafields) pricing.prior_price (argent) pour l’afficher à côté du prix barré."
+            }
+          }
+        },
+        "variant_picker": {
+          "name": "Sélecteur de variante"
+        },
+        "quantity": {
+          "name": "Sélecteur de quantité"
+        },
+        "buy_buttons": {
+          "name": "Boutons d’achat"
+        },
+        "description": {
+          "name": "Description"
         }
       }
     },
@@ -943,13 +977,13 @@
       }
     },
     "newsletter": {
-      "name": "Newsletter",
+      "name": "Lettre d’information",
       "settings": {
         "header__1": {
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -958,7 +992,7 @@
           "label": "Description"
         },
         "placeholder": {
-          "label": "Texte d’invite du champ e-mail"
+          "label": "Texte d’invite du champ courriel"
         },
         "button_label": {
           "label": "Texte du bouton"
@@ -971,7 +1005,7 @@
         }
       },
       "presets": {
-        "name": "Newsletter"
+        "name": "Lettre d’information"
       }
     },
     "quick_view": {
@@ -982,7 +1016,7 @@
       "settings": {
         "intent": {
           "label": "Type de recommandation",
-          "info": "Les produits complémentaires sont ceux que vous associez à la main dans l’application gratuite Shopify Search & Discovery. Ajoutez la section une deuxième fois pour afficher les deux.",
+          "info": "Les produits complémentaires sont ceux que vous associez à la main dans l’application gratuite [Shopify Search & Discovery](https://help.shopify.com/manual/online-store/search-and-discovery). Ajoutez cette section une seconde fois pour montrer les deux.",
           "options__1": {
             "label": "Produits similaires (automatique)"
           },
@@ -1020,6 +1054,15 @@
         },
         "grid_gap_mobile": {
           "label": "Espacement (mobile)"
+        },
+        "header__1": {
+          "content": "Contenu"
+        },
+        "header__2": {
+          "content": "Style"
+        },
+        "header__3": {
+          "content": "Grille"
         }
       },
       "presets": {
@@ -1085,13 +1128,13 @@
           }
         },
         "email": {
-          "name": "E-mail",
+          "name": "Adresse électronique",
           "settings": {
             "title": {
               "label": "Titre"
             },
             "email": {
-              "label": "Adresse e-mail"
+              "label": "Adresse électronique"
             }
           }
         },
@@ -1105,7 +1148,8 @@
               "label": "Numéro de téléphone"
             }
           }
-        }
+        },
+        "shown_with_details": "Affiché quand l’option d’affichage des coordonnées est cochée."
       },
       "presets": {
         "name": "Page contact"
@@ -1145,7 +1189,7 @@
       },
       "blocks": {
         "eyebrow": {
-          "name": "Pré-titre",
+          "name": "Surtitre",
           "settings": {
             "text": {
               "label": "Texte"
@@ -1213,7 +1257,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -1244,7 +1288,7 @@
         },
         "image_position": {
           "label": "Position de l’image",
-          "info": "Sur mobile, l’image s’affiche toujours au-dessus du contenu.",
+          "info": "Sur mobile, l’image suit l’ordre de lecture : au-dessus du texte à gauche, en dessous à droite.",
           "options__1": {
             "label": "Gauche"
           },
@@ -1253,7 +1297,7 @@
           }
         },
         "image_ratio": {
-          "label": "Ratio de l’image",
+          "label": "Format des images",
           "options__1": {
             "label": "Adapter à l’image"
           },
@@ -1294,7 +1338,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -1341,11 +1385,12 @@
               "label": "Rôle ou ville"
             },
             "rating": {
-              "label": "Note sur 5"
+              "label": "Note sur 5",
+              "info": "0 n’affiche aucune étoile. Ne saisissez que la note donnée par le client."
             },
             "image": {
               "label": "Photo",
-              "info": "Facultatif. Image carrée recommandée, 200 × 200 px minimum."
+              "info": "Facultative. 200 × 200 px conseillé."
             }
           }
         }
@@ -1361,7 +1406,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -1421,29 +1466,29 @@
           "content": "Média"
         },
         "video": {
-          "label": "Vidéo Shopify",
-          "info": "Prioritaire sur la vidéo externe si les deux sont renseignées."
+          "label": "Vidéo importée",
+          "info": "Prioritaire sur la vidéo externe si les deux sont définies."
         },
         "video_url": {
           "label": "URL vidéo externe",
           "info": "YouTube ou Vimeo. Le lecteur tiers n’est chargé qu’au moment de la lecture.",
-          "placeholder": "https://www.youtube.com/watch?v=..."
+          "placeholder": "https://www.youtube.com/watch?v=VIDEO_ID"
         },
         "cover_image": {
           "label": "Image de couverture",
-          "info": "Affichée avant la lecture. Sert aussi de visuel de repli si aucune vidéo n’est renseignée."
+          "info": "Affichée avant la lecture. Sert aussi de visuel de repli si aucune vidéo n’est définie."
         },
         "autoplay": {
           "label": "Lecture auto, en boucle et sans son",
-          "info": "Désactivée automatiquement pour les visiteurs qui demandent de réduire les animations."
+          "info": "Une vidéo YouTube ou Vimeo ne démarre seule qu’après l’accord du visiteur aux traceurs marketing. Désactivée pour les visiteurs qui demandent moins d’animations."
         },
         "header__3": {
           "content": "Mise en page"
         },
         "layout": {
-          "label": "Disposition",
+          "label": "Mise en page",
           "options__1": {
-            "label": "Vidéo en fond"
+            "label": "Vidéo de fond"
           },
           "options__2": {
             "label": "Vidéo intégrée"
@@ -1463,7 +1508,7 @@
         },
         "height": {
           "label": "Hauteur (ordinateur)",
-          "info": "S’applique à la disposition « Vidéo en fond »."
+          "info": "S’applique à la mise en page Vidéo de fond."
         },
         "height_mobile": {
           "label": "Hauteur (mobile)"
@@ -1473,7 +1518,7 @@
         },
         "overlay_opacity": {
           "label": "Opacité du voile",
-          "info": "S’applique à la disposition « Vidéo en fond »."
+          "info": "S’applique à la mise en page Vidéo de fond."
         }
       },
       "presets": {
@@ -1516,7 +1561,7 @@
           "settings": {
             "image": {
               "label": "Image",
-              "info": "Format .svg ou .png transparent recommandé"
+              "info": "Fichier .svg ou .png transparent. 320 × 160 px conseillé"
             },
             "link": {
               "label": "Lien"
@@ -1559,7 +1604,7 @@
         "image_ratio": {
           "label": "Format des images",
           "options__1": {
-            "label": "Format d’origine"
+            "label": "Adapter à l’image"
           },
           "options__2": {
             "label": "Carré"
@@ -1576,7 +1621,7 @@
           "info": "La grille occupe toute la largeur de l’écran au lieu du conteneur centré."
         },
         "border_radius": {
-          "label": "Coins arrondis"
+          "label": "Arrondi des angles"
         },
         "header__3": {
           "content": "Couleurs"
@@ -1588,7 +1633,7 @@
           "settings": {
             "image": {
               "label": "Image",
-              "info": "Format recommandé : 1 200 × 1 600 px. Renseignez le texte alternatif depuis la bibliothèque de contenus."
+              "info": "1 200 × 1 600 px conseillé. Saisissez le texte alternatif depuis la bibliothèque de contenus."
             },
             "caption": {
               "label": "Légende",
@@ -1611,7 +1656,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -1635,7 +1680,7 @@
           "label": "Espacement"
         },
         "image_ratio": {
-          "label": "Ratio des images",
+          "label": "Format des images",
           "options__1": {
             "label": "Adapter à l’image"
           },
@@ -1700,7 +1745,7 @@
           }
         },
         "show_dividers": {
-          "label": "Séparateurs entre les colonnes",
+          "label": "Afficher les séparateurs entre les colonnes",
           "info": "Un filet sépare chaque colonne. Sur mobile, il devient un filet entre les lignes."
         },
         "header__2": {
@@ -1758,7 +1803,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -1788,7 +1833,7 @@
           "label": "Afficher l’auteur"
         },
         "show_view_all": {
-          "label": "Afficher le bouton « Voir tout »",
+          "label": "Afficher le bouton Voir tout",
           "info": "Le bouton renvoie vers le blog sélectionné."
         },
         "view_all_label": {
@@ -1827,7 +1872,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -1866,7 +1911,7 @@
           "label": "Format des images",
           "info": "Sans effet si la forme ronde est sélectionnée.",
           "options__1": {
-            "label": "Format d’origine"
+            "label": "Adapter à l’image"
           },
           "options__2": {
             "label": "Carré (1:1)"
@@ -1907,7 +1952,7 @@
           "settings": {
             "image": {
               "label": "Image",
-              "info": "Facultative. Renseignez le texte alternatif depuis la bibliothèque de contenus."
+              "info": "Facultative. Saisissez le texte alternatif depuis la bibliothèque de contenus."
             },
             "title": {
               "label": "Titre"
@@ -1917,7 +1962,7 @@
             },
             "link_label": {
               "label": "Texte du lien",
-              "info": "Le lien ne s’affiche que si le texte et l’adresse sont renseignés."
+              "info": "Le lien ne s’affiche que si le texte et l’adresse sont saisis."
             },
             "link": {
               "label": "Lien"
@@ -1959,7 +2004,7 @@
         },
         "autoplay": {
           "label": "Défilement automatique",
-          "info": "Le défilement se met en pause au survol, au focus clavier et quand l’onglet est masqué. Il est désactivé pour les visiteurs qui demandent de réduire les animations."
+          "info": "Sur ordinateur seulement. Un bouton arrête et relance la rotation. Le survol, le focus ou les flèches l’arrêtent. Désactivée pour les visiteurs qui demandent moins d’animations."
         },
         "autoplay_interval": {
           "label": "Intervalle entre les diapositives"
@@ -1980,14 +2025,14 @@
           "settings": {
             "image": {
               "label": "Image",
-              "info": "Format recommandé : 2 400 × 1 600 px."
+              "info": "2 400 × 1 600 px conseillé"
             },
             "image_mobile": {
               "label": "Image mobile",
-              "info": "Facultatif. Format portrait recommandé, utilisé en dessous de 750 px de large."
+              "info": "Facultative, utilisée sur les petits écrans. 750 × 1 000 px conseillé"
             },
             "pretitle": {
-              "label": "Pré-titre"
+              "label": "Surtitre"
             },
             "title": {
               "label": "Titre"
@@ -2017,6 +2062,15 @@
             "overlay_opacity": {
               "label": "Opacité du voile",
               "info": "Assombrit l’image sous un texte clair, l’éclaircit sous un texte foncé."
+            },
+            "header__media": {
+              "content": "Images"
+            },
+            "header__content": {
+              "content": "Contenu"
+            },
+            "header__style": {
+              "content": "Style"
             }
           }
         }
@@ -2043,7 +2097,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -2056,7 +2110,7 @@
         },
         "button_link": {
           "label": "Lien du bouton",
-          "info": "Le bouton n’apparaît que si le texte et le lien sont renseignés."
+          "info": "Le bouton n’apparaît que si le texte et le lien sont saisis."
         },
         "header__3": {
           "content": "Expiration"
@@ -2065,12 +2119,12 @@
           "label": "Message une fois expiré",
           "info": "Remplace le minuteur quand la date est dépassée."
         },
-        "hide_when_expired": {
-          "label": "Masquer la section une fois expirée",
-          "info": "La section reste visible dans l’éditeur pour rester modifiable."
-        },
         "header__4": {
           "content": "Style"
+        },
+        "show_when_expired": {
+          "label": "Afficher la section une fois expirée",
+          "info": "Décochée : la section disparaît de la boutique à la fin du compte à rebours. Elle reste visible dans l’éditeur pour rester modifiable."
         }
       },
       "presets": {
@@ -2084,7 +2138,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -2122,7 +2176,7 @@
             },
             "image": {
               "label": "Image",
-              "info": "Facultatif. Affichée à côté du contenu, 1 200 px de large minimum."
+              "info": "Facultative, affichée à côté du contenu. 1 200 × 1 200 px conseillé"
             }
           }
         }
@@ -2235,7 +2289,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -2265,7 +2319,8 @@
           "name": "Avis",
           "settings": {
             "rating": {
-              "label": "Note sur 5"
+              "label": "Note sur 5",
+              "info": "0 n’affiche aucune étoile. Ne saisissez que la note donnée par le client."
             },
             "heading": {
               "label": "Titre de l’avis"
@@ -2278,15 +2333,11 @@
             },
             "date": {
               "label": "Date",
-              "info": "Texte libre, affiché tel quel. Exemple : 12 mars 2026."
+              "info": "Texte libre, affiché tel quel. Exemple : 12 mars 2026."
             },
             "product": {
               "label": "Produit associé",
               "info": "Facultatif. Les avis liés au premier produit sélectionné alimentent les données structurées de note moyenne lues par Google."
-            },
-            "verified": {
-              "label": "Achat vérifié",
-              "info": "Affiche un badge sous le nom de l’auteur."
             }
           }
         }
@@ -2315,7 +2366,7 @@
           "content": "Actions"
         },
         "directions_url": {
-          "label": "Lien « Itinéraire »",
+          "label": "Lien vers l’itinéraire",
           "info": "Collez le lien d’itinéraire préparé dans votre application de cartes. Il s’ouvre dans un nouvel onglet."
         },
         "show_call": {
@@ -2323,10 +2374,10 @@
         },
         "phone": {
           "label": "Numéro de téléphone",
-          "info": "Affiché sur le bouton et utilisé pour le lien tel:. Format international conseillé, par exemple +33 1 42 71 08 09."
+          "info": "Affiché sur le bouton et utilisé pour le lien tel:. Format international conseillé, par exemple +33 1 99 00 12 34."
         },
         "header__3": {
-          "content": "Plan"
+          "content": "Image de la carte"
         },
         "image": {
           "label": "Image de la carte",
@@ -2340,7 +2391,7 @@
           "label": "Hauteur de l’image"
         },
         "image_position": {
-          "label": "Disposition",
+          "label": "Mise en page",
           "options__1": {
             "label": "Image à gauche"
           },
@@ -2363,7 +2414,7 @@
           "content": "Contenu"
         },
         "pretitle": {
-          "label": "Pré-titre"
+          "label": "Surtitre"
         },
         "title": {
           "label": "Titre"
@@ -2413,7 +2464,7 @@
             },
             "price": {
               "label": "Prix",
-              "info": "Texte libre, par exemple « 29 € » ou « Sur devis »."
+              "info": "Texte libre, par exemple « 29 $ » ou « Sur demande »."
             },
             "highlight": {
               "label": "Mettre cette colonne en avant",
@@ -2480,7 +2531,7 @@
         },
         "divider_style": {
           "label": "Style",
-          "info": "« Espace vide » n’affiche aucun filet : seuls les espacements sont appliqués.",
+          "info": "L’option Espace vide n’affiche aucun filet : seuls les espacements sont appliqués.",
           "options__1": {
             "label": "Espace vide"
           },
@@ -2520,7 +2571,7 @@
       }
     },
     "custom_liquid": {
-      "name": "Contenu personnalisé",
+      "name": "Liquid personnalisé",
       "settings": {
         "header__1": {
           "content": "Contenu"
@@ -2534,7 +2585,7 @@
         },
         "width": {
           "label": "Largeur",
-          "info": "« Pleine largeur » supprime les marges latérales : votre code gère lui-même son espacement.",
+          "info": "L’option Pleine largeur supprime les marges latérales : votre code gère lui-même son espacement.",
           "options__1": {
             "label": "Pleine largeur"
           },
@@ -2556,7 +2607,7 @@
         }
       },
       "presets": {
-        "name": "Contenu personnalisé"
+        "name": "Liquid personnalisé"
       }
     },
     "predictive_search": {
@@ -2605,6 +2656,12 @@
     },
     "pickup_availability": {
       "name": "Retrait en magasin"
+    },
+    "quick_view_product": {
+      "name": "Contenu aperçu rapide"
+    },
+    "product_card_view": {
+      "name": "Carte produit"
     }
   },
   "categories": {
@@ -2617,5 +2674,16 @@
     "store_information": "Informations sur la boutique",
     "text": "Texte",
     "video": "Vidéo"
+  },
+  "blocs_communs": {
+    "custom_liquid": {
+      "name": "Liquid personnalisé",
+      "settings": {
+        "custom_liquid": {
+          "label": "Code Liquid",
+          "info": "Ajoutez l’extrait d’une application ou tout code qui ne vient pas en bloc d’application."
+        }
+      }
+    }
   }
 }

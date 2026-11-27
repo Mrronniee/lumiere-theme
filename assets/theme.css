@@ -147,8 +147,10 @@ ul, ol {
   transition: opacity var(--transition-fast);
 }
 
-.announcement-bar__link:hover {
-  opacity: 0.8;
+@media (hover: hover) {
+  .announcement-bar__link:hover {
+    opacity: 0.8;
+  }
 }
 
 /* ============================================
@@ -254,8 +256,10 @@ ul, ol {
   transition: color var(--transition-fast);
 }
 
-.header__nav-link:hover {
-  color: var(--color-accent-text);
+@media (hover: hover) {
+  .header__nav-link:hover {
+    color: var(--color-accent-text);
+  }
 }
 
 /* La page courante ne se marquait que par la couleur : un repere de FORME en
@@ -333,8 +337,10 @@ ul, ol {
   transition: color var(--transition-fast);
 }
 
-.header__dropdown-link:hover {
-  color: var(--color-accent-text);
+@media (hover: hover) {
+  .header__dropdown-link:hover {
+    color: var(--color-accent-text);
+  }
 }
 
 .header__dropdown-sublist {
@@ -352,8 +358,10 @@ ul, ol {
   color: var(--color-text-light);
 }
 
-.header__dropdown-sublink:hover {
-  opacity: 1;
+@media (hover: hover) {
+  .header__dropdown-sublink:hover {
+    opacity: 1;
+  }
 }
 
 /* Header Actions */
@@ -375,8 +383,10 @@ ul, ol {
   transition: color var(--transition-fast);
 }
 
-.header__action:hover {
-  color: var(--color-accent-text);
+@media (hover: hover) {
+  .header__action:hover {
+    color: var(--color-accent-text);
+  }
 }
 
 .header__cart-count {
@@ -462,8 +472,10 @@ ul, ol {
   transition: color var(--transition-fast);
 }
 
-.search-overlay__submit:hover {
-  color: var(--color-accent-text);
+@media (hover: hover) {
+  .search-overlay__submit:hover {
+    color: var(--color-accent-text);
+  }
 }
 
 /* Recherche predictive — liste sous le champ de la superposition.
@@ -510,18 +522,22 @@ ul, ol {
   transition: border-color var(--transition-fast);
 }
 
-/* Le trait de l'option active est un indicateur : 3:1 contre le fond (WCAG
-   1.4.11). L'encre du texte y suffit quel que soit l'accent du marchand. */
-.predictive-search__option:hover,
-.predictive-search__option.is-active {
-  border-inline-start-color: var(--color-text);
+@media (hover: hover) {
+  /* Le trait de l'option active est un indicateur : 3:1 contre le fond (WCAG
+     1.4.11). L'encre du texte y suffit quel que soit l'accent du marchand. */
+  .predictive-search__option:hover,
+  .predictive-search__option.is-active {
+    border-inline-start-color: var(--color-text);
+  }
 }
 
-.predictive-search__option:hover .predictive-search__title,
-.predictive-search__option.is-active .predictive-search__title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .predictive-search__option:hover .predictive-search__title,
+  .predictive-search__option.is-active .predictive-search__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
 }
 
 .predictive-search__thumb {
@@ -646,8 +662,10 @@ ul, ol {
   transition: opacity var(--transition-base);
 }
 
-.product-card:hover .product-card__image--hover {
-  opacity: 1;
+@media (hover: hover) {
+  .product-card:hover .product-card__image--hover {
+    opacity: 1;
+  }
 }
 
 /* Sans survol possible (ecrans tactiles), l'image de survol ne sert pas : masquee,
@@ -938,38 +956,42 @@ ul, ol {
    (piege de cascade connu du thème). Un selecteur simplifie ici ne gagnerait
    pas. */
 @media (prefers-reduced-motion: reduce) {
-  .header__nav-item:hover .header__nav-chevron,
-  .product-card:hover .product-card__image:not(.product-card__image--hover),
-  .wishlist-btn:hover,
-  .wishlist-btn--card,
-  .product-card:hover .wishlist-btn--card,
-  .product-card:focus-within .wishlist-btn--card,
-  .slideshow__button:hover,
-  .multi-column__card:hover .multi-column__image,
-  .multi-column__link:hover .icon,
-  .reviews__card:hover,
-  .map__media-link:hover .map__image,
-  .page-404__link:hover,
-  .testimonials__card:hover,
-  .featured-collections__card:hover .featured-collections__image,
-  .featured-collections__card:focus-visible .featured-collections__image,
-  .lookbook__item:hover .lookbook__item-image,
-  .product-add-to-cart:hover:not(:disabled),
-  .blog-posts__card:hover .blog-card__media img,
-  .blog-posts__card:focus-within .blog-card__media img,
-  .gallery__link:hover .gallery__image,
-  .gallery__link:focus-visible .gallery__image {
-    transform: none;
+  @media (hover: hover) {
+    .header__nav-item:hover .header__nav-chevron,
+    .product-card:hover .product-card__image:not(.product-card__image--hover),
+    .wishlist-btn:hover,
+    .wishlist-btn--card,
+    .product-card:hover .wishlist-btn--card,
+    .product-card:focus-within .wishlist-btn--card,
+    .slideshow__button:hover,
+    .multi-column__card:hover .multi-column__image,
+    .multi-column__link:hover .icon,
+    .reviews__card:hover,
+    .map__media-link:hover .map__image,
+    .page-404__link:hover,
+    .testimonials__card:hover,
+    .featured-collections__card:hover .featured-collections__image,
+    .featured-collections__card:focus-visible .featured-collections__image,
+    .lookbook__item:hover .lookbook__item-image,
+    .product-add-to-cart:hover:not(:disabled),
+    .blog-posts__card:hover .blog-card__media img,
+    .blog-posts__card:focus-within .blog-card__media img,
+    .gallery__link:hover .gallery__image,
+    .gallery__link:focus-visible .gallery__image {
+      transform: none;
+    }
   }
 
-  /* Le sous-menu de l'en-tete garde son translateX(-50%) : c'est son
-     CENTRAGE, pas un mouvement. Seul le glissement vertical de 10 px part,
-     des deux cotes, pour qu'il paraisse et disparaisse sans bouger. */
-  .header__dropdown,
-  .header__nav-item:hover .header__dropdown,
-  .header__nav-item.is-open .header__dropdown,
-  .header__nav-item.is-closed-by-esc .header__dropdown {
-    transform: translateX(-50%);
+  @media (hover: hover) {
+    /* Le sous-menu de l'en-tete garde son translateX(-50%) : c'est son
+       CENTRAGE, pas un mouvement. Seul le glissement vertical de 10 px part,
+       des deux cotes, pour qu'il paraisse et disparaisse sans bouger. */
+    .header__dropdown,
+    .header__nav-item:hover .header__dropdown,
+    .header__nav-item.is-open .header__dropdown,
+    .header__nav-item.is-closed-by-esc .header__dropdown {
+      transform: translateX(-50%);
+    }
   }
 }
 
@@ -1038,9 +1060,11 @@ ul, ol {
   box-shadow: var(--shadow-sm);
 }
 
-.product-card__quick-view-btn:hover {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+@media (hover: hover) {
+  .product-card__quick-view-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
 }
 
 /* ============================================
@@ -1158,13 +1182,15 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   color: #fff;
 }
 
-/* Au survol on souligne au lieu de passer a l accent : l accent est une
-   couleur reglee par le marchand, qui tombait a 2,1:1 sur le voile. */
-body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--transparent .header__nav-link:hover,
-body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--transparent .header__action:hover,
-body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--transparent .header__menu-toggle:hover {
-  color: #fff;
-  text-decoration: underline;
+@media (hover: hover) {
+  /* Au survol on souligne au lieu de passer a l accent : l accent est une
+     couleur reglee par le marchand, qui tombait a 2,1:1 sur le voile. */
+  body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--transparent .header__nav-link:hover,
+  body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--transparent .header__action:hover,
+  body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--transparent .header__menu-toggle:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
 }
 
 /* ============================================
@@ -1509,7 +1535,6 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
   text-transform: var(--btn-transform, uppercase);
   letter-spacing: var(--btn-spacing, 0.05em);
   border: var(--btn-border, 1px) solid transparent;
@@ -1524,7 +1549,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   border-color: var(--color-primary);
 }
 
-.btn--primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+}
 
 /* ANNEAU SUR UN APLAT DE MARQUE. L'anneau global est « 2px solid
    var(--color-text) » double d'un halo blanc : sur un aplat de
@@ -1545,7 +1572,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   border-color: var(--color-border);
 }
 
-.btn--secondary:hover { border-color: var(--color-primary); }
+@media (hover: hover) {
+  .btn--secondary:hover { border-color: var(--color-primary); }
+}
 
 .btn--link {
   background: none;
@@ -1556,7 +1585,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   color: var(--color-text-light);
 }
 
-.btn--link:hover { color: var(--color-primary); }
+@media (hover: hover) {
+  .btn--link:hover { color: var(--color-primary); }
+}
 
 /* ============================================
    SELECTEUR DE VARIANTES (fiche produit et apercu rapide)
@@ -1655,38 +1686,337 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   outline-offset: 2px;
 }
 
-.product-variant__option-input:disabled + .product-variant__option-label {
+.product-variant__option-input:disabled + .product-variant__option-label,
+.product-variant__option-input[aria-disabled='true'] + .product-variant__option-label {
   opacity: 0.4;
-  cursor: not-allowed;
   text-decoration: line-through;
 }
 
-.product-variant__option-label:hover { border-color: var(--color-primary); }
+.product-variant__option-input:disabled + .product-variant__option-label {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .product-variant__option-label:hover { border-color: var(--color-primary); }
+}
 
 /* Swatch couleur : la pastille garde un fond neutre si la valeur
-   n'est pas une couleur CSS valide (« Bleu marine », « Ecru »...) */
+   n'est pas une couleur CSS valide (« Bleu marine », « Ecru »...).
+   La ZONE CLIQUABLE (le libelle) fait 44 x 44 au moins, quelle que soit la
+   taille de pastille choisie ; elle grandit avec son contenu (min-height,
+   jamais de hauteur figee qui rognerait un texte agrandi). Le cercle visible
+   est la pastille elle-meme. */
 .product-variant__option-label--color {
-  width: var(--swatch-size, 36px);
-  height: var(--swatch-size, 36px);
-  min-width: var(--swatch-size, 36px);
+  min-width: max(44px, var(--swatch-size, 36px));
+  min-height: max(44px, var(--swatch-size, 36px));
+  height: auto;
   padding: 0;
-  border-radius: var(--swatch-radius, 50%);
-  border: 2px solid var(--color-border);
-  overflow: hidden;
+  border: 0;
+  background: transparent;
 }
 
 .product-variant__option-input:checked + .product-variant__option-label--color {
-  border-color: var(--color-text);
-  background: var(--color-background);
+  background: transparent;
+  color: inherit;
 }
 
 .product-variant__swatch {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: var(--swatch-size, 36px);
+  height: var(--swatch-size, 36px);
   border-radius: var(--swatch-radius, 50%);
+  /* Bord a 3:1 sur le fond (WCAG 1.4.11) : la pastille est un composant. */
+  border: 2px solid var(--color-border-strong);
   background-color: #e8e8e8;
+  /* Couleurs forcees (Contraste Windows) : la couleur de la pastille EST
+     l'information, elle n'est pas remplacee ; le bord passe en couleur
+     systeme pour rester visible. */
+  forced-color-adjust: none;
 }
+
+.product-variant__option-input:checked + .product-variant__option-label--color .product-variant__swatch {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-text);
+}
+
+@media (forced-colors: active) {
+  .product-variant__swatch { border-color: CanvasText; }
+  .product-variant__option-input:checked + .product-variant__option-label--color .product-variant__swatch {
+    box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight;
+  }
+}
+
+/* ============================================
+   INFO PRODUIT (fiche et apercu rapide)
+   Marquage commun : snippets/product-info-bloc.liquid.
+   ============================================ */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== INFO PRODUIT ===== */
+.product-info { padding-top: var(--spacing-sm); }
+
+.product-info__vendor {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.product-info__title {
+  font-family: var(--font-heading);
+  /* Plus grande que les titres h2 de section (clamp(1.75rem, 3vw, 2.5rem)) :
+     le Theme Store exige des h1-h6 visuellement distincts sur la meme page. */
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+
+.product-info__price { margin-bottom: var(--spacing-md); }
+
+.product-info__price + .product-info__tax {
+  margin: calc(var(--spacing-md) * -1 + var(--spacing-xs)) 0 var(--spacing-md);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.product-info__tax-line { display: block; }
+
+.product-info__price-prior {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.product-quantity-wrap { margin-bottom: var(--spacing-sm); }
+.product-quantity-wrap .product-quantity { display: inline-flex; }
+
+.product-quantity__rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.product-quantity__rules:empty { display: none; }
+
+.product-selling-plans {
+  margin: 0 0 var(--spacing-sm);
+  padding: 0;
+  border: 0;
+}
+
+.product-selling-plans__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+
+.product-selling-plans__option input { width: 1.125rem; height: 1.125rem; }
+
+.gift-card-recipient__count {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.product-info__tax a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.product-info__price-amount {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.product-info__price-amount--sale { color: var(--color-sale); }
+
+.product-info__price-compare {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-light);
+  text-decoration: line-through;
+  margin-left: 0.75rem;
+}
+
+.product-info__price-unit {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.product-info__price-badge {
+  display: inline-block;
+  background: var(--color-sale);
+  color: #fff;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.75rem;
+}
+
+/* ===== VARIANTES : styles dans assets/theme.css, partages avec l'apercu rapide ===== */
+
+/* ===== QUANTITE & AJOUT PANIER ===== */
+.product-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* LE CADRE DE LA QUANTITE EST LE BORD DU CHAMP. L'input lui-meme porte
+   « border: none » : c'est ce cadre qui dessine la limite du champ, et il
+   prenait --color-border, le filet decoratif a 12 % — mesure du theme
+   d'essai : bord 1,28 et aplat 1,05 (champ #ffffff sur #faf9f7) pour un
+   seuil de 3 (WCAG 1.4.11), 9 releves. La classe est product-quantity, elle
+   n'etait donc dans aucune des deux listes de champs de theme.css.
+   --color-border-input est derive pour 3:1 sur l'aplat du champ. */
+.product-quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border-input, var(--color-border-strong, var(--color-border)));
+  height: 56px;
+}
+
+.product-quantity__btn {
+  width: 48px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: background var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .product-quantity__btn:hover { background: var(--color-background); }
+}
+
+.product-quantity__input {
+  width: 60px;
+  height: 100%;
+  text-align: center;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.product-quantity__input::-webkit-outer-spin-button,
+.product-quantity__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.product-add-to-cart {
+  flex: 1;
+  min-height: 56px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: opacity var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Au doigt, le bouton restait souleve apres le toucher. */
+@media (hover: hover) and (pointer: fine) {
+  .product-add-to-cart:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* « Epuise » porte une information utile : au lieu d'une opacite de 0,5
+   (texte mesure a 2:1), le bouton inactif prend une surface sourde et son
+   encre derivee, soit le meme 4,6:1 que le texte secondaire. */
+/* « Epuise » porte une information utile. La surface sourde donnait 4,24:1
+   avec une encre a 0,925 d'opacite (mesure) : l'encre est maintenant pleine
+   et la surface derivee a 4,6:1, donc le texte est au meme rapport. */
+.product-add-to-cart:disabled {
+  background: var(--color-text-light);
+  color: var(--color-background);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.product-add-to-cart__spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.product-add-to-cart.is-loading .product-add-to-cart__spinner { display: block; }
+.product-add-to-cart.is-loading .product-add-to-cart__text { display: none; }
+
+/* ===== BLOCS DE CONTENU ===== */
+.product-details { margin-bottom: var(--spacing-md); }
+.product-details__item { border-bottom: 1px solid var(--color-border); }
+
+.product-details__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.product-details__summary::-webkit-details-marker { display: none; }
+.product-details__summary svg { transition: transform var(--transition-fast); }
+.product-details__item[open] .product-details__summary svg { transform: rotate(180deg); }
+
+.product-details__content {
+  padding-bottom: 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+.product-details__content p { margin-bottom: 0.75rem; }
+.product-details__content ul { list-style: disc; padding-left: 1.25rem; }
+.product-details__content li { margin-bottom: 0.35rem; }
 
 /* ============================================
    BOUTON WISHLIST
@@ -1837,7 +2167,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   color: var(--color-text-light);
 }
 
-.mobile-menu__sublink:hover { color: var(--color-primary); }
+@media (hover: hover) {
+  .mobile-menu__sublink:hover { color: var(--color-primary); }
+}
 .mobile-menu__sublink--all { font-weight: 500; color: var(--color-primary); }
 
 /* Troisieme niveau du menu mobile */
@@ -2044,6 +2376,7 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 @media screen and (min-width: 1200px) {
   .search-page__results { grid-template-columns: repeat(4, 1fr); }
 }
+.search-page__suggestions-title { margin: var(--spacing-lg) 0 var(--spacing-md); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 400; }
 .search-page__page { grid-column: 1 / -1; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--color-border); }
 .search-page__page-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 400; }
 .search-page__page-excerpt { color: var(--color-text-light); font-size: 0.9375rem; }
@@ -2097,7 +2430,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 }
 .pagination__item--current { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-text); }
 .pagination__item--gap { border-color: transparent; }
-a.pagination__item:hover { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary); }
+@media (hover: hover) {
+  a.pagination__item:hover { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary); }
+}
 
 /* Formulaires client */
 .customer__form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 480px; }
@@ -2125,6 +2460,7 @@ a.pagination__item:hover { border-color: var(--color-primary); background: var(-
 .form__error-heading { font-weight: 500; margin: 0 0 0.25rem; }
 .form__error-list { margin: 0; padding-left: 1.25rem; }
 .form__error-list li { margin-bottom: 0.125rem; }
+.form__hint { margin: 0.25rem 0 0.75rem; font-size: 0.875rem; color: inherit; }
 
 /* Marque des champs obligatoires. L'asterisque est aria-hidden dans le
    libelle (il n'a pas de sens lu seul) ; snippets/required-note.liquid en
@@ -2577,4 +2913,186 @@ textarea {
   z-index: 3;
   pointer-events: none;
   box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px #1a1a1a;
+}
+
+/* ===== DIALOGUE DE CONFIRMATION =====
+   Remplace window.confirm() (liste de favoris, adresses) : <dialog> natif,
+   question qui nomme l'objet, boutons qui disent l'action. */
+.confirm-dialog {
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: var(--spacing-md, 1.5rem);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.confirm-dialog__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Champs a 16 px au moins sous 750 px : ces regles de classe passaient devant
+   la regle generale des champs (input, select, textarea) et Safari iOS
+   zoomait la page au focus. */
+@media screen and (max-width: 749px) {
+  .product-variant__select,
+  .customer__form input,
+  .customer__form select,
+  .gift-card-recipient__fields input,
+  .gift-card-recipient__fields textarea {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* ===== LECTEUR TIERS AU CLIC (snippets/embed-tiers.liquid) ===== */
+.embed-tiers {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.embed-tiers__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.embed-tiers__consent {
+  position: relative;
+  max-width: 26rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.embed-tiers__play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.embed-tiers__notice {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.embed-tiers__notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.embed-tiers__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.product-selling-plans__terms {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.product-selling-plans__terms a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Tri : la liste et son bouton d'envoi sur une ligne (WCAG 3.2.2, le tri
+   s'applique par le bouton). */
+.collection-grid__sort-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.collection-filters__apply {
+  width: 100%;
+  margin-top: var(--spacing-sm);
+}
+
+/* Information de confidentialite au point de collecte (snippets/privacy-notice.liquid). */
+.form__privacy {
+  margin: 0.75rem 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.form__privacy a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Recherche sans resultat : des suites au lieu d'un cul-de-sac. */
+.search-page__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bouton d'ouverture du sous-menu, voisin du lien (zone de 24 px au moins). */
+.header__nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin-inline-start: -0.25rem;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.header__nav-item.is-open .header__nav-chevron {
+  transform: rotate(180deg);
+}
+
+.header__nav-item--has-dropdown {
+  display: flex;
+  align-items: center;
+}
+
+.cart-taxes-note__line {
+  display: block;
+}
+
+.price__prior {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
 }
