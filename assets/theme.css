@@ -1621,10 +1621,12 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
    #1b1a1a a 0,6 sur l'aplat d'accent #c8a96e, soit 3,34:1 pour un seuil de
    4,5 (mesure du theme d'essai, palette vive, 6 releves). --color-text-light
    est deja derive pour 4,6:1 sur le fond courant : on estompe par la couleur,
-   a pleine opacite. */
+   a pleine opacite. Puis l'encre du texte : 4,6:1 sur le fond CSS laissait
+   4,44:1 sur le fond reel (mesure du 27/11/2026, fiche produit en 200 %,
+   anglais et francais) ; la graisse 400 contre 500 garde la difference. */
 .product-variant__label span {
   font-weight: 400;
-  color: var(--color-text-light);
+  color: var(--color-text);
   text-transform: none;
   margin-left: 0.25rem;
 }
