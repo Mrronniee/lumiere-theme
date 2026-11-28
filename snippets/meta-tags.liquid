@@ -109,8 +109,13 @@
   </script>
   {%- comment -%}
     Nom du site pour les moteurs : le meme que og:site_name, dans toutes les
-    langues, avec la recherche de la boutique.
+    langues, avec la recherche de la boutique. Le modele d'adresse est
+    assemble dans une balise liquid : une accolade dans une chaine coupe une
+    balise de sortie.
   {%- endcomment -%}
+  {%- liquid
+    assign modele_recherche = request.origin | append: routes.search_url | append: '?q={search_term_string}'
+  -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -121,7 +126,7 @@
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }}
+          "urlTemplate": {{ modele_recherche | json }}
         },
         "query-input": "required name=search_term_string"
       }
