@@ -46,13 +46,13 @@ at the bottom of the left sidebar):
 | Colors | Four tokens drive everything: primary, accent, background, text. Borders, secondary text and overlays are derived from them. |
 | Typography | Heading and body fonts from the Shopify library. Playfair Display and Inter by default. |
 | Theme style | *Density* (compact, comfortable, spacious) multiplies every spacing value at once; *border style* switches the hairlines between none, hairline and bold. |
-| Layout · Buttons · Inputs · Icons · Badges | Container width, corner radius, button case and border, field background, icon stroke width. |
+| Layout · Buttons · Inputs · Icons · Badges | Container width, corner radius, button case and border, field background and text color, icon stroke width. |
 | Product cards | Image ratio, text alignment, vendor. |
 | Prices | Currency code, "from" prefix on variable prices, sale display (color, badge, or both). |
-| Variant pickers · Color swatches | Buttons or dropdown, hide unavailable variants, swatch size and shape, and the color mapping below. |
+| Variant pickers · Color swatches | Buttons or dropdown, the option names shown as swatches, swatch size and shape, and the color mapping below. Unavailable values stay visible, struck through. |
 | Cart · Drawers | Side drawer or dedicated page, order note, free-shipping threshold, drawer width and side. |
 | Shopify Markets | Country, language and currency selectors. |
-| Animations · Popovers and modals · Search · Custom CSS | Reveal style and duration, overlay opacity, results per page, and a free-form CSS box. |
+| Animations · Popovers and modals · Search | Reveal style and duration, overlay opacity, results per page. For your own CSS, use Shopify's custom CSS field in the theme editor. |
 
 ### Color swatches, in one sentence
 

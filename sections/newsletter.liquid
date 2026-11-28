@@ -27,10 +27,21 @@
     section, hors du schema de couleurs : meme #ffffff par defaut.
   endcomment
   assign input_bg = settings.input_background | default: '#ffffff'
-  capture input_text
-    render 'contrast-color', base: section.settings.color_scheme.settings.text, bg: input_bg
-  endcapture
-  assign input_text = input_text | strip
+  comment
+    L'encre du champ suit le reglage du theme (Champs de saisie > texte)
+    quand le marchand l'a choisi, comme les autres champs (snippets/
+    css-variables.liquid) : le style de cette section, rendu apres la feuille
+    globale, l'ignorait (audit de l'editeur 1.10.1, ALERTE A4). Sinon, l'encre se
+    derive du texte du schema sur l'aplat du champ.
+  endcomment
+  if settings.input_text != blank
+    assign input_text = settings.input_text
+  else
+    capture input_text
+      render 'contrast-color', base: section.settings.color_scheme.settings.text, bg: input_bg
+    endcapture
+    assign input_text = input_text | strip
+  endif
 
   comment
     LE PLACEHOLDER SUIT L'APLAT DU CHAMP, PAS LE FOND DE LA SECTION.

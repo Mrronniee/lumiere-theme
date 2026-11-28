@@ -1263,7 +1263,7 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 .article__comment-form input,
 .article__comment-form textarea,
 .featured-product__link,
-.quantity__input,
+.product-quantity__input,
 .cart-items__qty-input,
 .mini-cart__item-qty-input {
   min-height: 24px;
@@ -2574,10 +2574,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 /* Memes 3:1 pour les autres controles de saisie : quantites, cases de
    filtre, champs de la recherche predictive et du formulaire de commentaire,
    selecteurs de variante. */
-.quantity__input,
-.quantity__button,
+.product-quantity__input,
 .cart-items__qty-input,
-.mini-cart__qty-input,
+.mini-cart__item-qty-input,
 .collection-filters__checkbox,
 .search-overlay__input,
 .article__comment-form input,
@@ -2588,6 +2587,18 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 .gift-card-recipient__fields select,
 .gift-card-recipient__fields textarea {
   border-color: var(--color-border-input, var(--color-border-strong, var(--color-border)));
+}
+
+/* Champs de quantite (fiche, page panier, tiroir) : l'aplat et l'encre des
+   champs du theme (reglages « Field background » et « Input text »). Sans
+   cela, ils gardaient l'aplat et le noir du navigateur, et les deux regles
+   ci-dessus nommaient .quantity__input et .mini-cart__qty-input, que rien ne
+   rend (audit de l'editeur 1.10.1, ALERTE A5). */
+.product-quantity__input,
+.cart-items__qty-input,
+.mini-cart__item-qty-input {
+  background-color: var(--input-bg, #fff);
+  color: var(--color-on-input, var(--color-text));
 }
 
 /* Un champ de saisie fait au moins 16 px : en dessous, Safari iOS zoome la
