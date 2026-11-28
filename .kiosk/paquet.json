@@ -1,10 +1,10 @@
 {
  "slug": "lumiere",
- "version": "1.10.0",
- "commit": "e43bed7",
+ "version": "1.10.1",
+ "commit": "03678b4",
  "zip": "LUMIERE-Kiosk.zip",
- "empreinte": "b8cee755216f1366fe4161e3110da071215e6a8c542bff436b4e1776e4e6e3ef",
- "sha256_cloud": "8f4f4e6b3cdee4344ae002dee9d9be668f9a47b8a9e128ceec85fbe089c82279",
+ "empreinte": "13d17d38d28b545d3bc3a0e1ac932f39717139ed614b23346bf7d9253ba7bb68",
+ "sha256_cloud": "653f8b9bd0c00fc861b575548378396f781b14161e7613e794eebab7694f37d9",
  "format": "paquets/lumiere.json",
- "fabrique_le": "2026-11-27"
+ "fabrique_le": "2026-11-28"
 }
