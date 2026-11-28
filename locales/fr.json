@@ -10,8 +10,8 @@
       "no_results": "Aucun résultat pour « {{ terms }} ». Vérifiez l’orthographe ou essayez un autre mot.",
       "results_for": "Résultats pour « {{ terms }} »",
       "results_count": {
-        "one": "{{ count }} résultat",
-        "other": "{{ count }} résultats"
+        "one": "{{ count }} résultat",
+        "other": "{{ count }} résultats"
       },
       "submit": "Lancer la recherche",
       "suggestions_label": "Suggestions de recherche",
@@ -55,7 +55,7 @@
       "error_heading": "Veuillez corriger les points suivants :",
       "required_note": "Champ obligatoire.",
       "email_format": "Saisissez une adresse au format name@example.com.",
-      "password_format": "Utilisez au moins 5 caractères."
+      "password_format": "Utilisez au moins 5 caractères."
     },
     "refresh": "Actualiser",
     "embed": {
@@ -113,8 +113,8 @@
       "no_results_text": "Essayez de modifier vos filtres ou votre recherche.",
       "reset_filters": "Réinitialiser les filtres",
       "product_count": {
-        "one": "{{ count }} produit",
-        "other": "{{ count }} produits"
+        "one": "{{ count }} produit",
+        "other": "{{ count }} produits"
       },
       "apply_filters": "Appliquer les filtres",
       "sort_apply": "Trier",
@@ -191,19 +191,19 @@
       "finished": "Le compte à rebours est terminé.",
       "no_date": "Choisissez une date de fin pour lancer le compte à rebours.",
       "days_count": {
-        "one": "{{ count }} jour",
-        "many": "{{ count }} jours",
-        "other": "{{ count }} jours"
+        "one": "{{ count }} jour",
+        "many": "{{ count }} jours",
+        "other": "{{ count }} jours"
       },
       "hours_count": {
-        "one": "{{ count }} heure",
-        "many": "{{ count }} heures",
-        "other": "{{ count }} heures"
+        "one": "{{ count }} heure",
+        "many": "{{ count }} heures",
+        "other": "{{ count }} heures"
       },
       "minutes_count": {
-        "one": "{{ count }} minute",
-        "many": "{{ count }} minutes",
-        "other": "{{ count }} minutes"
+        "one": "{{ count }} minute",
+        "many": "{{ count }} minutes",
+        "other": "{{ count }} minutes"
       }
     },
     "tabs": {
@@ -225,8 +225,8 @@
       "average_aria": "Note moyenne : {{ rating }} sur 5",
       "average_value": "{{ rating }} / 5",
       "based_on": {
-        "one": "Basé sur {{ count }} avis",
-        "other": "Basé sur {{ count }} avis"
+        "one": "Basé sur {{ count }} avis",
+        "other": "Basé sur {{ count }} avis"
       },
       "product_label": "Produit concerné :"
     },
@@ -317,8 +317,8 @@
         "other": "Seulement {{ count }} exemplaires de cet article sont disponibles. Votre panier a été mis à jour."
       },
       "count_announce": {
-        "one": "{{ count }} article dans le panier",
-        "other": "{{ count }} articles dans le panier"
+        "one": "{{ count }} article dans le panier",
+        "other": "{{ count }} articles dans le panier"
       },
       "option": "{{ name }} : {{ value }}",
       "components": "Contenu du lot",
@@ -362,7 +362,7 @@
         "sale_price": "Prix promotionnel",
         "discount_percent": "-{{ percent }} %",
         "unit_price_format": "{{ price }} par {{ unit }}",
-        "prior_price": "Prix le plus bas des 30 jours précédant la réduction : {{ price }}"
+        "prior_price": "Prix le plus bas des 30 jours précédant la réduction : {{ price }}"
       },
       "variant_label": "Variante",
       "pickup_available_at": "Retrait possible à {{ location }}",
@@ -407,14 +407,14 @@
   "wishlist": {
     "title": "Mes favoris",
     "count": {
-      "one": "{{ count }} article",
-      "other": "{{ count }} articles"
+      "one": "{{ count }} article",
+      "other": "{{ count }} articles"
     },
     "share": "Partager",
     "share_title": "Mes favoris",
     "share_text": {
-      "one": "J’ai {{ count }} article dans mes favoris !",
-      "other": "J’ai {{ count }} articles dans mes favoris !"
+      "one": "J’ai {{ count }} article dans mes favoris !",
+      "other": "J’ai {{ count }} articles dans mes favoris !"
     },
     "clear": "Vider les favoris",
     "clear_confirm": "Retirer tous les produits de la liste de favoris ?",
@@ -445,8 +445,8 @@
     },
     "comments": {
       "title": {
-        "one": "{{ count }} commentaire",
-        "other": "{{ count }} commentaires"
+        "one": "{{ count }} commentaire",
+        "other": "{{ count }} commentaires"
       },
       "empty": "Aucun commentaire pour l’instant. Soyez la première personne à en écrire un.",
       "form_title": "Laisser un commentaire",
@@ -596,9 +596,9 @@
       "send_on": "Envoyer le (facultatif)",
       "send_on_note": "Laissez vide pour l’envoyer dès que la commande est payée.",
       "characters_left": {
-        "one": "{{ count }} caractère restant",
-        "many": "{{ count }} caractères restants",
-        "other": "{{ count }} caractères restants"
+        "one": "{{ count }} caractère restant",
+        "many": "{{ count }} caractères restants",
+        "other": "{{ count }} caractères restants"
       }
     }
   },

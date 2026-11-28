@@ -1549,7 +1549,7 @@
         },
         "enable_scroll": {
           "label": "Défilement continu",
-          "info": "Fait défiler les logos en boucle. Nécessite au moins 3 logos. Le défilement se met en pause au survol et est désactivé si le visiteur a réduit les animations."
+          "info": "Fait défiler les logos en boucle. Nécessite au moins 3 logos. Le défilement se met en pause au survol et est désactivé si le visiteur a réduit les animations."
         },
         "header__3": {
           "content": "Style"
