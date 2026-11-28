@@ -12,7 +12,7 @@
       {%- endif -%}
     </h1>
     {%- if search.performed -%}
-      <p class="page-shell__subtitle">{{ 'general.search.results_count' | t: count: search.results_count }}</p>
+      <p class="page-shell__subtitle" data-products-count="{{ search.results_count }}">{{ 'general.search.results_count' | t: count: search.results_count }}</p>
     {%- endif -%}
   </div>
 
@@ -32,6 +32,39 @@
 
   {%- if search.performed -%}
     {%- if search.results_count > 0 -%}
+      {%- liquid
+        comment
+          Collections dont le nom correspond a la recherche, proposees en liens
+          quand les resultats sont nombreux (10 et plus) : le visiteur va
+          droit a la categorie au lieu de parcourir la liste.
+        endcomment
+        assign termes_bas = search.terms | downcase | strip
+        assign handles_trouves = ''
+        assign nb_collections = 0
+        if search.results_count >= 10 and termes_bas.size > 1
+          for coll in collections limit: 50
+            assign titre_bas = coll.title | downcase | strip
+            if titre_bas contains termes_bas or termes_bas contains titre_bas
+              if nb_collections < 4 and coll.all_products_count > 0
+                assign handles_trouves = handles_trouves | append: coll.handle | append: ','
+                assign nb_collections = nb_collections | plus: 1
+              endif
+            endif
+          endfor
+        endif
+      -%}
+      {%- if nb_collections > 0 -%}
+        {%- assign liste_handles = handles_trouves | split: ',' -%}
+        <nav class="search-page__collections" aria-labelledby="SearchCollections-{{ section.id }}">
+          <h2 class="search-page__collections-title" id="SearchCollections-{{ section.id }}">{{ 'general.search.matching_collections' | t }}</h2>
+          <ul class="search-page__collections-list" role="list">
+            {%- for handle_coll in liste_handles -%}
+              {%- assign coll = collections[handle_coll] -%}
+              <li><a href="{{ coll.url }}" class="search-page__collection-link">{{ coll.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
       {%- comment -%}
         Filtres et tri : la page de resultats n'en avait aucun, alors que
         Shopify expose `search.filters` et `search.sort_options` comme sur une
@@ -75,7 +108,7 @@
                 endif
                 assign card_priority = forloop.first
               -%}
-              {% render 'product-card', product: item, heading: 'h2', lazy: card_lazy, priority: card_priority %}
+              {% render 'product-card', product: item, view_context: 'search', heading: 'h2', lazy: card_lazy, priority: card_priority %}
             {%- else -%}
               <article class="search-page__page">
                 <h2 class="search-page__page-title">

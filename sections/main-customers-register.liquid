@@ -11,7 +11,7 @@
   {% render 'required-note' %}
 
   {%- form 'create_customer', class: 'customer__form' -%}
-    {% render 'form-errors', form: form, id: errors_id %}
+    {% render 'form-errors', form: form, id: errors_id, champs: 'first_name:RegisterFirstName,last_name:RegisterLastName,email:RegisterEmail,password:RegisterPassword' %}
     {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
     {%- if form.errors contains 'email' -%}
       <p class="form__hint" id="{{ errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
@@ -72,6 +72,7 @@
       aria-required="true"
       {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ errors_id }} {{ errors_id }}-password"{% endif -%}
     >
+    {% render 'password-toggle', target: 'RegisterPassword' %}
 
     {% render 'privacy-notice', purpose: 'account' %}
 

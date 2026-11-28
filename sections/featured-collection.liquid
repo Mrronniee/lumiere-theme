@@ -62,7 +62,7 @@
      quand le marchand a coupe les animations ou quand le visiteur demande
      moins de mouvement, et un element a opacite 0 n'est jamais candidat LCP —
      la priorite haute posee sur la premiere carte etait donc perdue. */
-  .js.animations-on .featured-collection__product[data-animate] {
+  .js.animations-on:not(.animations-off) .featured-collection__product[data-animate] {
     opacity: 0;
     transform: translateY(30px);
   }

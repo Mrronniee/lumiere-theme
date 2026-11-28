@@ -38,7 +38,7 @@
     {%- endfor -%}
 
     {%- if has_active -%}
-      <div class="collection-filters__active">
+      {%- capture pastilles_actives -%}
         {%- for filter in filterable.filters -%}
           {%- for value in filter.active_values -%}
             <a href="{{ value.url_to_remove }}" class="collection-filters__active-tag">
@@ -71,7 +71,8 @@
         <a href="{{ reset_url }}" class="collection-filters__active-clear">
           {{ 'sections.collection.reset_filters' | t }}
         </a>
-      </div>
+      {%- endcapture -%}
+      <div class="collection-filters__active">{{ pastilles_actives }}</div>
     {%- endif -%}
 
     {%- comment -%}
@@ -158,7 +159,32 @@
         Les filtres s'appliquent par ce bouton, avec ou sans JavaScript : une
         case cochee ne recharge pas la page a elle seule (WCAG 3.2.2).
       {%- endcomment -%}
-      <button type="submit" class="btn btn--primary collection-filters__apply">{{ 'sections.collection.apply_filters' | t }}</button>
+      {%- assign nb_resultats = filterable.products_count | default: filterable.results_count | default: 0 -%}
+      <button type="submit" class="btn btn--primary collection-filters__apply" data-filter-apply>
+        {{- 'sections.collection.apply_filters_count' | t: count: nb_resultats -}}
+      </button>
     </form>
   </aside>
+  {%- comment -%}
+    Sous 990 px, le panneau est un tiroir ferme : les filtres actifs sont
+    repris ici, au-dessus de la liste, avec leur nombre, chacun retirable, et
+    la bande defile de cote avec un fondu qui signale la suite.
+  {%- endcomment -%}
+  {%- if has_active -%}
+    {%- liquid
+      assign nb_actifs = 0
+      for filter in filterable.filters
+        assign nb_actifs = nb_actifs | plus: filter.active_values.size
+        if filter.type == 'price_range'
+          if filter.min_value.value or filter.max_value.value
+            assign nb_actifs = nb_actifs | plus: 1
+          endif
+        endif
+      endfor
+    -%}
+    <div class="collection-filters__active-bar">
+      <p class="collection-filters__active-count">{{ 'sections.collection.active_filters_count' | t: count: nb_actifs }}</p>
+      <div class="collection-filters__active collection-filters__active--bar">{{ pastilles_actives }}</div>
+    </div>
+  {%- endif -%}
 {%- endif -%}

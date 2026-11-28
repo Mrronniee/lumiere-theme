@@ -114,7 +114,10 @@
           </p>
         {%- endif -%}
 
-        {% render 'form-errors', form: form, id: comment_errors_id %}
+        {%- liquid
+          assign champs_commentaire = 'author:CommentAuthor-' | append: section.id | append: ',email:CommentEmail-' | append: section.id | append: ',body:CommentBody-' | append: section.id
+        -%}
+        {% render 'form-errors', form: form, id: comment_errors_id, champs: champs_commentaire %}
     {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
     {%- if form.errors contains 'email' -%}
       <p class="form__hint" id="{{ comment_errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>

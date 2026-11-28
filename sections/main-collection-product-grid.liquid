@@ -194,15 +194,26 @@
   }
 
   .collection-filters__swatch {
+    flex-shrink: 0;
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    border: 2px solid transparent;
+    /* Bord a 3:1 sur le fond : une pastille claire reste visible. La couleur
+       est l'information : elle n'est pas remplacee en couleurs forcees, et le
+       bord y passe en couleur systeme. */
+    border: 2px solid var(--color-border-strong, var(--color-border));
+    forced-color-adjust: none;
+    object-fit: cover;
     transition: border-color var(--transition-fast);
   }
 
   .collection-filters__option input:checked ~ .collection-filters__swatch {
     border-color: var(--color-text);
+  }
+
+  @media (forced-colors: active) {
+    .collection-filters__swatch { border-color: CanvasText; }
+    .collection-filters__option input:checked ~ .collection-filters__swatch { border-color: Highlight; }
   }
 
   .collection-filters__price-range {
@@ -340,17 +351,31 @@
       transform: translateX(0);
       visibility: visible;
     }
+    /* Barre de tri et de filtres collee sous l'en-tete : le bouton Filtres
+       reste a portee en faisant defiler la liste. */
+    .collection-grid__header {
+      position: sticky;
+      top: var(--header-height, 71px);
+      z-index: 4;
+      padding-block: 0.5rem;
+      background: var(--color-background);
+    }
     .collection-filters__overlay.is-visible {
       display: block;
     }
     .collection-filters__close {
-      display: block;
+      display: flex;
     }
     .collection-grid__filter-toggle {
       display: flex;
     }
     .collection-grid__products {
       grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+    }
+    /* Sous 750 px, le tiroir couvre l'ecran : les filtres ont toute la
+       largeur, sans liste a demi visible derriere. */
+    @media screen and (max-width: 749px) {
+      .collection-filters { width: 100%; }
     }
   }
 
@@ -381,9 +406,18 @@
 
 {%- paginate collection.products by section.settings.products_per_page -%}
 
-<div class="collection-grid" data-section-id="{{ section.id }}" data-section-type="collection">
+<div class="collection-grid" data-section-id="{{ section.id }}" data-section-type="collection" data-collection-id="{{ collection.id }}" data-collection-handle="{{ collection.handle }}">
+  {%- comment -%}
+    Evenement standard shopify:collection:view, une fois au chargement de la
+    collection (element defini par assets/theme.js).
+  {%- endcomment -%}
+  <lumiere-view-event view-event-trigger="connect" hidden>
+    <script type="application/json" data-view-event-payload>
+      {"collection": {"id": {{ collection.id | json }}, "handle": {{ collection.handle | json }}, "productsCount": {{ collection.products_count | json }}}}
+    </script>
+  </lumiere-view-event>
   <div class="collection-grid__header">
-    <span class="collection-grid__count">
+    <span class="collection-grid__count" data-products-count="{{ collection.products_count }}">
       {{- 'sections.collection.product_count' | t: count: collection.products_count -}}
     </span>
 
@@ -464,11 +498,24 @@
               endif
               assign card_priority = forloop.first
             -%}
-            {% render 'product-card', product: product, show_vendor: section.settings.show_vendor, heading: 'h2', lazy: card_lazy, priority: card_priority, columns_mobile: section.settings.columns_mobile, sizes: grid_sizes %}
+            {% render 'product-card', product: product, view_context: 'collection', show_vendor: section.settings.show_vendor, heading: 'h2', lazy: card_lazy, priority: card_priority, columns_mobile: section.settings.columns_mobile, sizes: grid_sizes %}
           {%- endfor -%}
         </div>
 
         {% render 'pagination', paginate: paginate %}
+        {%- comment -%}
+          « Afficher plus de produits » : avec JavaScript, la page suivante est
+          ajoutee sous la grille (rendu de section) et l'adresse avance d'une
+          entree d'historique, pour que Retour ramene a la bonne position.
+          Sans JavaScript, la pagination numerotee ci-dessus reste.
+        {%- endcomment -%}
+        {%- if paginate.next -%}
+          <div class="collection-grid__load-more" data-load-more hidden>
+            <a href="{{ paginate.next.url }}" class="btn btn--secondary" data-load-more-btn data-next-url="{{ paginate.next.url }}">
+              {{- 'sections.collection.load_more' | t -}}
+            </a>
+          </div>
+        {%- endif -%}
       {%- else -%}
         {%- comment -%}
           Deux cas distincts : des filtres actifs sans resultat (on les

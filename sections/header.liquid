@@ -89,6 +89,7 @@
                 <a
                   href="{{ link.url }}"
                   class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
+                  {% if link.current %}aria-current="page"{% endif %}
                 >
                   {{ link.title }}
                 </a>
@@ -108,14 +109,14 @@
                     <ul class="header__dropdown-list">
                       {%- for childlink in link.links -%}
                         <li class="header__dropdown-item">
-                          <a href="{{ childlink.url }}" class="header__dropdown-link{% if childlink.active %} header__dropdown-link--active{% endif %}">
+                          <a href="{{ childlink.url }}" class="header__dropdown-link{% if childlink.active %} header__dropdown-link--active{% endif %}"{% if childlink.current %} aria-current="page"{% endif %}>
                             {{ childlink.title }}
                           </a>
                           {%- if childlink.links != blank -%}
                             <ul class="header__dropdown-sublist">
                               {%- for grandchildlink in childlink.links -%}
                                 <li class="header__dropdown-subitem">
-                                  <a href="{{ grandchildlink.url }}" class="header__dropdown-sublink{% if grandchildlink.active %} header__dropdown-sublink--active{% endif %}">
+                                  <a href="{{ grandchildlink.url }}" class="header__dropdown-sublink{% if grandchildlink.active %} header__dropdown-sublink--active{% endif %}"{% if grandchildlink.current %} aria-current="page"{% endif %}>
                                     {{ grandchildlink.title }}
                                   </a>
                                 </li>
@@ -128,7 +129,7 @@
                   </div>
                 </div>
               {%- else -%}
-                <a href="{{ link.url }}" class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}">
+                <a href="{{ link.url }}" class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
                   {{ link.title }}
                 </a>
               {%- endif -%}
@@ -237,7 +238,14 @@
     </button>
   </div>
 
-  <ul class="mobile-menu__list">
+  {%- comment -%}
+    La liste du tiroir n'est construite qu'a sa premiere ouverture (assets/
+    theme.js, openMenu) : le menu n'est pas monte deux fois dans la page au
+    chargement. Sans JavaScript, c'est la navigation de bureau qui s'affiche
+    sous 990 px (assets/theme.css, .no-js).
+  {%- endcomment -%}
+  <ul class="mobile-menu__list" data-mobile-menu-list></ul>
+  <template data-mobile-menu-template>
     {%- for link in section.settings.menu.links -%}
       <li class="mobile-menu__item">
         {%- if link.links != blank -%}
@@ -253,7 +261,7 @@
           </button>
           <ul class="mobile-menu__sublist" id="MobileSubmenu-{{ forloop.index }}" hidden>
             <li>
-              <a href="{{ link.url }}" class="mobile-menu__sublink mobile-menu__sublink--all">{{ link.title }}</a>
+              <a href="{{ link.url }}" class="mobile-menu__sublink mobile-menu__sublink--all"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
             </li>
             {%- for childlink in link.links -%}
               <li>
@@ -277,26 +285,26 @@
                   </button>
                   <ul class="mobile-menu__sublist mobile-menu__sublist--nested" id="{{ submenu_id }}" hidden>
                     <li>
-                      <a href="{{ childlink.url }}" class="mobile-menu__sublink mobile-menu__sublink--all">{{ childlink.title }}</a>
+                      <a href="{{ childlink.url }}" class="mobile-menu__sublink mobile-menu__sublink--all"{% if childlink.current %} aria-current="page"{% endif %}>{{ childlink.title }}</a>
                     </li>
                     {%- for grandchildlink in childlink.links -%}
                       <li>
-                        <a href="{{ grandchildlink.url }}" class="mobile-menu__sublink">{{ grandchildlink.title }}</a>
+                        <a href="{{ grandchildlink.url }}" class="mobile-menu__sublink"{% if grandchildlink.current %} aria-current="page"{% endif %}>{{ grandchildlink.title }}</a>
                       </li>
                     {%- endfor -%}
                   </ul>
                 {%- else -%}
-                  <a href="{{ childlink.url }}" class="mobile-menu__sublink">{{ childlink.title }}</a>
+                  <a href="{{ childlink.url }}" class="mobile-menu__sublink"{% if childlink.current %} aria-current="page"{% endif %}>{{ childlink.title }}</a>
                 {%- endif -%}
               </li>
             {%- endfor -%}
           </ul>
         {%- else -%}
-          <a href="{{ link.url }}" class="mobile-menu__link">{{ link.title }}</a>
+          <a href="{{ link.url }}" class="mobile-menu__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
         {%- endif -%}
       </li>
     {%- endfor -%}
-  </ul>
+  </template>
 
   {%- comment -%}
     Pays, langue et devise dans le menu mobile : sous 990 px, .header__markets

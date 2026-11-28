@@ -8,6 +8,7 @@
   @param {boolean} [priority] - true pour fetchpriority="high" (premiere carte de la page).
   @param {number} [columns_mobile] - Colonnes de la grille en mobile (2 par defaut), pour l'attribut sizes.
   @param {string} [sizes] - Attribut sizes de la grille qui pose la carte, quand elle sait sa largeur mieux que les colonnes par defaut (grille a cote d'une colonne de filtres).
+  @param {string} [view_context] - Contexte de l'evenement standard shopify:product:view ('collection', 'search', 'recommendation') ; sans lui, aucun evenement de vue.
 
   @example
   {% render 'product-card', product: product, show_vendor: 'inherit' %}
@@ -58,6 +59,19 @@
 -%}
 <div class="product-card{% if settings.badge_position == 'top-right' %} product-card--badge-right{% endif %}" data-product-id="{{ product.id }}">
   <div class="product-card__media">
+    {%- if view_context != blank -%}
+      {%- comment -%}
+        Evenement standard shopify:product:view, emis une fois quand la moitie
+        de l'image est a l'ecran (assets/theme.js definit l'element a partir
+        du module standard-events de Shopify). Calque absolu sur l'image :
+        aucune incidence sur la mise en page.
+      {%- endcomment -%}
+      <lumiere-view-event class="product-card__view-event" view-event-trigger="intersect" aria-hidden="true">
+        <script type="application/json" data-view-event-payload>
+          {"context": {{ view_context | json }}, "selectedOptions": [], "product": {"id": {{ product.id | json }}, "title": {{ product.title | json }}, "handle": {{ product.handle | json }}, "selectedVariant": null}}
+        </script>
+      </lumiere-view-event>
+    {%- endif -%}
     {%- if product.featured_media -%}
       <a href="{{ product.url }}" class="product-card__media-link" tabindex="-1" aria-hidden="true">
         <div class="product-card__image-wrapper">
@@ -208,7 +222,7 @@
         class="product-card__quick-view-btn"
         data-quick-view-trigger
         data-product-handle="{{ product.handle }}"
-        aria-label="{{ 'products.product.quick_view' | t }}"
+        aria-label="{{ 'products.product.quick_view_title' | t: title: product.title }}"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
@@ -230,7 +244,7 @@
           class="product-card__quick-add"
           data-upsell-add
           data-variant-id="{{ product.selected_or_first_available_variant.id }}"
-          aria-label="{{ 'products.product.quick_add' | t }}"
+          aria-label="{{ 'products.product.quick_add_title' | t: title: product.title }}"
         >
           {% render 'icon', icon: 'arrow-right' %}
         </button>
@@ -250,5 +264,80 @@
     <div class="product-card__price">
       {% render 'price', product: product %}
     </div>
+
+    {%- comment -%}
+      Nuancier de la carte : les couleurs du produit (option de couleur, meme
+      regle que la fiche : pastille Shopify, sinon la ligne du reglage Color
+      mapping), en pastilles decoratives qui defilent de cote si elles
+      depassent ; la liste des couleurs est lue en texte masque. Une seule
+      carte par produit, un seul arret de tabulation (le lien du titre).
+    {%- endcomment -%}
+    {%- if settings.swatch_enable and product.has_only_default_variant == false -%}
+      {%- liquid
+        assign noms_couleur_carte = settings.swatch_option_names | downcase | split: ','
+        assign lignes_carte = settings.swatch_map | newline_to_br | split: '<br />'
+        assign option_couleur = nil
+        for option in product.options_with_values
+          assign cle_option = option.name | downcase | strip
+          if option.values.first.swatch != blank
+            assign option_couleur = option
+            break
+          endif
+          for nom in noms_couleur_carte
+            assign nom_net = nom | strip
+            if nom_net != blank and nom_net == cle_option
+              assign option_couleur = option
+            endif
+          endfor
+          if option_couleur
+            break
+          endif
+        endfor
+      -%}
+      {%- if option_couleur and option_couleur.values.size > 1 -%}
+        {%- capture liste_couleurs -%}
+          {%- for value in option_couleur.values -%}
+            {{ value | escape }}{% unless value.available %} ({{ 'products.product.unavailable' | t }}){% endunless %}{% unless forloop.last %}, {% endunless %}
+          {%- endfor -%}
+        {%- endcapture -%}
+        <div class="product-card__swatches">
+          <p class="visually-hidden">{{ 'products.product.colors_available' | t: colors: liste_couleurs }}</p>
+          <ul class="product-card__swatch-list" role="list" aria-hidden="true">
+            {%- for value in option_couleur.values -%}
+              {%- liquid
+                assign fond_carte = ''
+                assign image_carte = nil
+                if value.swatch.image != blank
+                  assign image_carte = value.swatch.image
+                elsif value.swatch.color != blank
+                  assign fond_carte = 'background-color: ' | append: value.swatch.color | append: ';'
+                else
+                  for ligne in lignes_carte
+                    assign paire = ligne | strip | split: ':'
+                    if paire.size > 1
+                      assign nom_paire = paire[0] | strip | downcase
+                      assign cle_valeur = value | strip | downcase
+                      if nom_paire == cle_valeur
+                        assign fond_carte = 'background-color: ' | append: paire[1] | strip | append: ';'
+                      endif
+                    endif
+                  endfor
+                endif
+              -%}
+              {%- capture titre_valeur -%}{{ value | escape }}{% unless value.available %} ({{ 'products.product.unavailable' | t }}){% endunless %}{%- endcapture -%}
+              {%- if image_carte != blank -%}
+                <li class="product-card__swatch{% unless value.available %} product-card__swatch--indisponible{% endunless %}" title="{{ titre_valeur }}">
+                  {{ image_carte | image_url: width: 40 | image_tag: alt: '', class: 'product-card__swatch-image', width: 20, height: 20, widths: '20, 40', sizes: '20px', loading: 'lazy' }}
+                </li>
+              {%- elsif fond_carte != blank -%}
+                <li class="product-card__swatch{% unless value.available %} product-card__swatch--indisponible{% endunless %}" style="forced-color-adjust: none; {{ fond_carte | escape }}" title="{{ titre_valeur }}"></li>
+              {%- else -%}
+                <li class="product-card__swatch-texte{% unless value.available %} product-card__swatch--indisponible{% endunless %}" title="{{ titre_valeur }}">{{ value | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 </div>

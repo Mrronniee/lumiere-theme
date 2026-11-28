@@ -19,6 +19,9 @@
   .product-gallery {
     position: sticky;
     top: 100px;
+    /* Enfant de la grille : sans align-self, il s'etire sur toute la rangee
+       et ne colle jamais. */
+    align-self: start;
     display: grid;
     grid-template-columns: 80px 1fr;
     gap: 1rem;
@@ -100,8 +103,8 @@
 
   .product-gallery__nav-btn,
   .product-gallery__zoom {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     background: var(--color-background);
     /* Encre de marque RELEVEE sur la plaque : --color-primary brute restait
        #1a1a1a sur une plaque devenue sombre (palette sombre, mesure 1.9.2 :
@@ -196,6 +199,11 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign product_form_id = 'ProductForm-' | append: section.id
+  comment
+    Diapositive affichee au chargement : le media de la variante choisie
+    (lien ?variant= compris), sinon le premier media du produit.
+  endcomment
+  assign gallery_active_id = current_variant.featured_media.id | default: product.media.first.id
 
   comment
     Gabarit d'avant les blocs de la fiche (titre, prix, variantes, quantite,
@@ -244,6 +252,9 @@
   data-section-id="{{ section.id }}"
   data-section-type="product"
   data-product-root
+  data-product-id="{{ product.id }}"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
   data-product-url="{{ product.url }}"
   data-update-url="true"
 >
@@ -265,13 +276,13 @@
             {%- endcomment -%}
             <button
               type="button"
-              class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+              class="product-gallery__thumb{% if media.id == gallery_active_id %} is-active{% endif %}"
               id="ProductThumb-{{ section.id }}-{{ media.id }}"
               data-media-id="{{ media.id }}"
               role="tab"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-selected="{% if media.id == gallery_active_id %}true{% else %}false{% endif %}"
               aria-controls="ProductSlide-{{ section.id }}-{{ media.id }}"
-              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              tabindex="{% if media.id == gallery_active_id %}0{% else %}-1{% endif %}"
               aria-label="{{ media.alt | default: product.title | escape }}"
             >
               {%- liquid
@@ -301,18 +312,22 @@
         </div>
       {%- endif -%}
 
+      {%- assign modeles_3d = product.media | where: 'media_type', 'model' -%}
+      {%- if modeles_3d.size > 0 -%}
+        <script type="application/json" data-product-models>{{ modeles_3d | json }}</script>
+      {%- endif -%}
       <div class="product-gallery__main">
         {%- for media in product.media -%}
           <div
-            class="product-gallery__slide{% if forloop.first %} is-active{% endif %}"
+            class="product-gallery__slide{% if media.id == gallery_active_id %} is-active{% endif %}"
             id="ProductSlide-{{ section.id }}-{{ media.id }}"
             data-media-id="{{ media.id }}"
             {%- if product.media.size > 1 %}
               role="tabpanel"
-              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              tabindex="{% if media.id == gallery_active_id %}0{% else %}-1{% endif %}"
               aria-labelledby="ProductThumb-{{ section.id }}-{{ media.id }}"
             {%- endif %}
-            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            aria-hidden="{% if media.id == gallery_active_id %}false{% else %}true{% endif %}"
           >
             {%- case media.media_type -%}
               {%- when 'video' -%}
@@ -376,6 +391,21 @@
                 %}
               {%- when 'model' -%}
                 {{ media | model_viewer_tag }}
+                {%- comment -%}
+                  « Voir chez vous » (realite augmentee, shopify-xr) : masque par
+                  Shopify sur un appareil qui ne la propose pas
+                  (data-shopify-xr-hidden).
+                {%- endcomment -%}
+                <button
+                  type="button"
+                  class="product-gallery__xr"
+                  data-shopify-xr
+                  data-shopify-model3d-id="{{ media.id }}"
+                  data-shopify-title="{{ product.title | escape }}"
+                  data-shopify-xr-hidden
+                >
+                  {{- 'products.product.view_in_space' | t -}}
+                </button>
               {%- else -%}
                 {%- liquid
                   comment
@@ -540,12 +570,12 @@
       {% render 'icon', icon: 'close' %}
     </button>
     {%- comment -%}
-      Image du zoom vide jusqu'a l'ouverture : theme.js (ProductZoom) y pose le
-      srcset, le sizes et la source de l'image affichee. Une image preparee
-      dans le calque cache se telechargeait des le chargement de la page
-      (mesure 1.9.11-b0b43ea : 130,8 Kio sur mobile, sizes trop large).
+      L'image du zoom est creee a la premiere ouverture par theme.js
+      (ProductZoom), avec le srcset, le sizes et la source de l'image affichee :
+      ni image sans source dans la page, ni telechargement au chargement (une
+      image preparee dans le calque cache coutait 130,8 Kio sur mobile, mesure
+      1.9.11-b0b43ea).
     {%- endcomment -%}
-    <img alt="" class="product-zoom__image" id="ProductZoomImage" sizes="90vw" width="1200" height="1600">
   </div>
 {%- endif -%}
 

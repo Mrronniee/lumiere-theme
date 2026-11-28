@@ -18,6 +18,9 @@
   <div
     class="quick-view-product"
     data-product-root
+    data-product-id="{{ product.id }}"
+    data-product-handle="{{ product.handle }}"
+    data-product-title="{{ product.title | escape }}"
     data-section-id="{{ section.id }}"
     data-product-url="{{ product.url }}"
   >
@@ -41,8 +44,43 @@
       {%- else -%}
         <span class="placeholder-wrap" aria-hidden="true">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</span>
       {%- endif -%}
+      {%- comment -%}
+        Jusqu'a 4 images du produit en vignettes : la grande image change au
+        clic (assets/theme.js, QuickView) sans quitter l'apercu.
+      {%- endcomment -%}
+      {%- assign qv_images = product.media | where: 'media_type', 'image' -%}
+      {%- if qv_images.size > 1 -%}
+        <ul class="quick-view__thumbs" role="list">
+          {%- for media in qv_images limit: 4 -%}
+            <li>
+              <button
+                type="button"
+                class="quick-view__thumb"
+                data-qv-thumb
+                data-src="{{ media.preview_image | image_url: width: 900 }}"
+                data-srcset="{{ media.preview_image | image_url: width: 300 }} 300w, {{ media.preview_image | image_url: width: 450 }} 450w, {{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 900 }} 900w"
+                data-alt="{{ media.alt | default: product.title | escape }}"
+                aria-label="{{ 'products.product.show_media' | t: number: forloop.index, total: qv_images.size }}"
+                aria-pressed="{% if media.id == qv_media.id %}true{% else %}false{% endif %}"
+              >
+                {{ media.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 48, height: 60, widths: '48, 96, 120', sizes: '48px' }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
 
+    {%- comment -%}
+      Evenement standard shopify:product:view (contexte dialog) : l'apercu
+      n'est pas un <dialog>, il est emis a chaque ouverture par assets/theme.js
+      (QuickView, dispatchViewEvent).
+    {%- endcomment -%}
+    <lumiere-view-event view-event-trigger="manual" hidden>
+      <script type="application/json" data-view-event-payload>
+        {"context": "dialog", "selectedOptions": [], "product": {"id": {{ product.id | json }}, "title": {{ product.title | json }}, "handle": {{ product.handle | json }}, "selectedVariant": null}}
+      </script>
+    </lumiere-view-event>
     <div class="quick-view__info">
       {% render 'product-info-bloc', type: 'vendor', product: product, variant: current_variant, section_id: section.id %}
       <h2 class="quick-view__title" id="QuickViewTitle">{{ product.title | escape }}</h2>

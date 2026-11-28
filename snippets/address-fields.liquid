@@ -20,7 +20,10 @@
   assign label_zip = 'customer.addresses.zip' | t
   assign label_phone = 'customer.addresses.phone' | t
 -%}
-{% render 'form-errors', form: form, id: errors_id %}
+{%- liquid
+  assign champs_adresse = 'first_name:' | append: prefix | append: 'FirstName,last_name:' | append: prefix | append: 'LastName,company:' | append: prefix | append: 'Company,address1:' | append: prefix | append: 'Address1,address2:' | append: prefix | append: 'Address2,city:' | append: prefix | append: 'City,country:' | append: prefix | append: 'Country,zip:' | append: prefix | append: 'Zip,phone:' | append: prefix | append: 'Phone'
+-%}
+{% render 'form-errors', form: form, id: errors_id, champs: champs_adresse %}
 {% render 'required-note' %}
 
 <label for="{{ prefix }}FirstName">{{ 'customer.addresses.optional_label' | t: label: label_first_name }}</label>

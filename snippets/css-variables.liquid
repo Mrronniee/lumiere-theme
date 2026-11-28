@@ -257,7 +257,8 @@
 -%}
 <style>
   :root {
-    color-scheme: light;
+    /* only : le navigateur n'assombrit pas le theme de lui-meme (mode sombre automatique de Chrome Android, mode nuit de Samsung Internet). */
+    color-scheme: only light;
     --color-primary: {{ c_primary }};
     --color-primary-hover: {{ c_primary | color_lighten: 12 }};
     --color-accent: {{ c_accent }};

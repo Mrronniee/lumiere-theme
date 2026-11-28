@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="only light">
   <title>{{ 'gift_cards.issued.subtext' | t }} — {{ shop.name }}</title>
   <meta property="og:locale" content="{{ request.locale.iso_code | split: '-' | first }}_{{ localization.country.iso_code }}">
   {%- comment -%}
@@ -99,7 +99,7 @@
       {%- endcomment -%}
       {%- if gift_card.pass_url != blank -%}
         <p class="gift-card__pass">
-          <a href="{{ gift_card.pass_url }}" class="btn btn--secondary">
+          <a href="{{ gift_card.pass_url }}" class="btn btn--secondary" rel="nofollow">
             {{ 'gift_cards.issued.add_to_wallet' | t }}
           </a>
         </p>
@@ -112,7 +112,11 @@
         <p class="gift-card__expiry">{{ 'gift_cards.issued.expires_on' | t: expiry: expiry }}</p>
       {%- endif -%}
 
-      <a href="{{ shop.url }}" class="btn btn--primary">{{ 'gift_cards.issued.shop_link' | t }}</a>
+      {%- comment -%}
+        Adresse absolue (la page de carte cadeau peut etre servie hors de la
+        vitrine) qui garde la langue du client : /fr reste /fr.
+      {%- endcomment -%}
+      <a href="{{ shop.url | append: routes.root_url }}" class="btn btn--primary">{{ 'gift_cards.issued.shop_link' | t }}</a>
       <button type="button" class="btn btn--link" onclick="window.print()">{{ 'gift_cards.issued.print' | t }}</button>
     </div>
   </main>

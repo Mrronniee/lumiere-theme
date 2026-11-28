@@ -59,7 +59,7 @@
         "column_3": {
           "type": "column",
           "settings": {
-            "title": "Delivered with care",
+            "title": "Careful delivery",
             "text": "<p>Dispatch within 48 hours and free returns for 30 days.</p>",
             "link_label": "Shop all products",
             "link": "shopify://collections/all"
@@ -99,8 +99,8 @@
           "type": "slide",
           "settings": {
             "pretitle": "Savoir-faire",
-            "title": "Made in Europe",
-            "text": "Every piece is made in partner ateliers, to our exacting standards.",
+            "title": "Made to last",
+            "text": "Every piece is finished with care, to our exacting standards.",
             "button_label": "Read our story",
             "button_link": "shopify://collections/all"
           }
@@ -304,7 +304,7 @@
           "settings": {
             "icon": "headset",
             "title": "Personalized advice",
-            "text": "Our team is on hand Monday to Friday."
+            "text": "Our team answers Monday to Friday."
           }
         }
       },
@@ -322,7 +322,7 @@
           "type": "column",
           "settings": {
             "title": "Essential",
-            "subtitle": "A first taste of the house",
+            "subtitle": "Our everyday range",
             "price": "On request",
             "highlight": false,
             "button_label": "Choose this plan",
@@ -382,6 +382,8 @@
     "countdown": {
       "type": "countdown",
       "settings": {
+        "target_date": "2027-12-31",
+        "target_time": "23:59",
         "button_link": "shopify://collections/all"
       }
     },
@@ -438,7 +440,7 @@
           "type": "tab",
           "settings": {
             "title": "Composition",
-            "content": "<p>70% merino wool, 30% cashmere. Woven in Italy, made up in Portugal by a partner atelier of ten years.</p>"
+            "content": "<p>70% merino wool, 30% cashmere. Hand wash cold and dry flat.</p>"
           }
         },
         "tab_3": {

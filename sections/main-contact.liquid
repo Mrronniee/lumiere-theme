@@ -214,7 +214,10 @@
           formulaires du theme (role=alert, tabindex=-1, id stable vise par les
           aria-describedby des champs en faute).
         {%- endcomment -%}
-        {% render 'form-errors', form: form, id: error_id, class: 'contact__message contact__message--error' %}
+        {%- liquid
+          assign champs_contact = 'name:ContactName-' | append: section.id | append: ',email:ContactEmail-' | append: section.id | append: ',phone:ContactPhone-' | append: section.id | append: ',body:ContactBody-' | append: section.id
+        -%}
+        {% render 'form-errors', form: form, id: error_id, class: 'contact__message contact__message--error', champs: champs_contact %}
     {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
     {%- if form.errors contains 'email' -%}
       <p class="form__hint" id="{{ error_id }}-email">{{ 'general.forms.email_format' | t }}</p>

@@ -86,6 +86,7 @@
         -%}
         {% render 'product-card',
           product: product,
+          view_context: 'recommendation',
           show_vendor: section.settings.show_vendor,
           lazy: card_lazy,
           priority: card_priority,
@@ -115,6 +116,7 @@
           -%}
           {% render 'product-card',
             product: product,
+            view_context: 'recommendation',
             show_vendor: section.settings.show_vendor,
             lazy: card_lazy,
             priority: card_priority,

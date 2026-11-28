@@ -86,6 +86,19 @@
     endunless
   endif
 
+  comment
+    Sans date reglee par le marchand, aucune echeance n'existe : la section
+    ne s'affiche pas en boutique, ou ses textes (offre limitee, vente qui se
+    termine) annonceraient une urgence que rien ne fonde (directive
+    2005/29/CE, annexe I, point 7). L'editeur la montre avec son
+    avertissement no_date pour qu'on la regle.
+  endcomment
+  if has_target == false
+    unless request.design_mode
+      assign render_section = false
+    endunless
+  endif
+
   assign digit_surface = section.settings.color_scheme.settings.text | color_mix: section.settings.color_scheme.settings.background, 8
   comment
     L'etiquette d'une unite (« Days ») est peinte sur digit_surface, la surface

@@ -23,6 +23,7 @@
       "suggestions_empty": "Aucune suggestion pour « {{ terms }} »",
       "products": "Produits",
       "collections": "Collections",
+      "matching_collections": "Collections correspondantes",
       "pages": "Pages",
       "articles": "Articles",
       "view_all": "Voir tous les résultats pour « {{ terms }} »",
@@ -55,7 +56,16 @@
       "error_heading": "Veuillez corriger les points suivants :",
       "required_note": "Champ obligatoire.",
       "email_format": "Saisissez une adresse au format name@example.com.",
-      "password_format": "Utilisez au moins 5 caractères."
+      "password_format": "Utilisez au moins 5 caractères.",
+      "show_password": "Afficher le mot de passe",
+      "error_title": "Erreur : vérifiez les champs signalés | {{ title }}",
+      "value_missing": "Remplissez ce champ",
+      "type_mismatch": "Vérifiez le format de ce champ",
+      "too_short": {
+        "one": "Utilisez au moins {{ count }} caractère.",
+        "many": "Utilisez au moins {{ count }} caractères.",
+        "other": "Utilisez au moins {{ count }} caractères."
+      }
     },
     "refresh": "Actualiser",
     "embed": {
@@ -92,7 +102,10 @@
     "list_view": "Affichage en liste",
     "wishlist": "Favoris",
     "add_to_wishlist": "Ajouter aux favoris",
+    "add_to_wishlist_title": "Ajouter {{ title }} aux favoris",
     "remove_from_wishlist": "Retirer des favoris",
+    "remove_from_wishlist_title": "Retirer {{ title }} des favoris",
+    "dismiss_message": "Fermer ce message",
     "new_window": "(ouvre un nouvel onglet)",
     "scrollable_table": "Tableau, défile horizontalement",
     "previous": "Précédent",
@@ -117,6 +130,17 @@
         "other": "{{ count }} produits"
       },
       "apply_filters": "Appliquer les filtres",
+      "apply_filters_count": {
+        "one": "Afficher {{ count }} résultat",
+        "many": "Afficher {{ count }} résultats",
+        "other": "Afficher {{ count }} résultats"
+      },
+      "active_filters_count": {
+        "one": "{{ count }} filtre appliqué",
+        "many": "{{ count }} filtres appliqués",
+        "other": "{{ count }} filtres appliqués"
+      },
+      "load_more": "Afficher plus de produits",
       "sort_apply": "Trier",
       "show_filters": "Afficher les filtres",
       "empty_title": "Cette collection est vide pour le moment."
@@ -142,7 +166,8 @@
     "video_banner": {
       "play": "Lire la vidéo",
       "pause": "Mettre la vidéo en pause",
-      "iframe_title": "Lecteur vidéo"
+      "iframe_title": "Lecteur vidéo",
+      "iframe_title_named": "Vidéo : {{ title }}"
     },
     "logo_list": {
       "aria_label": "Logos de nos partenaires",
@@ -306,6 +331,7 @@
       "checkout": "Procéder au paiement",
       "remove": "Supprimer",
       "remove_title": "Supprimer {{ title }}",
+      "price_each": "{{ price }} l’unité",
       "update": "Mettre à jour",
       "upsell_title": "Complétez votre look",
       "free_shipping_progress_html": "Plus que <strong>{{ amount }}</strong> pour l’expédition gratuite",
@@ -344,7 +370,12 @@
       "unavailable": "Indisponible",
       "on_sale": "En promotion",
       "quick_add": "Ajout rapide",
+      "quick_add_title": "Ajouter {{ title }} au panier",
       "quick_view": "Aperçu rapide",
+      "quick_view_title": "Aperçu rapide : {{ title }}",
+      "show_media": "Afficher l’image {{ number }} sur {{ total }}",
+      "view_in_space": "Voir chez soi",
+      "colors_available": "Couleurs : {{ colors }}",
       "description": "Description",
       "quantity": "Quantité",
       "view_details": "Voir la fiche complète",
@@ -391,6 +422,11 @@
           "one": "Par lots de {{ count }}",
           "many": "Par lots de {{ count }}",
           "other": "Par lots de {{ count }}"
+        },
+        "in_cart": {
+          "one": "{{ count }} dans le panier",
+          "many": "{{ count }} dans le panier",
+          "other": "{{ count }} dans le panier"
         }
       },
       "purchase_options": "Options d’achat",

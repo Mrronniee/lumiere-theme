@@ -7,7 +7,7 @@
 
   {%- assign errors_id = 'ActivateErrors-' | append: section.id -%}
   {%- form 'activate_customer_password', class: 'customer__form' -%}
-    {% render 'form-errors', form: form, id: errors_id %}
+    {% render 'form-errors', form: form, id: errors_id, champs: 'password:ActivatePassword,password_confirmation:ActivatePasswordConfirm' %}
     {%- if form.errors contains 'password' -%}
       <p class="form__hint" id="{{ errors_id }}-password">{{ 'general.forms.password_format' | t }}</p>
     {%- endif -%}
@@ -26,6 +26,7 @@
       aria-required="true"
       {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ errors_id }} {{ errors_id }}-password"{% endif -%}
     >
+    {% render 'password-toggle', target: 'ActivatePassword' %}
 
     <label for="ActivatePasswordConfirm">
       {{ 'customer.activate_account.password_confirm' | t }}
@@ -40,6 +41,7 @@
       aria-required="true"
       {%- if form.errors contains 'password_confirmation' %} aria-invalid="true" aria-describedby="{{ errors_id }}"{% endif -%}
     >
+    {% render 'password-toggle', target: 'ActivatePasswordConfirm' %}
 
 
     <button type="submit" class="btn btn--primary">{{ 'customer.activate_account.submit' | t }}</button>

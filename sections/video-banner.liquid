@@ -578,7 +578,15 @@
               assign vb_src = vb_src | append: '&mute=1'
             endif
           endif
-          assign vb_title = 'sections.video_banner.iframe_title' | t
+          comment
+            Titre de l'iframe : celui de la section quand il existe, pour que le
+            lecteur d'ecran sache quelle video est jouee.
+          endcomment
+          if section.settings.title != blank
+            assign vb_title = 'sections.video_banner.iframe_title_named' | t: title: section.settings.title
+          else
+            assign vb_title = 'sections.video_banner.iframe_title' | t
+          endif
           assign vb_loading = 'eager'
           if section.index > 3
             assign vb_loading = 'lazy'

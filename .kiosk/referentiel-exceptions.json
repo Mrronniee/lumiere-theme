@@ -83,13 +83,6 @@
       "ligne": 5,
       "extrait": "Section: Image avec texte",
       "raison": "Faux positif : bloc_media est un bloc HTML capturé (image et attributs) ; le seul nombre décimal qu'il contient est le facteur du calc() de l'attribut sizes, lu par le navigateur et jamais affiché au client ; une virgule le casserait."
-    },
-    {
-      "id": "T0718",
-      "fichier": "sections/main-product.liquid",
-      "ligne": 532,
-      "extrait": "id=\"ProductZoomImage\"",
-      "raison": "Faux positif : assets/theme.js (ProductZoom, à l'ouverture du zoom) pose srcset et sizes avant la source ; préparer l'image dans le calque caché la faisait télécharger au chargement (mesure 1.9.11-b0b43ea : 130,8 Kio de trop sur mobile)."
     }
   ]
 }

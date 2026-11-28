@@ -28,7 +28,7 @@
   @param {image} image - L'image a servir.
   @param {number} ratio - Rapport largeur / hauteur du cadre ; 0 pour ne pas recadrer.
   @param {string} largeurs - Paliers en pixels, separes par des virgules (ex. '375,750,1100').
-  @param {boolean} [source] - true dans une balise source : seul srcset est rendu.
+  @param {boolean} [source] - true dans une balise source : srcset, plus width et height du recadrage (le rapport de cette source, pour que le navigateur reserve la bonne boite).
   @param {number} [src_largeur] - Largeur visee pour src (defaut 1100).
 
   @example
@@ -118,4 +118,4 @@
   endif
 -%}
 srcset="{{ ir_srcset }}"
-{%- unless source %} src="{{ ir_src }}"{% endunless -%}
+{%- if source %} width="{{ ir_src_w }}" height="{% if ir_crop %}{{ ir_src_w | divided_by: ir_ratio | round }}{% else %}{{ ir_src_w | times: image.height | divided_by: image.width | round }}{% endif %}"{% else %} src="{{ ir_src }}"{% endif -%}

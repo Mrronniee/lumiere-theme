@@ -232,18 +232,30 @@
     margin-top: auto;
   }
 
+  .mini-cart__item-each {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text);
+  }
+
+  .mini-cart__item-error {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-sale);
+  }
+
   .mini-cart__item-qty {
     display: flex;
     align-items: center;
     border: 1px solid var(--color-border);
-    height: 32px;
+    height: 44px;
   }
 
   /* Sans « color », ces boutons gardaient le « buttontext » noir du
      navigateur : 1,11:1 sur le fond sombre d'un premier schema. */
   .mini-cart__item-qty-btn {
     color: var(--color-text);
-    width: 32px;
+    width: 44px;
     height: 100%;
     display: flex;
     align-items: center;
@@ -568,6 +580,14 @@
               </a>
               {% render 'cart-line-details', item: item, prefix: 'mini-cart__item' %}
               {% render 'cart-item-price', item: item, scope: 'line', class: 'mini-cart__item-price' %}
+              {%- comment -%}
+                Au-dela d'un exemplaire, le prix unitaire final (remises
+                comprises) en plus du total de la ligne, comme sur /cart.
+              {%- endcomment -%}
+              {%- if item.quantity > 1 -%}
+                {%- capture prix_unite -%}{% render 'money', amount: item.final_price %}{%- endcapture -%}
+                <p class="mini-cart__item-each">{{ 'cart.general.price_each' | t: price: prix_unite }}</p>
+              {%- endif -%}
               <div class="mini-cart__item-actions">
                 <div class="mini-cart__item-qty">
                   <button type="button" class="mini-cart__item-qty-btn mini-cart__item-qty-btn--minus" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>&minus;</button>
@@ -581,6 +601,7 @@
                     {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
                     class="mini-cart__item-qty-input"
                     data-qty-input
+                    aria-describedby="MiniCartLineError-{{ forloop.index }}"
                     {% unless item.instructions.can_update_quantity %}disabled{% endunless %}
                   >
                   <button type="button" class="mini-cart__item-qty-btn mini-cart__item-qty-btn--plus" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>+</button>
@@ -594,6 +615,7 @@
                   >{{ 'cart.general.remove' | t }}</button>
                 {%- endif -%}
               </div>
+              <p class="mini-cart__item-error" id="MiniCartLineError-{{ forloop.index }}" data-line-error hidden></p>
             </div>
           </div>
         {%- endfor -%}
@@ -749,7 +771,12 @@
           Champ de note : /cart l'avait, le tiroir non. Le client qui commande
           depuis le tiroir doit pouvoir laisser la meme consigne.
         {%- endcomment -%}
-        {%- if settings.cart_show_note -%}
+        {%- comment -%}
+          Sur /cart, la note est celle de la page (main-cart-footer) : une
+          seconde note dans le tiroir donnerait deux champs name="note", et
+          seul le dernier serait envoye.
+        {%- endcomment -%}
+        {%- if settings.cart_show_note and request.page_type != 'cart' -%}
           <div class="mini-cart__note-field">
             <label for="MiniCartNote" class="mini-cart__note-label">{{ 'cart.general.note' | t }}</label>
             <textarea

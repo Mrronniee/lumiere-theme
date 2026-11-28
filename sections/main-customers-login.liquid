@@ -15,7 +15,7 @@
       {%- if form.posted_successfully? -%}
         <p class="form__success" role="status" tabindex="-1" data-focus-on-load>{{ 'customer.recover_password.success' | t }}</p>
       {%- endif -%}
-      {% render 'form-errors', form: form, id: recover_errors_id %}
+      {% render 'form-errors', form: form, id: recover_errors_id, champs: 'email:RecoverEmail' %}
     {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
     {%- if form.errors contains 'email' -%}
       <p class="form__hint" id="{{ recover_errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
@@ -41,7 +41,7 @@
 
   <div id="LoginPanel" class="customer__panel">
     {%- form 'customer_login', class: 'customer__form' -%}
-      {% render 'form-errors', form: form, id: login_errors_id %}
+      {% render 'form-errors', form: form, id: login_errors_id, champs: 'email:LoginEmail,password:LoginPassword' %}
     {%- comment -%} Format attendu, avec un exemple, sous la liste des erreurs. {%- endcomment -%}
     {%- if form.errors contains 'email' -%}
       <p class="form__hint" id="{{ login_errors_id }}-email">{{ 'general.forms.email_format' | t }}</p>
@@ -74,6 +74,7 @@
         aria-required="true"
         {%- if form.errors contains 'password' %} aria-invalid="true" aria-describedby="{{ login_errors_id }}"{% endif -%}
       >
+      {% render 'password-toggle', target: 'LoginPassword' %}
 
       <button type="button" class="btn btn--link" data-toggle-recover>{{ 'customer.login.forgot_password' | t }}</button>
       <button type="submit" class="btn btn--primary">{{ 'customer.login.sign_in' | t }}</button>

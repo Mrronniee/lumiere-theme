@@ -95,6 +95,36 @@
     object-fit: contain;
   }
 
+  /* Vignettes posees au bas de l'image : la boite garde son format. */
+  .quick-view__thumbs {
+    position: absolute;
+    inset-inline: 0.5rem;
+    bottom: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .quick-view__thumb {
+    display: block;
+    width: 48px;
+    height: 60px;
+    padding: 0;
+    border: 2px solid var(--color-background);
+    background: var(--color-background);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .quick-view__thumb[aria-pressed='true'] {
+    border-color: var(--color-text);
+  }
+
+  .quick-view__gallery .quick-view__thumb img {
+    object-fit: cover;
+  }
+
   .quick-view__info {
     padding: var(--spacing-lg);
     display: flex;

@@ -29,18 +29,43 @@
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:locale" content="{{ og_lang }}_{{ localization.country.iso_code }}">
+{%- comment -%}
+  Une balise og:locale:alternate par autre langue publiee, au meme format
+  langue_TERRITOIRE, sans repeter la langue servie.
+{%- endcomment -%}
+{%- for langue in shop.published_locales -%}
+  {%- assign autre_lang = langue.iso_code | split: '-' | first -%}
+  {%- if autre_lang != og_lang -%}
+    <meta property="og:locale:alternate" content="{{ autre_lang }}_{{ localization.country.iso_code }}">
+  {%- endif -%}
+{%- endfor %}
 <meta property="og:description" content="{{ og_description | escape }}">
 
-{%- if page_image -%}
-  {%- assign og_image = page_image | image_url: width: 1200 -%}
+{%- liquid
+  comment
+    Image de partage : celle de la page, sinon le logo du theme, sinon
+    l'image de couverture ou le logo de la marque (reglages Shopify), pour
+    que les quatre proprietes obligatoires (title, type, image, url) soient
+    la aussi sur les pages sans image propre (accueil, page mot de passe).
+  endcomment
+  assign og_media = page_image | default: settings.logo | default: shop.brand.cover_image | default: shop.brand.logo
+-%}
+{%- if og_media -%}
+  {%- assign og_image = og_media | image_url: width: 1200 -%}
   <meta property="og:image" content="https:{{ og_image }}">
   <meta property="og:image:secure_url" content="https:{{ og_image }}">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="{{ 1200 | times: page_image.height | divided_by: page_image.width }}">
-  <meta property="og:image:alt" content="{{ page_image.alt | default: page_title | default: shop.name | escape }}">
+  <meta property="og:image:height" content="{{ 1200 | times: og_media.height | divided_by: og_media.width }}">
+  <meta property="og:image:alt" content="{{ og_media.alt | default: page_title | default: shop.name | escape }}">
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
+  {%- comment -%}
+    product:price:* est la paire que lisent les epingles produit ; og:price:*
+    reste pour les lecteurs plus anciens.
+  {%- endcomment -%}
+  <meta property="product:price:amount" content="{{ product.price | divided_by: 100.0 }}">
+  <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
   <meta property="og:price:amount" content="{{ product.price | divided_by: 100.0 }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif -%}
@@ -48,8 +73,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page_title | escape }}">
 <meta name="twitter:description" content="{{ og_description | escape }}">
-{%- if page_image -%}
-  <meta name="twitter:image" content="https:{{ page_image | image_url: width: 1200 }}">
+{%- if og_media -%}
+  <meta name="twitter:image" content="https:{{ og_media | image_url: width: 1200 }}">
 {%- endif -%}
 
 {%- comment -%}
@@ -80,6 +105,26 @@
         {%- endif -%}
       {%- endfor -%}
       {%- unless premier -%}]{%- endunless %}
+    }
+  </script>
+  {%- comment -%}
+    Nom du site pour les moteurs : le meme que og:site_name, dans toutes les
+    langues, avec la recherche de la boutique.
+  {%- endcomment -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | append: '/' | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }}
+        },
+        "query-input": "required name=search_term_string"
+      }
     }
   </script>
 {%- endif -%}

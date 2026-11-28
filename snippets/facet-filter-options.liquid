@@ -28,6 +28,15 @@
       {% if filter_value.count == 0 and filter_value.active == false %}disabled{% endif %}
       data-filter-input
     >
+    {%- comment -%}
+      Filtre de couleur : la pastille de Shopify (couleur ou image) a cote du
+      nom, quand la valeur en a une.
+    {%- endcomment -%}
+    {%- if filter_value.swatch.image != blank -%}
+      {{ filter_value.swatch.image | image_url: width: 48 | image_tag: alt: '', class: 'collection-filters__swatch', width: 24, height: 24, widths: '24, 48', sizes: '24px', loading: 'lazy' }}
+    {%- elsif filter_value.swatch.color != blank -%}
+      <span class="collection-filters__swatch" aria-hidden="true" style="forced-color-adjust: none; background-color: {{ filter_value.swatch.color }};"></span>
+    {%- endif -%}
     <span>{{ filter_value.label }}</span>
     <span class="collection-filters__option-count">({{ filter_value.count }})</span>
   </label>

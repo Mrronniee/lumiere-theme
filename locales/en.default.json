@@ -23,6 +23,7 @@
       "suggestions_empty": "No suggestions for “{{ terms }}”",
       "products": "Products",
       "collections": "Collections",
+      "matching_collections": "Matching collections",
       "pages": "Pages",
       "articles": "Articles",
       "view_all": "View all results for “{{ terms }}”",
@@ -55,7 +56,15 @@
       "error_heading": "Please correct the following:",
       "required_note": "Required field",
       "email_format": "Enter an email address like name@example.com",
-      "password_format": "Use at least 5 characters"
+      "password_format": "Use at least 5 characters",
+      "show_password": "Show password",
+      "error_title": "Error: check the highlighted fields | {{ title }}",
+      "value_missing": "Fill in this field",
+      "type_mismatch": "Check the format of this field",
+      "too_short": {
+        "one": "Use at least {{ count }} character",
+        "other": "Use at least {{ count }} characters"
+      }
     },
     "refresh": "Refresh",
     "embed": {
@@ -92,7 +101,10 @@
     "list_view": "List view",
     "wishlist": "Wishlist",
     "add_to_wishlist": "Add to wishlist",
+    "add_to_wishlist_title": "Add {{ title }} to wishlist",
     "remove_from_wishlist": "Remove from wishlist",
+    "remove_from_wishlist_title": "Remove {{ title }} from wishlist",
+    "dismiss_message": "Close this message",
     "new_window": "(opens in a new tab)",
     "scrollable_table": "Table, scrolls horizontally",
     "previous": "Previous",
@@ -117,6 +129,15 @@
         "other": "{{ count }} products"
       },
       "apply_filters": "Apply filters",
+      "apply_filters_count": {
+        "one": "Show {{ count }} result",
+        "other": "Show {{ count }} results"
+      },
+      "active_filters_count": {
+        "one": "{{ count }} filter applied",
+        "other": "{{ count }} filters applied"
+      },
+      "load_more": "Load more products",
       "sort_apply": "Sort",
       "show_filters": "Show filters",
       "empty_title": "This collection is empty for now"
@@ -142,7 +163,8 @@
     "video_banner": {
       "play": "Play video",
       "pause": "Pause video",
-      "iframe_title": "Video player"
+      "iframe_title": "Video player",
+      "iframe_title_named": "Video: {{ title }}"
     },
     "logo_list": {
       "aria_label": "Our partner logos",
@@ -260,7 +282,7 @@
       "default_description": "Timeless pieces, made with care"
     },
     "newsletter": {
-      "default_pretitle": "Stay in the loop",
+      "default_pretitle": "Newsletter",
       "default_title": "Join our world",
       "default_description": "Sign up to get emails about new arrivals and offers",
       "default_placeholder": "Your email address",
@@ -268,7 +290,7 @@
       "default_disclaimer": "We use your email address only to send you our newsletter. You can unsubscribe at any time."
     },
     "related_products": {
-      "default_title": "You may also like",
+      "default_title": "You might also like",
       "load_error": "Recommendations could not be loaded. Check your connection, then reload the page."
     },
     "apps": {
@@ -303,6 +325,7 @@
       "checkout": "Check out",
       "remove": "Remove",
       "remove_title": "Remove {{ title }}",
+      "price_each": "{{ price }} each",
       "update": "Update",
       "upsell_title": "Complete your look",
       "free_shipping_progress_html": "Only <strong>{{ amount }}</strong> away from free shipping",
@@ -340,7 +363,12 @@
       "unavailable": "Unavailable",
       "on_sale": "On sale",
       "quick_add": "Quick add",
+      "quick_add_title": "Add {{ title }} to cart",
       "quick_view": "Quick view",
+      "quick_view_title": "Quick view: {{ title }}",
+      "show_media": "Show image {{ number }} of {{ total }}",
+      "view_in_space": "View at home",
+      "colors_available": "Colors: {{ colors }}",
       "description": "Description",
       "quantity": "Quantity",
       "view_details": "View full details",
@@ -384,6 +412,10 @@
         "increment": {
           "one": "Increments of {{ count }}",
           "other": "Increments of {{ count }}"
+        },
+        "in_cart": {
+          "one": "{{ count }} in cart",
+          "other": "{{ count }} in cart"
         }
       },
       "purchase_options": "Purchase options",

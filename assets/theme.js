@@ -120,6 +120,16 @@
      * @param {number} n - Le compte.
      * @returns {string} Le texte pluralise, « [count] » remplace par n.
      */
+    /**
+     * Chemin interne depuis la racine de la langue servie
+     * (window.Shopify.routes.root, qui finit par /) : un repli sans
+     * window.routes ne perd plus le prefixe /fr.
+     */
+    cheminRacine(chemin) {
+      const racine = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      return racine.replace(/\/?$/, '/') + chemin;
+    },
+
     pluralString(formes, n) {
       if (typeof formes === 'string') return formes.replace('[count]', n);
       const tpl = (formes && (formes[this.pluralForm(n)] || formes.other)) || '';
@@ -575,9 +585,23 @@
         // textContent pose APRES l'insertion du noeud : le lecteur d'ecran voit
         // une mutation de la region deja observee, donc une annonce reelle.
         region.appendChild(note);
+        if (type === 'error') {
+          // UNE ERREUR NE S'EFFACE PAS SEULE : elle reste jusqu'a ce que le
+          // visiteur la ferme (bouton nomme), le temps de la lire et d'agir.
+          const texte = document.createElement('span');
+          texte.textContent = message;
+          const fermer = document.createElement('button');
+          fermer.type = 'button';
+          fermer.className = 'theme-notification__close';
+          if (strings.dismissMessage) fermer.setAttribute('aria-label', strings.dismissMessage);
+          fermer.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          fermer.addEventListener('click', () => note.remove());
+          note.append(texte, fermer);
+          return;
+        }
         note.textContent = message;
-        // 6 s et non 2,6 : un message de stock ou d'erreur doit pouvoir etre
-        // lu en entier (le francais est plus long que l'anglais).
+        // 6 s et non 2,6 : un message de confirmation doit pouvoir etre lu en
+        // entier (le francais est plus long que l'anglais).
         setTimeout(() => {
           note.classList.add('is-leaving');
           setTimeout(() => note.remove(), 300);
@@ -858,6 +882,268 @@
   // ============================================
   // PANIER AJAX
   // ============================================
+  // ============================================
+  // RETOUR DU NAVIGATEUR ET CALQUES
+  // ============================================
+  /**
+   * Le bouton Retour ferme le calque ouvert (tiroir panier, apercu rapide,
+   * tiroir des filtres) au lieu de quitter la page : chaque ouverture pose
+   * une entree d'historique, Retour la retire et ferme le calque. Fermer par
+   * le bouton, Echap ou le voile retire l'entree a son tour. Rien dans
+   * l'editeur de theme, qui gere lui-meme son apercu.
+   */
+  const HistoryOverlay = {
+    stack: [],
+    actif() {
+      return !(window.Shopify && window.Shopify.designMode);
+    },
+    init() {
+      if (this.bound || !this.actif()) return;
+      this.bound = true;
+      window.addEventListener('popstate', () => {
+        if (this.ignorer > 0) {
+          this.ignorer -= 1;
+          return;
+        }
+        const haut = this.stack.pop();
+        if (!haut) return;
+        this.fermeture = true;
+        try {
+          haut.fermer();
+        } finally {
+          this.fermeture = false;
+        }
+      });
+    },
+    ouvert(nom, fermer) {
+      if (!this.actif()) return;
+      this.init();
+      if (this.stack.some((c) => c.nom === nom)) return;
+      this.stack.push({ nom, fermer });
+      window.history.pushState(Object.assign({}, window.history.state, { kioskCalque: nom }), '');
+    },
+    ferme(nom) {
+      if (!this.actif() || this.fermeture) return;
+      const rang = this.stack.findIndex((c) => c.nom === nom);
+      if (rang < 0) return;
+      this.stack.splice(rang, 1);
+      if (window.history.state && window.history.state.kioskCalque === nom) {
+        this.ignorer = (this.ignorer || 0) + 1;
+        window.history.back();
+      }
+    }
+  };
+
+  // ============================================
+  // EVENEMENTS ET ACTIONS STANDARD DE LA VITRINE
+  // ============================================
+  /**
+   * Evenements standard de Shopify (shopify:page:view, product:view,
+   * product:select, cart:view, cart:lines-update, cart:note-update,
+   * cart:error, collection:view, collection:update, search:update) : les
+   * classes viennent du module public de Shopify
+   * (cdn.shopify.com/storefront/standard-events.js, celui que charge
+   * standard-actions.js), importe a la demande. Les promesses passees aux
+   * evenements ne sont jamais rejetees : un echec part en userErrors (un rejet
+   * sans ecouteur serait une erreur de console). Sans le module (reseau,
+   * bloqueur), la boutique marche comme avant, sans evenements.
+   */
+  const StdEvents = {
+    URL: 'https://cdn.shopify.com/storefront/standard-events.js',
+
+    charger() {
+      if (!this.chargement) {
+        this.chargement = import(this.URL)
+          .then((m) => {
+            this.m = m;
+            if (window.customElements && !customElements.get('lumiere-view-event')) {
+              customElements.define('lumiere-view-event', m.createViewEventElement());
+            }
+            return m;
+          })
+          .catch(() => null);
+      }
+      return this.chargement;
+    },
+
+    async emettre(cible, fabrique) {
+      const m = await this.charger();
+      if (!m) return null;
+      let evenement = null;
+      try {
+        evenement = fabrique(m);
+      } catch (error) {
+        return null;
+      }
+      if (evenement) (cible && cible.isConnected ? cible : document).dispatchEvent(evenement);
+      return evenement;
+    },
+
+    panier(json) {
+      const m = this.m;
+      if (!m || !json || !json.token) return null;
+      try {
+        return m.CartLinesUpdateEvent.createCartFromAjaxResponse(json);
+      } catch (error) {
+        return null;
+      }
+    },
+
+    async panierActuel() {
+      try {
+        const reponse = await fetch(`${routes.cart_url || utils.cheminRacine('cart')}.js`, { headers: { Accept: 'application/json' } });
+        return reponse.ok ? await reponse.json() : null;
+      } catch (error) {
+        return null;
+      }
+    },
+
+    /** Promesse de resultat de panier, et sa fonction de reglement. */
+    promesse() {
+      let regler = () => {};
+      const promise = new Promise((resolve) => {
+        regler = resolve;
+      });
+      return {
+        promise,
+        regler: (json, message) => {
+          const cart = this.panier(json);
+          regler(message ? { cart, userErrors: [{ message }] } : { cart });
+        }
+      };
+    },
+
+    /** shopify:cart:lines-update ; rend la fonction qui regle sa promesse. */
+    lignes(cible, action, context, lines) {
+      const { promise, regler } = this.promesse();
+      this.emettre(cible, (m) => new m.CartLinesUpdateEvent({ action, context, lines, promise }));
+      return regler;
+    },
+
+    erreur(cible, message) {
+      if (!message) return;
+      this.emettre(cible, (m) => new m.CartErrorEvent({ error: String(message), code: 'INVALID' }));
+    },
+
+    /** Une fois par chargement : la page et, sur la page panier, le panier. */
+    init() {
+      if (this.pret) return;
+      this.pret = true;
+      this.charger();
+      this.emettre(document, (m) => new m.PageViewEvent({
+        page: { template: themeData.template || '', title: document.title, url: window.location.href }
+      }));
+      const json = document.querySelector('script[data-cart-json]');
+      if (json) {
+        let donnees = null;
+        try {
+          donnees = JSON.parse(json.textContent);
+        } catch (error) {
+          donnees = null;
+        }
+        this.emettre(json.closest('[data-cart-section]'), (m) => new m.CartViewEvent({
+          context: 'page',
+          cart: donnees && donnees.token ? m.CartViewEvent.createCartFromAjaxResponse(donnees) : null
+        }));
+      }
+      this.mises();
+      this.actions();
+      // Le script des actions de Shopify peut arriver apres le notre.
+      if (!this.actionsPretes) window.addEventListener('load', () => this.actions(), { once: true });
+    },
+
+    /**
+     * Filtres, tri et recherche rechargent la page (formulaires GET) : la
+     * page qui arrive emet shopify:collection:update ou shopify:search:update
+     * avec les filtres de son adresse et le nombre de resultats qu'elle
+     * affiche.
+     */
+    mises() {
+      // Rien n'est ecrit dans le stockage du navigateur : la page d'ou l'on
+      // vient (meme boutique) dit si cette page est une mise a jour. Meme
+      // adresse avec d'autres filtres ou un autre tri (la page seule ne
+      // compte pas) : collection:update ; arrivee sur la recherche avec une
+      // requete : search:update.
+      let precedente = null;
+      try {
+        precedente = document.referrer ? new URL(document.referrer) : null;
+      } catch (error) {
+        precedente = null;
+      }
+      if (!precedente || precedente.origin !== window.location.origin) return;
+      const sansPage = (u) => {
+        const p = new URLSearchParams(u.search);
+        p.delete('page');
+        p.sort();
+        return p.toString();
+      };
+      const ici = new URL(window.location.href);
+      const compteur = document.querySelector('[data-products-count]');
+      const nombre = compteur ? parseInt(compteur.dataset.productsCount, 10) || 0 : 0;
+      const collection = document.querySelector('[data-section-type="collection"][data-collection-handle]');
+      const formulaire = document.querySelector('[data-filter-form]');
+      if (collection) {
+        if (precedente.pathname !== ici.pathname || sansPage(precedente) === sansPage(ici)) return;
+        this.emettre(formulaire || collection, (m) => {
+          const filtres = m.CollectionUpdateEvent.parseProductFilters();
+          const tri = m.CollectionUpdateEvent.getSortKey();
+          return new m.CollectionUpdateEvent(Object.assign(
+            {
+              collection: { id: collection.dataset.collectionId || null, handle: collection.dataset.collectionHandle, productsCount: nombre },
+              promise: Promise.resolve({ productsCount: nombre })
+            },
+            filtres ? { productFilters: filtres } : {},
+            tri ? { sortKey: tri } : {}
+          ));
+        });
+        return;
+      }
+      if (themeData.template === 'search') {
+        const requete = ici.searchParams.get('q') || '';
+        if (!requete || (precedente.pathname === ici.pathname && sansPage(precedente) === sansPage(ici))) return;
+        this.emettre(formulaire || document, (m) => {
+          const filtres = m.SearchUpdateEvent.parseProductFilters();
+          const tri = m.SearchUpdateEvent.getSortKey();
+          return new m.SearchUpdateEvent({
+            search: Object.assign({ query: requete }, filtres ? { productFilters: filtres } : {}, tri ? { sortKey: tri } : {}),
+            promise: Promise.resolve({ totalCount: nombre })
+          });
+        });
+      }
+    },
+
+    /**
+     * Actions standard : Shopify.actions.updateCart met a jour le tiroir et
+     * la page panier du theme au lieu de recharger la page, et
+     * Shopify.actions.openCart ouvre le tiroir du theme.
+     */
+    actions() {
+      const actions = window.Shopify && window.Shopify.actions;
+      if (!actions) return;
+      this.actionsPretes = true;
+      if (actions.updateCart && typeof actions.updateCart.configure === 'function' && actions.updateCart.isDefault()) {
+        actions.updateCart.configure({
+          handler: async (defaut) => {
+            const resultat = await defaut();
+            await Cart.refresh();
+            return resultat;
+          }
+        });
+      }
+      if (actions.openCart && typeof actions.openCart.configure === 'function' && actions.openCart.isDefault()) {
+        actions.openCart.configure({
+          handler: async (defaut) => {
+            if (Cart.resolveDrawer()) {
+              Cart.open();
+              return;
+            }
+            await defaut();
+          }
+        });
+      }
+    }
+  };
+
   const Cart = {
     state: { isOpen: false, isUpdating: false },
     lastFocus: null,
@@ -971,15 +1257,27 @@
         // se perdait des qu'on ouvrait /cart.
         const note = e.target.closest('textarea[name="note"]');
         if (!note) return;
-        fetch(routes.cart_update_url || '/cart/update', {
+        // shopify:cart:note-update au debut de l'enregistrement, depuis le
+        // champ (tiroir ou page panier) ; la promesse rend le panier enregistre.
+        const { promise, regler } = StdEvents.promesse();
+        const texteNote = note.value;
+        StdEvents.emettre(note, (m) => new m.CartNoteUpdateEvent({
+          context: note.closest('[data-mini-cart]') ? 'dialog' : 'cart',
+          note: texteNote,
+          promise
+        }));
+        fetch(routes.cart_update_url || utils.cheminRacine('cart/update'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ note: note.value })
+          body: JSON.stringify({ note: texteNote })
         })
-          .then((reponse) => {
+          .then(async (reponse) => {
             if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+            regler(await reponse.json().catch(() => null));
           })
           .catch(() => {
+            regler(null, strings.cartError);
+            StdEvents.erreur(note, strings.cartError);
             // L'ECHEC SE DIT, il ne s'avale pas.
             // Le « .catch(() => {}) » d'avant se justifiait par « la note part
             // de toute facon avec le formulaire de la page panier » : vrai sur
@@ -1086,10 +1384,20 @@
       utils.lockScroll(true);
       utils.trapFocus(this.drawer, this.drawer.querySelector('[data-mini-cart-close]'));
       this.synchroniserDeclencheurs();
+      HistoryOverlay.ouvert('panier', () => this.close());
+      // shopify:cart:view, contexte dialog : une fois par ouverture.
+      const tiroir = this.drawer;
+      StdEvents.panierActuel()
+        .then((json) => StdEvents.emettre(tiroir, (m) => new m.CartViewEvent({
+          context: 'dialog',
+          cart: json && json.token ? m.CartViewEvent.createCartFromAjaxResponse(json) : null
+        })))
+        .catch(() => {});
     },
 
     close() {
       if (!this.drawer) return;
+      HistoryOverlay.ferme('panier');
       this.state.isOpen = false;
       this.drawer.classList.remove('is-open');
       this.drawer.setAttribute('aria-hidden', 'true');
@@ -1180,7 +1488,7 @@
         this.updateCounters({ item_count: this.countFromDrawer(sections['mini-cart']) }, false);
       } else {
         try {
-          const res = await fetch(`${routes.cart_url || '/cart'}.js`);
+          const res = await fetch(`${routes.cart_url || utils.cheminRacine('cart')}.js`);
           if (res.ok) {
             this.updateCounters(await res.json(), !sections);
             rafraichi = true;
@@ -1350,12 +1658,22 @@
       submitBtn?.classList.add('is-loading');
       submitBtn && (submitBtn.disabled = true);
 
+      // shopify:cart:lines-update (ajout), depuis l'element produit.
+      const donneesAjout = new FormData(form);
+      const regler = StdEvents.lignes(
+        form,
+        'add',
+        form.closest('[data-quick-view]') ? 'dialog' : 'product',
+        [{ merchandiseId: String(donneesAjout.get('id') || ''), quantity: parseInt(donneesAjout.get('quantity'), 10) || 1 }]
+      );
+      let regle = false;
+
       try {
         const formData = new FormData(form);
         const wanted = this.sectionsRequest();
         formData.append('sections', wanted.sections.join(','));
         formData.append('sections_url', wanted.sections_url);
-        const response = await fetch(routes.cart_add_url || '/cart/add', {
+        const response = await fetch(routes.cart_add_url || utils.cheminRacine('cart/add'), {
           method: 'POST',
           headers: { Accept: 'application/javascript' },
           body: formData
@@ -1363,11 +1681,18 @@
         const data = await utils.lireJsonPanier(response);
 
         if (!response.ok || !data) {
-          Notify.show(utils.messageErreurPanier(data, strings.cartAddError), 'error');
+          const message = utils.messageErreurPanier(data, strings.cartAddError);
+          if (!this.showFormError(form, data, message)) Notify.show(message, 'error');
+          StdEvents.erreur(form, message);
+          regler(null, message);
+          regle = true;
           return;
         }
 
+        this.clearFormError(form);
         await this.refresh({ sections: data.sections });
+        StdEvents.panierActuel().then((json) => regler(json)).catch(() => regler(null));
+        regle = true;
         // Ajout depuis l'apercu rapide : le panneau se ferme d'abord, et le
         // focus reviendra a la carte qui l'avait ouvert.
         let retour = trigger;
@@ -1380,27 +1705,121 @@
       } catch (error) {
         console.error('Could not add to cart:', error);
         Notify.show(strings.cartError, 'error');
+        StdEvents.erreur(form, strings.cartError);
       } finally {
         submitBtn?.classList.remove('is-loading');
         submitBtn && (submitBtn.disabled = false);
+        if (!regle) regler(null, strings.cartError);
+      }
+    },
+
+    /**
+     * Annonce un message dans la region d'alerte (tiroir ouvert, page panier,
+     * ou la region de la page), sans doublon visible.
+     */
+    announceError(message) {
+      const alerte = Notify.alertRegion();
+      if (!alerte) return;
+      alerte.textContent = '';
+      window.requestAnimationFrame(() => {
+        alerte.textContent = message;
+      });
+    },
+
+    /**
+     * Erreur d'une ligne du panier : ecrite dans la zone de la ligne
+     * ([data-line-error], liee au champ par aria-describedby), champ marque
+     * aria-invalid, focus rendu au champ de cette ligne. La ligne est retrouvee
+     * par son RANG dans le conteneur ou le visiteur a agi (tiroir ou page).
+     * Rend false si la ligne n'a pas de zone (repli : message global).
+     */
+    showLineError(line, message, itemEl) {
+      if (!line || !message) return false;
+      const dansTiroir = !!(itemEl && itemEl.closest('[data-mini-cart]'));
+      const conteneur = dansTiroir
+        ? document.querySelector('[data-mini-cart]')
+        : document.querySelector('[data-cart-section]') || document.querySelector('[data-mini-cart]');
+      const rang = parseInt(line, 10);
+      const ligne = conteneur && conteneur.querySelector(`[data-cart-item][data-line="${rang}"]`);
+      const zone = ligne && ligne.querySelector('[data-line-error]');
+      if (!zone) return false;
+      zone.textContent = message;
+      zone.hidden = false;
+      const champ = ligne.querySelector('[data-qty-input]');
+      if (champ) {
+        champ.setAttribute('aria-invalid', 'true');
+        if (!champ.disabled) champ.focus();
+      }
+      this.announceError(message);
+      return true;
+    },
+
+    /**
+     * Erreur de l'ajout depuis un formulaire produit : sous le champ du
+     * destinataire quand Shopify refuse son adresse (carte cadeau), sinon dans
+     * la zone du formulaire, liee au champ de quantite, qui recoit le focus.
+     */
+    showFormError(form, data, message) {
+      if (!form || !message) return false;
+      const erreurs = data && data.errors && typeof data.errors === 'object' ? Object.keys(data.errors) : [];
+      const destinataire = form.querySelector('[name="properties[Recipient email]"]');
+      const zoneDestinataire = form.querySelector('[data-recipient-error]');
+      if (destinataire && !destinataire.disabled && zoneDestinataire &&
+          (erreurs.some((cle) => /email/i.test(cle)) || /e-?mail/i.test(message))) {
+        zoneDestinataire.textContent = message;
+        zoneDestinataire.hidden = false;
+        destinataire.setAttribute('aria-invalid', 'true');
+        destinataire.focus();
+        this.announceError(message);
+        return true;
+      }
+      const zone = form.querySelector('[data-form-error]');
+      if (!zone) return false;
+      zone.textContent = message;
+      zone.hidden = false;
+      if (form.id) {
+        document.querySelectorAll(`[data-quantity-input][form="${form.id}"]`).forEach((champ) => champ.setAttribute('aria-invalid', 'true'));
+      }
+      zone.focus();
+      this.announceError(message);
+      return true;
+    },
+
+    clearFormError(form) {
+      if (!form) return;
+      form.querySelectorAll('[data-form-error], [data-recipient-error]').forEach((zone) => {
+        zone.hidden = true;
+        zone.textContent = '';
+      });
+      form.querySelectorAll('[aria-invalid="true"]').forEach((champ) => champ.removeAttribute('aria-invalid'));
+      if (form.id) {
+        document.querySelectorAll(`[data-quantity-input][form="${form.id}"]`).forEach((champ) => champ.removeAttribute('aria-invalid'));
       }
     },
 
     async addByVariantId(variantId, btn) {
       if (!variantId) return;
       btn?.classList.add('is-loading');
+      const regler = StdEvents.lignes(btn || document, 'add', 'product', [{ merchandiseId: String(variantId), quantity: 1 }]);
+      let regle = false;
       try {
-        const response = await fetch(routes.cart_add_url || '/cart/add', {
+        const response = await fetch(routes.cart_add_url || utils.cheminRacine('cart/add'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(Object.assign({ items: [{ id: Number(variantId), quantity: 1 }] }, this.sectionsRequest()))
         });
         const data = await utils.lireJsonPanier(response);
         if (!response.ok || !data) {
-          Notify.show(utils.messageErreurPanier(data, strings.cartAddError), 'error');
+          const message = utils.messageErreurPanier(data, strings.cartAddError);
+          Notify.show(message, 'error');
+          StdEvents.erreur(btn, message);
+          regler(null, message);
+          regle = true;
           return;
         }
         await this.refresh({ sections: data.sections });
+        StdEvents.panierActuel().then((json) => regler(json)).catch(() => regler(null));
+        regle = true;
         // Le tiroir s'ouvre comme pour un ajout depuis la fiche produit : sans
         // cela, l'ajout rapide d'une carte remplissait le panier sans rien
         // montrer (le tiroir restait hors ecran, le focus sur le bouton).
@@ -1409,8 +1828,10 @@
       } catch (error) {
         console.error('Ajout upsell impossible:', error);
         Notify.show(strings.cartError, 'error');
+        StdEvents.erreur(btn, strings.cartError);
       } finally {
         btn?.classList.remove('is-loading');
+        if (!regle) regler(null, strings.cartError);
       }
     },
 
@@ -1428,9 +1849,17 @@
       }
 
       this.state.isUpdating = true;
+      // shopify:cart:lines-update (changement ou suppression), depuis la ligne.
+      const regler = StdEvents.lignes(
+        itemEl,
+        quantity === 0 ? 'remove' : 'update',
+        itemEl && itemEl.closest('[data-mini-cart]') ? 'dialog' : 'cart',
+        [{ id: String(key || line), quantity: quantity }]
+      );
+      let regle = false;
       try {
         const body = key ? { id: key, quantity: quantity } : { line: parseInt(line, 10), quantity: quantity };
-        const response = await fetch(routes.cart_change_url || '/cart/change', {
+        const response = await fetch(routes.cart_change_url || utils.cheminRacine('cart/change'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(Object.assign(body, this.sectionsRequest()))
@@ -1461,14 +1890,20 @@
             ? document.querySelector(`[data-cart-item][data-line="${parseInt(line, 10)}"] [data-qty-input]`)
             : null;
           const garde = champ ? parseInt(champ.value, 10) : NaN;
-          if (response.status === 422 && quantity > 0 && garde > 0 && garde < quantity && strings.cartQuantityLimited) {
-            Notify.show(utils.pluralString(strings.cartQuantityLimited, garde).replace('[quantity]', String(garde)), 'error');
-          } else {
-            Notify.show(utils.messageErreurPanier(data), 'error');
-          }
+          const message = response.status === 422 && quantity > 0 && garde > 0 && garde < quantity && strings.cartQuantityLimited
+            ? utils.pluralString(strings.cartQuantityLimited, garde).replace('[quantity]', String(garde))
+            : utils.messageErreurPanier(data);
+          // L'erreur va dans la ligne, sous son champ, et le focus reste sur le
+          // champ de la ligne ; le message global ne sert qu'en repli.
+          if (!this.showLineError(line, message, itemEl)) Notify.show(message, 'error');
+          StdEvents.erreur(itemEl, message);
+          regler(null, message);
+          regle = true;
           return;
         }
         await this.refresh({ sections: data.sections, cart: data });
+        regler(data);
+        regle = true;
         // QUANTITE PLAFONNEE PAR LE STOCK, SANS ERREUR. Quand la variante suit
         // son stock, Shopify peut repondre 200 en ramenant la ligne au stock
         // disponible (5 demandes, 3 au panier) : le champ se remettait a 3 sans
@@ -1476,11 +1911,13 @@
         const lignes = Array.isArray(data.items) ? data.items : [];
         const ligne = (line && lignes[parseInt(line, 10) - 1]) || (key ? lignes.find((item) => item.key === key) : null);
         if (quantity > 0 && ligne && ligne.quantity < quantity && strings.cartQuantityLimited) {
-          Notify.show(utils.pluralString(strings.cartQuantityLimited, ligne.quantity).replace('[quantity]', String(ligne.quantity)), 'error');
+          const message = utils.pluralString(strings.cartQuantityLimited, ligne.quantity).replace('[quantity]', String(ligne.quantity));
+          if (!this.showLineError(line, message, itemEl)) Notify.show(message, 'error');
         }
       } catch (error) {
         console.error('Could not update the cart:', error);
         Notify.show(strings.cartError, 'error');
+        StdEvents.erreur(itemEl, strings.cartError);
         // RETOUR EN ARRIERE DE L'AFFICHAGE OPTIMISTE.
         // La branche « !response.ok » ci-dessus re-rend bien le panier ; ce
         // catch-ci, lui, ne le faisait pas. Mesure 1.7.2, requetes du panier
@@ -1496,6 +1933,7 @@
         // (champ a 3, panier a 2). On lit maintenant ce que refresh() repond.
         if (!(await this.refresh())) this.revertQuantity(itemEl);
       } finally {
+        if (!regle) regler(null, strings.cartError);
         this.state.isUpdating = false;
         const suivante = this.pendingUpdate;
         this.pendingUpdate = null;
@@ -1548,6 +1986,19 @@
       });
 
       this.modal.addEventListener('click', (e) => {
+        // Vignettes de l'apercu : la grande image prend celle choisie.
+        const vignette = e.target.closest('[data-qv-thumb]');
+        if (vignette) {
+          const galerie = vignette.closest('.quick-view__gallery');
+          const image = galerie && galerie.querySelector('.quick-view__image');
+          if (image) {
+            if (vignette.dataset.srcset) image.srcset = vignette.dataset.srcset;
+            image.src = vignette.dataset.src;
+            image.alt = vignette.dataset.alt || '';
+          }
+          galerie?.querySelectorAll('[data-qv-thumb]').forEach((b) => b.setAttribute('aria-pressed', b === vignette ? 'true' : 'false'));
+          return;
+        }
         const qtyBtn = e.target.closest('[data-product-qty]');
         if (!qtyBtn) return;
         const input = qtyBtn.closest('.product-quantity')?.querySelector('[data-quantity-input]');
@@ -1582,6 +2033,10 @@
         this.modal.setAttribute('aria-hidden', 'false');
         utils.lockScroll(true);
         utils.trapFocus(this.modal, this.modal.querySelector('button[data-quick-view-close]'));
+        HistoryOverlay.ouvert('apercu', () => this.close());
+        // shopify:product:view, contexte dialog : une fois par ouverture.
+        const vue = body.querySelector('lumiere-view-event');
+        if (vue) StdEvents.charger().then((m) => { if (m && typeof vue.dispatchViewEvent === 'function') vue.dispatchViewEvent(); }).catch(() => {});
       } catch (error) {
         console.error('Quick view unavailable:', error);
         // Repli : on laisse le client aller sur la fiche produit.
@@ -1602,6 +2057,7 @@
 
     close() {
       if (!this.modal) return;
+      HistoryOverlay.ferme('apercu');
       this.modal.classList.remove('is-active');
       this.modal.setAttribute('aria-hidden', 'true');
       utils.lockScroll(false);
@@ -2049,6 +2505,16 @@
       });
     },
 
+    /** Options choisies, au format { name, value } des evenements standard. */
+    selectedOptions(root) {
+      const choix = [];
+      root.querySelectorAll('[data-option-value][data-option-name]').forEach((el) => {
+        if (el.tagName === 'SELECT') choix.push({ name: el.dataset.optionName, value: el.value });
+        else if (el.checked) choix.push({ name: el.dataset.optionName, value: el.value });
+      });
+      return choix;
+    },
+
     selectedValueIds(root) {
       const ids = [];
       root.querySelectorAll('[data-option-value]').forEach((el) => {
@@ -2073,26 +2539,77 @@
       url.searchParams.set('option_values', this.selectedValueIds(root).join(','));
       url.searchParams.set('section_id', sectionId);
 
+      // shopify:product:select, depuis l'element produit, a chaque changement
+      // d'option ; la promesse rend la variante trouvee (ou null) et n'est
+      // jamais rejetee (un rejet sans ecouteur serait une erreur de console).
+      const options = this.selectedOptions(root);
+      let reglerChoix = () => {};
+      const promesseChoix = new Promise((resolve) => {
+        reglerChoix = resolve;
+      });
+      if (root.dataset.productId && options.length) {
+        StdEvents.emettre(root, (m) => new m.ProductSelectEvent({
+          product: { id: root.dataset.productId, title: root.dataset.productTitle || '', handle: root.dataset.productHandle || '' },
+          selectedOptions: options,
+          promise: promesseChoix
+        }));
+      }
+
       let doc;
       try {
         const response = await fetch(url.toString(), { signal: this.controller.signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       } catch (error) {
+        reglerChoix({ variant: null });
         if (error.name === 'AbortError') return;
         Notify.show(strings.variantError, 'error');
         return;
       }
 
       const fresh = doc.querySelector('[data-product-root]');
-      if (!fresh) return;
+      if (!fresh) {
+        reglerChoix({ variant: null });
+        return;
+      }
+      const varianteServie = fresh.querySelector('[data-product-variant-id]');
+      if (varianteServie && varianteServie.value) {
+        reglerChoix({
+          variant: {
+            id: varianteServie.value,
+            title: varianteServie.dataset.variantTitle || '',
+            availableForSale: varianteServie.dataset.variantAvailable === 'true',
+            price: { amount: String(varianteServie.dataset.variantPrice || '0'), currencyCode: themeData.currency || '' },
+            selectedOptions: this.selectedOptions(fresh)
+          }
+        });
+      } else {
+        reglerChoix({ variant: null });
+      }
       const focusId = input.id;
+      const boutonAvant = root.querySelector('[data-variant-swap="add-button"]')?.textContent.trim() || '';
 
       fresh.querySelectorAll('[data-variant-swap]').forEach((el) => {
         const key = el.dataset.variantSwap;
         const current = root.querySelector(`[data-variant-swap="${key}"]`);
-        if (current) current.replaceWith(el);
+        if (!current) return;
+        // Une region live REMPLACEE n'est pas annoncee (le lecteur d'ecran
+        // observe l'ancien noeud) : le prix garde son element, seul son
+        // contenu change, et le nouveau prix est lu.
+        if (current.hasAttribute('aria-live')) current.innerHTML = el.innerHTML;
+        else current.replaceWith(el);
       });
+
+      // Disponibilite : le nouvel etat du bouton (epuise, ajouter) est
+      // annonce quand il change, sans deplacer le focus.
+      const boutonApres = root.querySelector('[data-variant-swap="add-button"]')?.textContent.trim() || '';
+      const statut = root.querySelector('[data-variant-status]');
+      if (statut && boutonApres && boutonApres !== boutonAvant) {
+        statut.textContent = '';
+        window.requestAnimationFrame(() => {
+          statut.textContent = boutonApres;
+        });
+      }
 
       // Champ cache de la variante : la valeur change, l'element reste (la
       // banniere de paiement en plusieurs fois ecoute son evenement change).
@@ -2100,7 +2617,18 @@
       const idInput = root.querySelector('[data-product-variant-id]');
       if (freshId && idInput && idInput.value !== freshId.value) {
         idInput.value = freshId.value;
+        idInput.dataset.featuredMediaId = freshId.dataset.featuredMediaId || '';
         idInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      // Image de la variante : la galerie de la fiche montre le media que le
+      // marchand a associe a la variante choisie.
+      const mediaId = freshId && freshId.dataset.featuredMediaId;
+      const fiche = root.closest('[data-section-type="product"]');
+      if (mediaId && fiche && ProductVariants.section === fiche) {
+        const slides = Array.from(fiche.querySelectorAll('.product-gallery__slide'));
+        const rang = slides.findIndex((slide) => slide.dataset.mediaId === mediaId);
+        if (rang >= 0 && !slides[rang].classList.contains('is-active')) ProductVariants.goToSlide(rang);
       }
 
       // Regles de quantite de la nouvelle variante.
@@ -2278,6 +2806,9 @@
       // se posent a ce moment-la.
       document.addEventListener('visitorConsentCollected', (e) => {
         if (e.detail && e.detail.marketingAllowed) this.loadAuto();
+        // Retrait du consentement : les lecteurs poses automatiquement sont
+        // retires (l'apercu revient), plus aucune requete vers le tiers.
+        else if (e.detail && e.detail.marketingAllowed === false) this.unloadAuto();
       });
       if (this.marketingAllowed()) this.loadAuto();
     },
@@ -2297,8 +2828,20 @@
       document.querySelectorAll('[data-third-party-embed][data-embed-auto]').forEach((box) => this.load(box, false));
     },
 
+    unloadAuto() {
+      document.querySelectorAll('[data-third-party-embed][data-embed-auto][data-embed-loaded="true"]').forEach((box) => {
+        const apercu = this.apercus && this.apercus.get(box);
+        if (!apercu) return;
+        box.replaceChildren(...apercu);
+        box.dataset.embedLoaded = 'false';
+      });
+    },
+
     load(box, focus) {
       if (box.dataset.embedLoaded === 'true') return;
+      // L'apercu est garde pour revenir si le consentement est retire.
+      if (!this.apercus) this.apercus = new WeakMap();
+      this.apercus.set(box, Array.from(box.childNodes));
       box.dataset.embedLoaded = 'true';
       const iframe = document.createElement('iframe');
       iframe.className = 'embed-tiers__frame';
@@ -2325,6 +2868,14 @@
       document.addEventListener('click', (e) => {
         if (e.target.closest('.product-gallery__zoom')) {
           const active = document.querySelector('.product-gallery__slide.is-active img');
+          if (active && !this.image) {
+            this.image = document.createElement('img');
+            this.image.className = 'product-zoom__image';
+            this.image.id = 'ProductZoomImage';
+            this.image.width = 1200;
+            this.image.height = 1600;
+            this.modal.appendChild(this.image);
+          }
           if (active && this.image) {
             // srcset et sizes avec la source : le navigateur choisit la
             // largeur utile a l'ecran au lieu de la seule URL de 2000 px.
@@ -2387,9 +2938,14 @@
       // permanence : le masquer aux lecteurs d'ecran rendait les filtres
       // inaccessibles (axe : aria-hidden-focus). En dessous c'est un tiroir,
       // masque tant qu'il est ferme.
+      // Ecouteurs poses hors de la section (document, requete media) : ceux
+      // d'un rendu precedent (editeur) sont retires par leur signal, jamais
+      // empiles d'un rechargement a l'autre.
+      this.escapeController?.abort();
+      this.escapeController = new AbortController();
       this.drawerQuery = window.matchMedia('(max-width: 989px)');
       this.syncFiltersHidden();
-      this.drawerQuery.addEventListener('change', () => this.syncFiltersHidden());
+      this.drawerQuery.addEventListener('change', () => this.syncFiltersHidden(), { signal: this.escapeController.signal });
 
       section.addEventListener('click', (e) => {
         if (e.target.closest('[data-filter-toggle]')) return this.openFilters();
@@ -2421,12 +2977,17 @@
       });
 
       // Filtres et tri s'appliquent par leur bouton d'envoi (WCAG 3.2.2) :
-      // changer une case ou la liste de tri ne recharge plus la page.
+      // changer une case ou la liste de tri ne recharge plus la page. Le
+      // bouton dit a l'avance combien de produits il affichera : le nombre
+      // est redemande a Shopify (rendu de section) a chaque changement.
+      this.form = section.querySelector('[data-filter-form]');
+      this.applyBtn = section.querySelector('[data-filter-apply]');
+      if (this.form && this.applyBtn) {
+        this.form.addEventListener('change', utils.debounce(() => this.updateApplyCount(), 300));
+      }
 
       // Un seul ecouteur Echap par panneau : celui d'un rendu precedent de la
-      // section (editeur) est retire par son signal.
-      this.escapeController?.abort();
-      this.escapeController = new AbortController();
+      // section (editeur) est retire par son signal (pose plus haut).
       document.addEventListener(
         'keydown',
         (e) => {
@@ -2441,6 +3002,31 @@
       );
     },
 
+    async updateApplyCount() {
+      const sectionId = this.section && this.section.dataset.sectionId;
+      if (!sectionId || !this.form || !this.applyBtn || !strings.applyFiltersCount) return;
+      const url = new URL(window.location.pathname, window.location.origin);
+      new FormData(this.form).forEach((valeur, nom) => {
+        if (valeur !== '') url.searchParams.append(nom, valeur);
+      });
+      url.searchParams.set('section_id', sectionId);
+      this.countController?.abort();
+      this.countController = new AbortController();
+      try {
+        const response = await fetch(url.toString(), { signal: this.countController.signal });
+        if (!response.ok) return;
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const compteur = doc.querySelector('[data-products-count]');
+        if (!compteur) return;
+        const n = parseInt(compteur.dataset.productsCount, 10);
+        if (Number.isNaN(n)) return;
+        this.applyBtn.textContent = utils.pluralString(strings.applyFiltersCount, n);
+      } catch (error) {
+        // Requete annulee ou reseau coupe : le bouton garde son texte, le
+        // formulaire part quand meme a l'envoi.
+      }
+    },
+
     openFilters() {
       this.lastFocus = document.activeElement;
       // L'etat du declencheur suit l'etat du panneau : il restait
@@ -2452,6 +3038,8 @@
       utils.setDialog(this.filters, true);
       utils.lockScroll(true);
       if (this.filters) utils.trapFocus(this.filters, this.filters.querySelector('[data-filter-close]'));
+      // Tiroir (sous 990 px) : Retour le ferme.
+      if (this.drawerQuery && this.drawerQuery.matches) HistoryOverlay.ouvert('filtres', () => this.closeFilters());
     },
 
     syncFiltersHidden() {
@@ -2462,6 +3050,7 @@
     },
 
     closeFilters() {
+      HistoryOverlay.ferme('filtres');
       document.querySelector('[data-filter-toggle]')?.setAttribute('aria-expanded', 'false');
       this.filters?.classList.remove('is-open');
       this.syncFiltersHidden();
@@ -2532,6 +3121,8 @@
     },
 
     onInput() {
+      // Le visiteur tape : la recopie d'une suggestion n'est plus a defaire.
+      this.typed = null;
       clearTimeout(this.timer);
       // L'option active correspondait a l'ancien texte : Entree doit maintenant
       // lancer la recherche du nouveau, pas ouvrir un resultat perime.
@@ -2648,6 +3239,7 @@
         this.empty.hidden = count > 0;
       }
 
+      this.typed = null;
       this.setActive(-1);
       // Superposition fermee entre-temps : on garde les resultats sans les ouvrir.
       if (document.activeElement !== this.input) return;
@@ -2707,10 +3299,20 @@
       });
       if (this.activeIndex < 0) {
         this.input?.removeAttribute('aria-activedescendant');
+        // Retour a la saisie : le champ reprend le texte tape.
+        if (this.input && this.typed != null) this.input.value = this.typed;
+        this.typed = null;
         return;
       }
       const current = options[this.activeIndex];
       this.input.setAttribute('aria-activedescendant', current.id);
+      // La suggestion active est recopiee dans le champ (le texte tape est
+      // garde pour y revenir).
+      const titre = current.querySelector('.predictive-search__title');
+      if (titre && this.input) {
+        if (this.typed == null) this.typed = this.input.value;
+        this.input.value = titre.textContent.trim();
+      }
       current.scrollIntoView({ block: 'nearest' });
     },
 
@@ -2723,7 +3325,8 @@
       // champ : Echap, en fermant la superposition, vide le champ de recherche
       // (comportement du navigateur, sans evenement input) et laisse l'ancienne
       // liste en place.
-      const current = options.length > 0 && this.input.value.trim() === this.lastTerms;
+      const saisie = this.typed != null ? this.typed : this.input.value;
+      const current = options.length > 0 && saisie.trim() === this.lastTerms;
       switch (e.key) {
         case 'ArrowDown':
           if (!current) return;
@@ -3050,6 +3653,11 @@
      */
     openMenu() {
       if (!this.menu) return;
+      // Premiere ouverture : la liste du tiroir est construite depuis son
+      // <template> (sections/header.liquid).
+      const liste = this.menu.querySelector('[data-mobile-menu-list]');
+      const modele = this.menu.querySelector('template[data-mobile-menu-template]');
+      if (liste && modele && !liste.children.length) liste.appendChild(modele.content.cloneNode(true));
       this.lastFocus = document.activeElement;
       this.menu.classList.add('is-open');
       this.menu.setAttribute('aria-hidden', 'false');
@@ -3133,6 +3741,8 @@
   // ============================================
   const Animations = {
     init() {
+      // Marque le demarrage : le repli du layout (4 s) ne reveille plus rien.
+      document.documentElement.classList.add('animations-ready');
       const elements = document.querySelectorAll('[data-animate]:not(.is-visible)');
       if (!elements.length) return;
 
@@ -3280,6 +3890,172 @@
    * On le repose donc en JavaScript, sur le premier message rendu par la page
    * (erreur d'abord, succes ensuite), sans defiler brutalement.
    */
+  // ============================================
+  // MESSAGES DE VALIDATION DANS LA LANGUE DE LA PAGE
+  // ============================================
+  /**
+   * Les bulles natives de validation (champ requis, adresse mal formee,
+   * longueur minimale) parlent la langue du NAVIGATEUR, pas celle de la page :
+   * un navigateur en anglais sur /fr affichait « Please fill out this field ».
+   * Chaque champ invalide recoit ici le message traduit du theme
+   * (setCustomValidity), efface des que le visiteur corrige.
+   */
+  // ============================================
+  // AFFICHER LE MOT DE PASSE
+  // ============================================
+  /**
+   * Le bouton sous chaque champ de mot de passe (snippets/password-toggle)
+   * bascule le champ en texte clair ; aria-pressed dit l'etat. La page mot de
+   * passe de la boutique, sans assets/theme.js, a le meme code en ligne
+   * (layout/password.liquid).
+   */
+  // ============================================
+  // REALITE AUGMENTEE DES MODELES 3D
+  // ============================================
+  /**
+   * Charge la fonction shopify-xr de Shopify quand la fiche a un modele 3D :
+   * le bouton « Voir chez soi » ouvre le modele dans la piece du visiteur
+   * (Quick Look sur iOS, Scene Viewer sur Android).
+   */
+  const ProductXR = {
+    init() {
+      const donnees = document.querySelector('script[data-product-models]');
+      if (!donnees || this.charge || !window.Shopify || typeof window.Shopify.loadFeatures !== 'function') return;
+      this.charge = true;
+      window.Shopify.loadFeatures([
+        {
+          name: 'shopify-xr',
+          version: '1.0',
+          onLoad: (erreur) => {
+            if (erreur || !window.ShopifyXR) return;
+            try {
+              window.ShopifyXR.addModels(JSON.parse(donnees.textContent));
+              window.ShopifyXR.setupXRElements();
+            } catch (error) {
+              /* modele illisible : le bouton reste masque */
+            }
+          }
+        }
+      ]);
+    }
+  };
+
+  // ============================================
+  // AFFICHER PLUS DE PRODUITS
+  // ============================================
+  /**
+   * Remplace la pagination numerotee par « Afficher plus » : la page suivante
+   * est demandee a l'API de rendu de section, ses cartes sont ajoutees a la
+   * grille, et l'adresse avance (pushState) pour que Retour depuis une fiche
+   * ramene a la liste deja chargee jusque-la.
+   */
+  const LoadMore = {
+    init(scope) {
+      const bloc = (scope || document).querySelector('[data-load-more]');
+      if (!bloc || bloc.dataset.lieChargement === 'true') return;
+      bloc.dataset.lieChargement = 'true';
+      const section = bloc.closest('[data-section-type="collection"]');
+      if (!section) return;
+      bloc.hidden = false;
+      section.classList.add('collection-grid--charge-plus');
+      bloc.addEventListener('click', async (e) => {
+        const bouton = e.target.closest('[data-load-more-btn]');
+        if (!bouton) return;
+        e.preventDefault();
+        if (bouton.getAttribute('aria-disabled') === 'true') return;
+        const suivante = bouton.dataset.nextUrl;
+        if (!suivante) return;
+        bouton.setAttribute('aria-disabled', 'true');
+        bouton.classList.add('is-loading');
+        try {
+          const url = new URL(suivante, window.location.origin);
+          url.searchParams.set('section_id', section.dataset.sectionId);
+          const reponse = await fetch(url.toString());
+          if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+          const doc = new DOMParser().parseFromString(await reponse.text(), 'text/html');
+          const grille = section.querySelector('[data-products-grid]');
+          const nouvelles = doc.querySelector('[data-products-grid]');
+          if (!grille || !nouvelles) throw new Error('grille');
+          const premiere = nouvelles.firstElementChild;
+          grille.append(...Array.from(nouvelles.children));
+          window.history.pushState({}, '', suivante);
+          // Le focus va a la premiere carte ajoutee (son lien), pour
+          // continuer la lecture la ou la liste s'est allongee.
+          premiere?.querySelector('a[href]:not([tabindex="-1"])')?.focus();
+          Animations.init();
+          const prochaine = doc.querySelector('[data-load-more-btn]');
+          if (prochaine && prochaine.dataset.nextUrl) {
+            bouton.dataset.nextUrl = prochaine.dataset.nextUrl;
+            bouton.href = prochaine.dataset.nextUrl;
+            bouton.removeAttribute('aria-disabled');
+          } else {
+            bloc.remove();
+          }
+        } catch (error) {
+          // Echec : la pagination numerotee revient, le lien de page marche.
+          section.classList.remove('collection-grid--charge-plus');
+          bloc.remove();
+        } finally {
+          bouton.classList.remove('is-loading');
+        }
+      });
+    }
+  };
+
+  const PasswordToggle = {
+    init() {
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener('click', (e) => {
+        const bouton = e.target.closest('[data-password-toggle]');
+        if (!bouton) return;
+        const champ = document.getElementById(bouton.getAttribute('aria-controls'));
+        if (!champ) return;
+        const montre = champ.type === 'password';
+        champ.type = montre ? 'text' : 'password';
+        bouton.setAttribute('aria-pressed', montre ? 'true' : 'false');
+      });
+    }
+  };
+
+  const FieldValidity = {
+    init() {
+      if (this.bound) return;
+      this.bound = true;
+      document.addEventListener(
+        'invalid',
+        (e) => {
+          const champ = e.target;
+          if (!champ || typeof champ.setCustomValidity !== 'function') return;
+          const v = champ.validity;
+          let message = '';
+          if (v.valueMissing) message = strings.valueMissing;
+          else if (v.typeMismatch) message = champ.type === 'email' ? strings.emailFormat : strings.typeMismatch;
+          else if (v.tooShort && strings.tooShort) {
+            message = utils.pluralString(strings.tooShort, champ.minLength).replace('[count]', String(champ.minLength));
+          } else if (v.patternMismatch) message = strings.typeMismatch;
+          if (message) champ.setCustomValidity(message);
+        },
+        true
+      );
+      const effacer = (e) => {
+        const champ = e.target;
+        if (champ && typeof champ.setCustomValidity === 'function') champ.setCustomValidity('');
+        // Destinataire de carte cadeau corrige : son erreur serveur s'efface.
+        if (champ && champ.matches && champ.matches('[name="properties[Recipient email]"]') && champ.hasAttribute('aria-invalid')) {
+          champ.removeAttribute('aria-invalid');
+          const zone = champ.form && champ.form.querySelector('[data-recipient-error]');
+          if (zone) {
+            zone.hidden = true;
+            zone.textContent = '';
+          }
+        }
+      };
+      document.addEventListener('input', effacer, true);
+      document.addEventListener('change', effacer, true);
+    }
+  };
+
   const FormFeedback = {
     init() {
       if (this.done) return;
@@ -3289,11 +4065,17 @@
       // element masque ne fait rien, donc le focus restait sur <body>.
       const visible = (el) => !!(el && (el.offsetParent !== null || el.getClientRects().length));
       const candidats = Array.from(
-        document.querySelectorAll('[role="alert"][tabindex="-1"], [role="status"][tabindex="-1"]')
+        document.querySelectorAll('[data-focus-on-load][tabindex="-1"], [role="alert"][tabindex="-1"], [role="status"][tabindex="-1"]')
       );
       const cible =
         candidats.find((el) => el.hasAttribute('data-focus-on-load') && visible(el)) || candidats.find(visible);
       if (!cible) return;
+
+      // Envoi refuse par le serveur : le titre de l'onglet commence par
+      // « Error: » / « Erreur : », le premier echo d'un lecteur d'ecran.
+      if (cible.classList.contains('form__error') && strings.errorTitle && !document.title.startsWith(strings.errorTitle.replace('[title]', ''))) {
+        document.title = strings.errorTitle.replace('[title]', document.title);
+      }
 
       // Le focus est repose PLUSIEURS FOIS, et la fenetre de 1.6.1 (rAF, load,
       // puis 120 ms) etait TROP COURTE : deux audits de la 1.6.1 ont mesure
@@ -3422,6 +4204,11 @@
     Pickup.init();
     Animations.init();
     HeroVideo.init();
+    FieldValidity.init();
+    PasswordToggle.init();
+    ProductXR.init();
+    LoadMore.init(scope);
+    StdEvents.init();
     FormFeedback.init();
     RichText.init(scope);
     ScrollFocus.init();

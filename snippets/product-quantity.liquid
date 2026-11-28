@@ -24,6 +24,15 @@
   assign q_step = regle.increment | default: 1
   assign q_max = regle.max
   assign rules_id = 'QuantityRules-' | append: section_id
+  comment
+    Quantite deja au panier pour cette variante : dite au visiteur, et retiree
+    du maximum (on ne propose pas plus que max moins ce qui est deja pris).
+  endcomment
+  assign deja_au_panier = cart | item_count_for_variant: variant.id
+  assign q_max_ajout = q_max
+  if q_max != null and deja_au_panier > 0
+    assign q_max_ajout = q_max | minus: deja_au_panier | at_least: 0
+  endif
 -%}
 <div class="product-quantity-wrap" {{ bloc_attrs }}>
   <div class="product-quantity">
@@ -37,10 +46,10 @@
       value="{{ variant.quantity_rule.min | default: 1 }}"
       min="{{ variant.quantity_rule.min | default: 1 }}"
       step="{{ variant.quantity_rule.increment | default: 1 }}"
-      {% if variant.quantity_rule.max != null %}max="{{ variant.quantity_rule.max }}"{% endif %}
+      {% if variant.quantity_rule.max != null %}max="{{ variant.quantity_rule.max | minus: deja_au_panier | at_least: 0 }}"{% endif %}
       class="product-quantity__input"
       data-quantity-input
-      aria-describedby="{{ rules_id }}"
+      aria-describedby="{{ rules_id }} ProductFormError-{{ section_id }}"
     >
     <button type="button" class="product-quantity__btn product-quantity__btn--plus" data-product-qty="1" aria-label="{{ 'accessibility.increase_quantity' | t: title: product.title }}">+</button>
   </div>
@@ -49,7 +58,7 @@
     dites en clair et liees au champ. Le paragraphe existe toujours, pour
     que aria-describedby pointe sur un id present.
   {%- endcomment -%}
-  <p class="product-quantity__rules" id="{{ rules_id }}" data-variant-swap="qty-rules" data-min="{{ q_min }}" data-step="{{ q_step }}" data-max="{{ q_max }}">
+  <p class="product-quantity__rules" id="{{ rules_id }}" data-variant-swap="qty-rules" data-min="{{ q_min }}" data-step="{{ q_step }}" data-max="{{ q_max_ajout }}">
     {%- if q_min > 1 -%}
       <span>{{ 'products.product.quantity_rules.minimum' | t: count: q_min }}</span>
     {%- endif -%}
@@ -58,6 +67,9 @@
     {%- endif -%}
     {%- if q_max != null -%}
       <span>{{ 'products.product.quantity_rules.maximum' | t: count: q_max }}</span>
+    {%- endif -%}
+    {%- if deja_au_panier > 0 -%}
+      <span>{{ 'products.product.quantity_rules.in_cart' | t: count: deja_au_panier }}</span>
     {%- endif -%}
   </p>
 </div>

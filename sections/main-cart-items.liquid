@@ -141,16 +141,23 @@
     color: var(--color-sale);
   }
 
+  .cart-items__line-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-sale);
+  }
+
   .cart-items__qty {
     display: flex;
     align-items: center;
     border: 1px solid var(--color-border);
-    height: 40px;
+    height: 44px;
     width: fit-content;
   }
 
   .cart-items__qty-btn {
-    width: 36px;
+    width: 44px;
     height: 100%;
     display: flex;
     align-items: center;
@@ -262,6 +269,11 @@
 {%- endstyle -%}
 
 <div class="cart-items" data-cart-section data-section-id="{{ section.id }}">
+  {%- comment -%}
+    Panier pour l'evenement standard shopify:cart:view (contexte page), emis
+    au chargement par assets/theme.js ; null tant qu'aucun panier n'existe.
+  {%- endcomment -%}
+  <script type="application/json" data-cart-json>{% if cart.token != blank %}{{ cart | json }}{% else %}null{% endif %}</script>
   {%- comment -%} Erreurs du panier, annoncees en role="alert" (assets/theme.js, Notify). {%- endcomment -%}
   <p class="visually-hidden" role="alert" data-cart-alert></p>
   <h1 class="cart-items__title">{{ 'cart.general.title' | t }}</h1>
@@ -369,6 +381,7 @@
               {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
               class="cart-items__qty-input"
               data-qty-input
+              aria-describedby="CartLineError-{{ forloop.index }}"
               {% unless item.instructions.can_update_quantity %}disabled{% endunless %}
             >
             <button type="button" class="cart-items__qty-btn cart-items__qty-btn--plus" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t: title: item.product.title }}" {% unless item.instructions.can_update_quantity %}disabled{% endunless %}>+</button>
@@ -388,6 +401,12 @@
           {%- else -%}
             <span class="cart-items__remove-btn" aria-hidden="true"></span>
           {%- endif -%}
+          {%- comment -%}
+            Erreur de la ligne (quantite refusee, stock) : sous la ligne, liee au
+            champ par aria-describedby, remplie par assets/theme.js ; elle ne
+            s'efface pas seule.
+          {%- endcomment -%}
+          <p class="cart-items__line-error" id="CartLineError-{{ forloop.index }}" data-line-error hidden></p>
         </div>
       {%- endfor -%}
 

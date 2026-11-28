@@ -64,9 +64,9 @@ Ecru: #f0e9dd
 Navy: #1f2a44
 ```
 
-Matching is case-insensitive. A value that is already a valid CSS color
-(`black`, `#c0392b`) works without mapping, and anything unmapped falls back to
-a neutral gray rather than disappearing.
+Matching is case-insensitive. A swatch set on the product option in Shopify
+(color or image) always wins, and a value with neither a Shopify swatch nor a
+line here shows its name instead of a swatch.
 
 ## 6. Build your pages
 

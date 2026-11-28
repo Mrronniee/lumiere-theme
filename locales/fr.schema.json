@@ -467,7 +467,7 @@
         },
         "swatch_map": {
           "label": "Correspondance couleurs",
-          "info": "Une par ligne, au format « Nom: #hexa ». Les noms absents de la liste tombent sur un gris neutre."
+          "info": "Une par ligne, au format « Nom: #hexa ». Une valeur sans pastille définie dans Shopify ni ligne ici affiche son nom."
         },
         "swatch_option_names": {
           "label": "Noms des options de couleur",

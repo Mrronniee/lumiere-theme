@@ -9,30 +9,52 @@
   @param {object} form - L'objet form de la balise form englobante.
   @param {string} id - Id du conteneur, cible des aria-describedby des champs en faute.
   @param {string} [class] - Classe en plus de .form__error.
+  @param {string} [champs] - Paires champ:id separees par des virgules (email:LoginEmail,password:LoginPassword) : chaque erreur devient un lien vers son champ.
 
   @example
-  {% render 'form-errors', form: form, id: 'ContactErrors' %}
+  {% render 'form-errors', form: form, id: 'ContactErrors', champs: 'email:ContactEmail' %}
 {% enddoc %}
 {%- if form.errors -%}
+  {%- assign paires_champs = champs | default: '' | split: ',' -%}
+  {%- comment -%}
+    Le conteneur recoit le focus apres l'envoi ; role=alert est porte par le
+    titre (un enfant, pas la racine) pour l'annonce. Chaque erreur est un lien
+    vers son champ quand l'appel donne son id.
+  {%- endcomment -%}
   <div
     id="{{ id }}"
     class="form__error{% if class != blank %} {{ class }}{% endif %}"
-    role="alert"
     tabindex="-1"
     data-focus-on-load
   >
-    <p class="form__error-heading">{{ 'general.forms.error_heading' | t }}</p>
+    <p class="form__error-heading" role="alert">{{ 'general.forms.error_heading' | t }}</p>
     <ul class="form__error-list">
       {%- for field in form.errors -%}
+        {%- liquid
+          assign cible_champ = ''
+          for paire in paires_champs
+            assign kv = paire | strip | split: ':'
+            if kv[0] == field
+              assign cible_champ = kv[1]
+            endif
+          endfor
+        -%}
         <li>
           {%- comment -%}
             L'erreur de Shopify, traduite ; le format attendu, avec un exemple,
             s'affiche sous cette liste dans le formulaire (form__hint).
           {%- endcomment -%}
-          {%- if field == 'form' -%}
-            {{ form.errors.messages[field] }}
+          {%- capture texte_erreur -%}
+            {%- if field == 'form' -%}
+              {{ form.errors.messages[field] }}
+            {%- else -%}
+              {{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- if cible_champ != blank -%}
+            <a href="#{{ cible_champ }}">{{ texte_erreur }}</a>
           {%- else -%}
-            {{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}
+            {{ texte_erreur }}
           {%- endif -%}
         </li>
       {%- endfor -%}

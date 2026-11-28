@@ -41,7 +41,12 @@ body {
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-background);
+  /* clip, comme html : avec html en clip, l'overflow du body n'est plus
+     propage a la fenetre ; en hidden, le body calculait overflow-y: auto,
+     devenait un conteneur de defilement et cassait position: sticky (en-tete,
+     galerie produit). hidden reste en repli pour un navigateur sans clip. */
   overflow-x: hidden;
+  overflow-x: clip;
   /* Un mot, une URL ou un e-mail tres long debordait des titres, des tableaux
      et des avantages : aucune regle de coupure n'existait. */
   overflow-wrap: anywhere;
@@ -316,6 +321,30 @@ ul, ol {
   }
 }
 
+/* Survol a la souris : le sous-menu s'ouvre apres 0,5 s de pointeur sur
+   l'entree (un simple passage ne l'ouvre pas), s'affiche en 0,1 s, et reste
+   ouvert 0,5 s apres la sortie du pointeur, ce qui tolere le trajet en
+   diagonale vers le sous-menu. Le clic, le toucher et le clavier l'ouvrent
+   sans delai (regle suivante). */
+@media (hover: hover) and (pointer: fine) {
+  .header__dropdown {
+    transition: opacity 0.1s ease 0.5s, transform 0.1s ease 0.5s, visibility 0s linear 0.6s;
+  }
+  /* Au clavier (focus dans la navigation), le sous-menu quitte se ferme tout
+     de suite : il ne recouvre pas le suivant pendant le delai de la souris. */
+  .header__nav:focus-within .header__dropdown {
+    transition-delay: 0s;
+  }
+  .header__nav-item:hover .header__dropdown {
+    transition: opacity 0.1s ease 0.5s, transform 0.1s ease 0.5s, visibility 0s linear 0.5s;
+  }
+  .header__nav-item:focus-within .header__dropdown,
+  .header__nav-item.is-open .header__dropdown,
+  .header__nav-item.is-closed-by-esc .header__dropdown {
+    transition-delay: 0s;
+  }
+}
+
 /* Echap ferme le sous-menu alors que le declencheur garde le focus : sans cette
    regle, :focus-within le rouvrirait aussitot (meme specificite, placee apres). */
 .header__nav-item.is-closed-by-esc .header__dropdown {
@@ -504,10 +533,10 @@ ul, ol {
   padding: 0.75rem 0.75rem 0.5rem;
   border-bottom: 1px solid var(--color-border);
   font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  /* Titre de groupe en casse normale : les MAJUSCULES se lisent moins vite,
+     surtout sur mobile. */
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--color-accent-text);
 }
 
@@ -519,7 +548,46 @@ ul, ol {
   padding: 0.625rem 0.75rem;
   border-inline-start: 2px solid transparent;
   color: var(--color-text);
+  cursor: pointer;
   transition: border-color var(--transition-fast);
+}
+
+/* Suggestion active (fleches du clavier) : fond inverse, que l'on voit sans
+   chercher le trait. Toute l'encre passe a la couleur du fond, dont le
+   contraste sur --color-text est celui du theme (texte et fond). */
+.predictive-search__option.is-active {
+  background: var(--color-text);
+  color: var(--color-background);
+  border-inline-start-color: var(--color-text);
+}
+.predictive-search__option.is-active * {
+  color: inherit;
+}
+
+/* Bureau : la liste prend sa hauteur naturelle, sans barre de defilement ;
+   c'est la superposition qui defile si les resultats depassent l'ecran, et
+   les marges automatiques gardent le champ centre sans le couper. */
+@media screen and (min-width: 990px) {
+  .search-overlay { overflow-y: auto; }
+  .search-overlay__content { margin-block: auto; }
+  .predictive-search {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* Mobile, clavier ouvert (environ 375 x 400 visibles) : le champ monte en haut
+   de la superposition et les suggestions se resserrent (vignette de 2 rem,
+   44 px de haut au moins) pour qu'au moins quatre tiennent a l'ecran. */
+@media screen and (max-width: 749px) {
+  .search-overlay { align-items: flex-start; padding-top: 5rem; }
+  .predictive-search {
+    max-height: calc(100vh - 10rem);
+    max-height: calc(100dvh - 10rem);
+  }
+  .predictive-search__heading { padding: 0.5rem 0.75rem 0.25rem; }
+  .predictive-search__option { gap: 0.75rem; padding-block: 0.25rem; }
+  .predictive-search__thumb { flex-basis: 2rem; }
 }
 
 @media (hover: hover) {
@@ -632,6 +700,63 @@ ul, ol {
   display: block;
   /* Cible tactile de 24 px : le lien seul faisait 21 px de haut */
   padding: 0.15rem 0;
+}
+
+/* Nuancier des cartes (snippets/product-card.liquid) : pastilles de 20 px a
+   bord 3:1 ; toutes visibles, sur plusieurs lignes au besoin (pas de « +N »
+   ni de rangee a faire glisser). */
+.product-card__swatches { margin-top: 0.5rem; min-width: 0; }
+.product-card__swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+}
+.product-card__swatch {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--swatch-radius, 50%);
+  border: 1px solid var(--color-border-strong, var(--color-border));
+  /* La couleur est l'information : jamais remplacee en couleurs forcees. */
+  forced-color-adjust: none;
+}
+.product-card__swatch-image { width: 100%; height: 100%; object-fit: cover; }
+/* Valeur sans variante vendable : barree, comme sur la fiche. */
+.product-card__swatch--indisponible {
+  background-image: linear-gradient(to top left, transparent calc(50% - 1px), var(--color-text) 50%, transparent calc(50% + 1px));
+}
+@media (forced-colors: active) {
+  .product-card__swatch { border-color: CanvasText; }
+}
+.product-card__swatch-texte {
+  min-height: 20px;
+  padding: 0 0.375rem;
+  border: 1px solid var(--color-border-strong, var(--color-border));
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 18px;
+  color: var(--color-text);
+}
+
+/* Afficher plus de produits (sections/main-collection-product-grid.liquid). */
+.collection-grid__load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+}
+/* Avec JavaScript, le bouton remplace la pagination numerotee. */
+.collection-grid--charge-plus .pagination { display: none; }
+
+/* Element de vue des cartes (snippets/product-card.liquid) : calque sans
+   evenement de pointeur, de la taille de l'image, pour l'observateur. */
+.product-card__view-event {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .product-card__media {
@@ -892,7 +1017,7 @@ ul, ol {
    ============================================ */
 /* Sans JS, le contenu doit rester visible.
    .animations-on n'est posee que si le reglage est actif. */
-.js.animations-on [data-animate] {
+.js.animations-on:not(.animations-off) [data-animate] {
   opacity: 0;
   transform: translateY(var(--anim-shift, 30px)) scale(var(--anim-scale, 1));
   transition: opacity var(--anim-duration, 600ms) ease, transform var(--anim-duration, 600ms) ease;
@@ -920,6 +1045,31 @@ ul, ol {
   .header__nav {
     display: none;
   }
+
+  /* Sans JavaScript, le bouton du tiroir ne fait rien : la navigation de
+     bureau s'affiche alors sous le logo, sur une ligne qui passe a la ligne,
+     et ses liens menent a leurs pages. */
+  .no-js .header__menu-toggle {
+    display: none;
+  }
+  .no-js .header__inner {
+    flex-wrap: wrap;
+  }
+  .no-js .header__nav {
+    display: block;
+    flex-basis: 100%;
+  }
+  .no-js .header__nav-list {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+}
+
+/* Page courante dans le tiroir mobile : signalee aussi a l'oeil. */
+.mobile-menu [aria-current='page'] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* REPLI MESURE, et non deduit de la largeur de fenetre.
@@ -1053,8 +1203,8 @@ ul, ol {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: var(--color-background);
   /* idem : 1,14:1 (sombre) et 1,79:1 (teinte sombre) sans couleur declaree */
   color: var(--color-text);
@@ -1101,7 +1251,6 @@ ul, ol {
 /* Petits écrans (320 px) : le logo cède la place aux actions, rien ne déborde */
 @media screen and (max-width: 479px) {
   .header__inner { gap: 0.5rem; }
-  .header__actions { gap: 0.75rem; }
   .header__logo { flex-shrink: 1; min-width: 0; }
   .header__logo-link { overflow: hidden; }
   .header__logo-image { max-width: 100%; height: auto; max-height: 44px; }
@@ -1234,8 +1383,57 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 .market-banner__close,
 .collection-filters__close,
 .cart-items__remove-btn {
-  min-width: 24px;
-  min-height: 24px;
+  /* 44 x 44 : la cible que demandent Shopify (panier, menu, fermetures),
+     Apple et WCAG 2.5.5 ; l'icone reste de 24 px, centree dans la boite. */
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Les boutons sans display propre deviennent des boites flexibles pour que
+   l'icone reste au centre de ses 44 px (le menu et la fermeture des filtres
+   gardent leur display, que leurs propres regles basculent). */
+.mobile-menu__close,
+.search-overlay__close,
+.search-overlay__submit,
+.mini-cart__close,
+.market-banner__close,
+.cart-items__remove-btn {
+  display: inline-flex;
+}
+
+/* Icones d'en-tete : 48 x 48 (Material, et le 44 de Shopify et d'Apple), la
+   boite remplacant l'espace qui separait les icones. La derniere icone reste
+   alignee sur le bord du conteneur (12 px de marge dans sa boite), l'icone du
+   menu garde sa place, et les pastilles de compte retrouvent le coin de
+   l'icone. */
+.header__action,
+.header__menu-toggle {
+  min-width: 48px;
+  min-height: 48px;
+}
+.header__actions {
+  gap: 0;
+  margin-inline-end: -12px;
+}
+.header__menu-toggle {
+  margin-inline-start: -4px;
+}
+.header__cart-count,
+.header__wishlist-count {
+  top: 4px;
+  right: 4px;
+}
+
+/* Sous 370 px, cinq cibles de 48 px et le logo ne tiennent pas sur une ligne
+   (mesure a 320 px : 272 px utiles) : les icones gardent 48 px de haut et
+   passent a 38 px de large, au-dessus du minimum de 28 px d'Apple. */
+@media screen and (max-width: 369px) {
+  .header__action,
+  .header__menu-toggle {
+    min-width: 38px;
+  }
 }
 
 .header__dropdown-link,
@@ -1248,6 +1446,40 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 .cart-items__product-remove,
 .mini-cart__item-remove,
 .lookbook__item-link,
+/* Filtres actifs repris au-dessus de la liste (snippets/facet-filters.liquid) :
+   seulement quand le panneau est un tiroir (sous 990 px). La bande defile de
+   cote ; le fondu de droite signale qu'il y a d'autres filtres. */
+.collection-filters__active-bar { display: none; }
+
+@media screen and (max-width: 989px) {
+  .collection-filters__active-bar {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    min-width: 0;
+  }
+  .collection-filters__active-count {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--color-text);
+  }
+  .collection-filters__active-bar .collection-filters__active {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-bottom: 0;
+    padding-block: 2px;
+    padding-inline-end: 2rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  }
+  .collection-filters__active-bar .collection-filters__active-tag,
+  .collection-filters__active-bar .collection-filters__active-clear {
+    flex-shrink: 0;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+
 .collection-filters__title {
   min-height: 24px;
 }
@@ -1280,6 +1512,9 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 /* Un libelle de filtre reste cliquable sur toute sa hauteur. */
 .collection-filters__option {
   min-height: 24px;
+  /* La ligne entiere (case, pastille, nom) est la cible : au moins 44 x 44
+     avec la pastille de 24 px et 10 px de chaque cote. */
+  padding: 10px;
 }
 
 /* Les cases de filtre de la PAGE RECHERCHE : leur taille est reglee dans le
@@ -1757,6 +1992,19 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   .product-variant__option-input:checked + .product-variant__option-label--color .product-variant__swatch {
     box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight;
   }
+  /* Couleurs forcees : fond et couleurs remplaces, la valeur choisie ne se
+     distinguait plus. Elle prend un bord epais et un contour Highlight. */
+  .product-variant__option-input:checked + .product-variant__option-label {
+    border: 3px solid Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  /* Boutons et champs sans bord propre : un contour systeme garde leur
+     forme visible (specificite nulle : les anneaux de focus passent devant). */
+  :where(button, [role='button'], .btn, input:not([type='hidden']), select, textarea) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
 
 /* ============================================
@@ -2041,8 +2289,8 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: var(--color-background);
   border-radius: 50%;
   /* la primaire brute valait 1,06:1 (sombre) et 1,48:1 (teinte) : jeton recalcule */
@@ -2276,7 +2524,32 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
   animation: slideInRight 0.3s ease;
 }
 
-.theme-notification--error { background: var(--color-sale); }
+.theme-notification--error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-end: 0.5rem;
+  background: var(--color-sale);
+  color: var(--color-on-sale, #fff);
+  /* L'erreur reste affichee : son bouton de fermeture doit recevoir le clic,
+     alors que la region laisse passer les clics (pointer-events: none). */
+  pointer-events: auto;
+}
+
+.theme-notification__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.theme-notification__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
 
 .theme-notification.is-leaving {
   animation: slideOutRight 0.3s ease forwards;
@@ -2354,6 +2627,71 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 
 /* Recherche */
 .search-page__form { display: flex; gap: 0.5rem; margin-bottom: var(--spacing-lg); }
+
+/* Ligne enfant du panier (option ajoutee, composant d'un lot) : decalee sous
+   sa ligne parente, vignette plus petite, sans filet entre les deux. Les
+   selecteurs composes passent devant les styles des sections. */
+.mini-cart__item.cart-item--nested {
+  grid-template-columns: 64px 1fr;
+  padding-inline-start: 1.5rem;
+}
+.mini-cart__item:has(+ .cart-item--nested) {
+  border-bottom-color: transparent;
+  padding-bottom: var(--spacing-xs);
+}
+.cart-items__row.cart-item--nested {
+  padding-inline-start: 1.5rem;
+}
+.cart-items__row.cart-item--nested .cart-items__image {
+  width: 56px;
+  height: 68px;
+}
+.cart-items__row:has(+ .cart-item--nested) {
+  border-bottom-color: transparent;
+}
+
+/* « Voir chez vous » des modeles 3D (sections/main-product.liquid). */
+.product-gallery__xr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  border: 1px solid var(--color-border-strong, var(--color-border));
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+.product-gallery__xr[data-shopify-xr-hidden] { display: none; }
+/* La galerie rogne ce qui depasse : l'anneau est rentre dans le bouton. */
+.product-gallery__xr:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+/* Bouton « Afficher le mot de passe » (snippets/password-toggle.liquid). */
+.password-toggle {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.password-toggle[aria-pressed='true'] { font-weight: 600; }
+.no-js .password-toggle { display: none; }
+.search-page__collections { margin-bottom: var(--spacing-lg); }
+.search-page__collections-title { margin: 0 0 0.5rem; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; }
+.search-page__collections-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.search-page__collection-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border-strong, var(--color-border));
+  color: var(--color-text);
+}
 .search-page__input {
   flex: 1;
   min-width: 0;
@@ -3170,3 +3508,63 @@ textarea {
   font-size: 0.75rem;
   color: var(--color-text-light);
 }
+
+/* ============================================
+   IMPRESSION
+   Seul le contenu utile s'imprime (titre, prix, description, image principale,
+   recapitulatif du panier) : en-tete, menus, tiroirs, bandeaux, videos et
+   boutons d'action sont retires, et rien ne reste cache par une animation
+   d'apparition qui ne s'est pas declenchee. Les !important battent les
+   regles de composant et les styles de section, sans effet hors impression.
+   ============================================ */
+@media print {
+  .announcement-bar,
+  .shopify-section-group-header-group,
+  .shopify-section-group-footer-group,
+  .header,
+  .mobile-menu,
+  .mini-cart,
+  .search-overlay,
+  .market-banner,
+  .skip-to-content-link,
+  #shopify-pc__banner,
+  #QuickView,
+  .product-gallery__nav,
+  .product-gallery__zoom,
+  .product-gallery__thumbnails,
+  .wishlist-btn,
+  .product-card__quick-view-btn,
+  .product-card__quick-add,
+  .slideshow__arrows,
+  .slideshow__dots,
+  .slideshow__rotation,
+  video,
+  iframe,
+  .embed-tiers,
+  .notification,
+  .cart-items__qty-btn,
+  .cart-items__remove-btn {
+    display: none !important;
+  }
+
+  [data-animate],
+  .featured-collection__product[data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .product-card,
+  figure,
+  img,
+  .cart-items__row,
+  .mini-cart__item,
+  .account__line {
+    break-inside: avoid;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+

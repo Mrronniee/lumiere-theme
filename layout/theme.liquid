@@ -10,7 +10,7 @@
     sombre automatique ; les schemas sombres posent leur color-scheme dans
     snippets/css-variables.liquid).
   {%- endcomment -%}
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="{{ settings.color_primary }}">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
@@ -113,6 +113,7 @@
       "currency": {{ cart.currency.iso_code | json }},
       "shopUrl": {{ shop.url | json }},
       "locale": {{ request.locale.iso_code | json }},
+      "template": {{ template.name | json }},
       "moneyFormat": {{ shop.money_format | json }},
       "moneySample": {{ money_sample | strip | json }},
       "routes": {
@@ -156,6 +157,19 @@
         "charactersLeft": {
           "one": {{ 'gift_cards.recipient.characters_left.one' | t: count: '[count]' | json }},
           "other": {{ 'gift_cards.recipient.characters_left.other' | t: count: '[count]' | json }}
+        },
+        "errorTitle": {{ 'general.forms.error_title' | t: title: '[title]' | json }},
+        "valueMissing": {{ 'general.forms.value_missing' | t | json }},
+        "typeMismatch": {{ 'general.forms.type_mismatch' | t | json }},
+        "emailFormat": {{ 'general.forms.email_format' | t | json }},
+        "tooShort": {
+          "one": {{ 'general.forms.too_short.one' | t: count: '[count]' | json }},
+          "other": {{ 'general.forms.too_short.other' | t: count: '[count]' | json }}
+        },
+        "dismissMessage": {{ 'accessibility.dismiss_message' | t | json }},
+        "applyFiltersCount": {
+          "one": {{ 'sections.collection.apply_filters_count.one' | t: count: '[count]' | json }},
+          "other": {{ 'sections.collection.apply_filters_count.other' | t: count: '[count]' | json }}
         }
       }
     }
@@ -167,7 +181,15 @@
       /* Animations d'apparition : la classe est posee par le script, jamais
          par Liquid, pour qu'un contenu cache au repos ne le reste pas quand
          le JavaScript manque. */
-      if (racine.getAttribute('data-animations') === 'on') racine.classList.add('animations-on');
+      if (racine.getAttribute('data-animations') === 'on') {
+        racine.classList.add('animations-on');
+        /* Si assets/theme.js ne demarre pas (bloque, reseau coupe, erreur),
+           rien ne revelerait le contenu cache : apres 4 s sans la marque
+           animations-ready, il redevient visible. */
+        window.setTimeout(function () {
+          if (!racine.classList.contains('animations-ready')) racine.classList.add('animations-off');
+        }, 4000);
+      }
     })();
   </script>
 </head>

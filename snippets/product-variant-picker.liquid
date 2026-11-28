@@ -60,6 +60,7 @@
             id="OptionSelect-{{ section_id }}-{{ option.position }}"
             name="options[{{ option.name | escape }}]"
             data-option-value
+            data-option-name="{{ option.name | escape }}"
             data-option-index="{{ option_index }}"
           >
             {%- comment -%}
@@ -90,7 +91,14 @@
                 assign input_id = 'Option-' | append: section_id | append: '-' | append: option.position | append: '-' | append: forloop.index
                 assign swatch_colour = ''
                 assign swatch_image = ''
-                if is_color
+                comment
+                  Pastille : celle de Shopify (image, puis couleur), sinon la
+                  ligne du reglage « Color mapping ». Une valeur qui n'a ni l'une
+                  ni l'autre affiche son NOM en texte, au lieu d'une pastille
+                  grise dont le nom n'etait lu qu'en texte masque.
+                endcomment
+                assign avec_pastille = false
+                if is_color and settings.swatch_enable
                   if value.swatch.image != blank
                     assign swatch_image = value.swatch.image | image_url: width: 120
                   elsif value.swatch.color != blank
@@ -106,9 +114,9 @@
                         endif
                       endif
                     endfor
-                    if swatch_colour == blank
-                      assign swatch_colour = value | downcase | strip
-                    endif
+                  endif
+                  if swatch_image != blank or swatch_colour != blank
+                    assign avec_pastille = true
                   endif
                 endif
               -%}
@@ -120,6 +128,7 @@
                   value="{{ value | escape }}"
                   class="product-variant__option-input"
                   data-option-value
+                  data-option-name="{{ option.name | escape }}"
                   data-option-value-id="{{ value.id }}"
                   data-option-index="{{ option_index }}"
                   {% if value.selected %}checked{% endif %}
@@ -127,10 +136,10 @@
                 >
                 <label
                   for="{{ input_id }}"
-                  class="product-variant__option-label{% if is_color %} product-variant__option-label--color{% endif %}"
-                  {% if is_color %}title="{{ value | escape }}"{% endif %}
+                  class="product-variant__option-label{% if avec_pastille %} product-variant__option-label--color{% endif %}"
+                  {% if avec_pastille %}title="{{ value | escape }}"{% endif %}
                 >
-                  {%- if is_color and settings.swatch_enable -%}
+                  {%- if avec_pastille -%}
                     <span
                       class="product-variant__swatch"
                       style="forced-color-adjust: none; {% if swatch_image != blank %}background-image: url({{ swatch_image }}); background-size: cover;{% else %}background-color: {{ swatch_colour | escape }};{% endif %}"

@@ -29,7 +29,7 @@
           {{ address | format_address }}
 
           <details>
-            <summary class="btn btn--link">{{ 'customer.addresses.edit' | t }}</summary>
+            <summary class="btn btn--link">{{ 'customer.addresses.edit' | t }}<span class="visually-hidden"> {{ address.summary | escape }}</span></summary>
             {%- form 'customer_address', address, class: 'customer__form' -%}
               {% render 'address-fields', form: form, prefix: address.id %}
               <button type="submit" class="btn btn--primary">{{ 'customer.addresses.update' | t }}</button>
@@ -47,7 +47,7 @@
             data-url="{{ address.url }}"
             data-confirm="{{ 'customer.addresses.delete_confirm' | t: address: address.summary }}"
             aria-haspopup="dialog"
-          >{{ 'customer.addresses.delete' | t }}</button>
+          >{{ 'customer.addresses.delete' | t }}<span class="visually-hidden"> {{ address.summary | escape }}</span></button>
         </li>
       {%- endfor -%}
     </ul>

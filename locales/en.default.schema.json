@@ -467,7 +467,7 @@
         },
         "swatch_map": {
           "label": "Color mapping",
-          "info": "One per line, formatted “Name: #hex”. Names not listed fall back to neutral gray."
+          "info": "One per line, formatted “Name: #hex”. A value with no swatch set in Shopify and no line here shows its name."
         },
         "swatch_option_names": {
           "label": "Color option names",

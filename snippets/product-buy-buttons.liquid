@@ -23,7 +23,7 @@
 {%- if context == blank -%}{%- assign context = 'main' -%}{%- endif -%}
 <div class="product-buy" {{ bloc_attrs }}>
   {%- form 'product', product, id: form_id, class: 'product-form', data-type: 'add-to-cart-form' -%}
-    <input type="hidden" name="id" value="{{ variant.id }}" data-product-variant-id data-variant-swap-value="variant-id">
+    <input type="hidden" name="id" value="{{ variant.id }}" data-product-variant-id data-variant-swap-value="variant-id" data-featured-media-id="{{ variant.featured_media.id }}" data-variant-title="{{ variant.title | escape }}" data-variant-available="{{ variant.available }}" data-variant-price="{{ variant.price | divided_by: 100.0 }}">
 
     {% render 'product-selling-plans', product: product, variant: variant, section_id: section_id %}
 
@@ -65,8 +65,10 @@
             autocomplete="off"
             required
             aria-required="true"
+            aria-describedby="GiftCardEmailError-{{ section_id }}"
             disabled
           >
+          <p class="gift-card-recipient__error form__error" id="GiftCardEmailError-{{ section_id }}" data-recipient-error hidden></p>
 
           <label for="GiftCardName-{{ section_id }}">{{ 'gift_cards.recipient.name' | t }}</label>
           <input
@@ -106,6 +108,14 @@
         </div>
       </fieldset>
     {%- endif -%}
+
+    {%- comment -%}
+      Erreur de l'ajout (stock, quantite, destinataire) : pres du bouton, liee
+      au champ de quantite, et le focus y est pose par assets/theme.js. Elle
+      ne s'efface pas seule.
+    {%- endcomment -%}
+    <p class="product-form__error form__error" id="ProductFormError-{{ section_id }}" data-form-error tabindex="-1" hidden></p>
+    <p class="visually-hidden" role="status" data-variant-status></p>
 
     <div class="product-actions">
       <button

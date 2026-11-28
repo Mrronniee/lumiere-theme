@@ -1,5 +1,4 @@
 {
-  "<p>70% merino wool, 30% cashmere. Woven in Italy, made up in Portugal by a partner atelier of ten years.</p>": "<p>70 % laine mérinos, 30 % cachemire. Tissé en Italie, confectionné au Portugal par un atelier partenaire depuis dix ans.</p>",
   "<p>A straight cut, a clean drape and careful finishing. Every piece is made to last, season after season.</p>": "<p>Une coupe droite, un tombé net et des finitions soignées. Chaque pièce est faite pour durer, saison après saison.</p>",
   "<p>Describe a service, a commitment or a category here. Keep it short: two or three lines is plenty.</p>": "<p>Décrivez ici un service, un engagement ou une catégorie. Restez bref : deux ou trois lignes suffisent.</p>",
   "<p>Describe how you prepare and ship each order.</p>": "<p>Décrivez comment vous préparez et expédiez chaque commande.</p>",
@@ -17,7 +16,7 @@
   "<p>Yes, we ship throughout the European Union, Switzerland and the United Kingdom. Shipping costs and delivery times are calculated at checkout.</p>": "<p>Oui, nous livrons dans toute l’Union européenne, en Suisse et au Royaume-Uni. Les frais et les délais de livraison sont calculés au moment du paiement.</p>",
   "A craft, a signature": "Un savoir-faire, une signature",
   "A few minutes behind the scenes in the atelier, between the work of the hand and materials chosen one by one.": "Quelques minutes dans les coulisses de l’atelier, entre le travail de la main et des matières choisies une à une.",
-  "A first taste of the house": "Un premier aperçu de la maison",
+  "Our everyday range": "Notre gamme de tous les jours",
   "Access to private sales": "Accès aux ventes privées",
   "Add a review a customer shared with you": "Ajoutez un avis qu’un client vous a transmis",
   "Address": "Adresse",
@@ -48,7 +47,6 @@
   "Email": "Adresse électronique",
   "Encrypted and protected transactions.": "Des transactions chiffrées et protégées.",
   "Essential": "Essentiel",
-  "Every piece is made in partner ateliers, to our exacting standards.": "Chaque pièce est fabriquée dans des ateliers partenaires, selon nos exigences.",
   "Everyday elegance": "L’élégance du quotidien",
   "Featured collections": "Collections à la une",
   "Frequently asked questions": "Questions fréquentes",
@@ -63,7 +61,6 @@
   "Latest posts": "Derniers articles",
   "Limited edition": "Édition limitée",
   "Limited offer": "Offre limitée",
-  "Made in Europe": "Fabriqué en Europe",
   "Measure over your underwear, keeping the tape loose. If you are between two sizes, take the larger one.": "Mesurez-vous par-dessus vos sous-vêtements, sans serrer le mètre. Entre deux tailles, prenez la plus grande.",
   "Need help": "Besoin d’aide",
   "New collection": "Nouvelle collection",
@@ -74,8 +71,7 @@
   "Our most popular offer": "Notre offre la plus choisie",
   "Our plans": "Nos formules",
   "Our seasonal selection is available until the timer runs out.": "Notre sélection de saison est disponible jusqu’à la fin du compte à rebours.",
-  "Our story": "Notre histoire",
-  "Our team is on hand Monday to Friday.": "Notre équipe est disponible du lundi au vendredi.",
+  "Our team answers Monday to Friday.": "Notre équipe répond du lundi au vendredi.",
   "Our workshops": "Nos ateliers",
   "Our worlds": "Nos univers",
   "Personalized advice": "Conseils personnalisés",
@@ -117,5 +113,9 @@
   "t:sections.size_guide.blocks.row.presets.m": "t:sections.size_guide.blocks.row.presets.m",
   "t:sections.size_guide.blocks.row.presets.s": "t:sections.size_guide.blocks.row.presets.s",
   "t:sections.size_guide.blocks.row.presets.xl": "t:sections.size_guide.blocks.row.presets.xl",
-  "t:sections.size_guide.blocks.row.presets.xs": "t:sections.size_guide.blocks.row.presets.xs"
+  "t:sections.size_guide.blocks.row.presets.xs": "t:sections.size_guide.blocks.row.presets.xs",
+  "<p>70% merino wool, 30% cashmere. Hand wash cold and dry flat.</p>": "<p>70 % laine mérinos, 30 % cachemire. Lavage à la main à froid, séchage à plat.</p>",
+  "Made to last": "Fait pour durer",
+  "Read our story": "Lire notre histoire",
+  "Every piece is finished with care, to our exacting standards.": "Chaque pièce est finie avec soin, selon nos exigences."
 }
