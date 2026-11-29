@@ -229,13 +229,14 @@
     animation: countdown-tick 0.28s ease-out;
   }
 
+  /* Le chiffre glisse sans palir : un fondu depuis l'opacite 0,35 tombait a
+     2,53:1 pendant chaque seconde (mesure 1.10.1-67a469b, page des sections a
+     1440, schema scheme-1, WCAG 1.4.3). */
   @keyframes countdown-tick {
     from {
-      opacity: 0.35;
       transform: translateY(-4px);
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }

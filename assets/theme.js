@@ -903,6 +903,7 @@
       window.addEventListener('popstate', () => {
         if (this.ignorer > 0) {
           this.ignorer -= 1;
+          this.remettreFocus();
           return;
         }
         const haut = this.stack.pop();
@@ -929,8 +930,84 @@
       this.stack.splice(rang, 1);
       if (window.history.state && window.history.state.kioskCalque === nom) {
         this.ignorer = (this.ignorer || 0) + 1;
+        // Le focus que la fermeture pose (le declencheur), lu une fois la
+        // fermeture finie : le retour dans l'historique peut le deplacer.
+        this.focusVoulu = null;
+        queueMicrotask(() => {
+          this.focusVoulu = document.activeElement;
+        });
         window.history.back();
       }
+    },
+    /**
+     * Apres un lien d'evitement, l'entree d'historique porte #MainContent : en
+     * y revenant, Chrome met le focus sur <main> (cible focalisable de
+     * l'ancre), juste apres popstate, et le declencheur du calque le perdait
+     * (mesure 1.10.1-67a469b : tiroir et filtres fermes par Echap, focus sur
+     * main#MainContent, WCAG 2.4.3). On le remet, sans faire defiler.
+     */
+    remettreFocus() {
+      const voulu = this.focusVoulu;
+      this.focusVoulu = null;
+      if (!voulu || voulu === document.body || !voulu.focus) return;
+      const remettre = () => {
+        if (voulu.isConnected && document.activeElement !== voulu) voulu.focus({ preventScroll: true });
+      };
+      setTimeout(remettre, 0);
+      requestAnimationFrame(remettre);
+    }
+  };
+
+  /**
+   * Degage de dessous les elements colles en haut (en-tete, barre de tri et
+   * de filtres de la collection) l'element qui prend le focus au clavier.
+   * scroll-padding-top suffit quand le navigateur DOIT defiler pour amener
+   * l'element dans la fenetre ; quand il y est deja mais sous une barre
+   * collee, aucun defilement n'a lieu (meme cas que le bandeau de marche en
+   * bas, voir gardeFocus). Mesure 1.10.1-67a469b : boutons d'apercu et de
+   * favoris des cartes caches sous la barre de la collection au Tab, de 320 a
+   * 400 % (WCAG 2.4.11).
+   */
+  const FocusCollant = {
+    collants: new Set(),
+    surveiller(el) {
+      if (!el) return;
+      this.collants.add(el);
+      if (this.lie) return;
+      this.lie = true;
+      document.addEventListener('focusin', (e) => {
+        const cible = e.target;
+        if (!cible || !cible.getBoundingClientRect) return;
+        try {
+          if (!cible.matches(':focus-visible')) return;
+        } catch (err) {
+          // :focus-visible non reconnu : on continue.
+        }
+        // Deux images : le navigateur fait d'abord SON defilement d'amenee.
+        requestAnimationFrame(() => requestAnimationFrame(() => this.degager(cible)));
+      });
+    },
+    degager(cible) {
+      if (document.activeElement !== cible) return;
+      // Un element d'un calque fixe (tiroir, fenetre) n'est pas sous la page.
+      for (let x = cible; x && x !== document.body; x = x.parentElement) {
+        if (getComputedStyle(x).position === 'fixed') return;
+      }
+      const boite = cible.getBoundingClientRect();
+      let bas = 0;
+      for (const el of [document.querySelector('.header'), ...this.collants]) {
+        if (!el || !el.isConnected || el.contains(cible)) continue;
+        const style = getComputedStyle(el);
+        if (style.position !== 'sticky' && style.position !== 'fixed') continue;
+        const r = el.getBoundingClientRect();
+        if (!r.height || r.bottom <= 0) continue;
+        // Une barre collante encore a sa place dans la page n'est pas collee.
+        if (r.top > (parseFloat(style.top) || 0) + 1) continue;
+        if (r.right <= boite.left || r.left >= boite.right) continue;
+        bas = Math.max(bas, r.bottom);
+      }
+      const cache = bas + MARGE_FOCUS_PX - boite.top;
+      if (bas > 0 && cache > 0) window.scrollBy({ top: -cache, left: 0, behavior: 'auto' });
     }
   };
 
@@ -2946,6 +3023,7 @@
       this.drawerQuery = window.matchMedia('(max-width: 989px)');
       this.syncFiltersHidden();
       this.drawerQuery.addEventListener('change', () => this.syncFiltersHidden(), { signal: this.escapeController.signal });
+      this.suivreBarre(section);
 
       section.addEventListener('click', (e) => {
         if (e.target.closest('[data-filter-toggle]')) return this.openFilters();
@@ -3000,6 +3078,27 @@
         },
         { signal: this.escapeController.signal }
       );
+    },
+
+    /**
+     * Barre de tri et de filtres collee sous l'en-tete (sous 990 px) : sa
+     * hauteur part dans --collection-toolbar-height (marge de defilement de la
+     * page, sections/main-collection-product-grid.liquid) et le focus qui
+     * tombe dessous est degage (FocusCollant).
+     */
+    suivreBarre(section) {
+      const barre = section.querySelector('.collection-grid__header');
+      if (!barre) return;
+      const poser = () => {
+        document.documentElement.style.setProperty('--collection-toolbar-height', `${barre.offsetHeight}px`);
+      };
+      poser();
+      this.barreObservee?.disconnect();
+      if ('ResizeObserver' in window) {
+        this.barreObservee = new ResizeObserver(poser);
+        this.barreObservee.observe(barre);
+      }
+      FocusCollant.surveiller(barre);
     },
 
     async updateApplyCount() {

@@ -80,11 +80,16 @@
     assign c_primary = scheme_primary
   endif
 
+  comment
+    Encres de texte discretes a 5,2:1 et non 4,6 : meme marge que
+    snippets/css-variables.liquid (le lissage des petits textes fait perdre
+    jusqu'a 11 % au pixel).
+  endcomment
   capture accent_text
-    render 'contrast-color', base: c_accent, bg: bg
+    render 'contrast-color', base: c_accent, bg: bg, target: 5.2
   endcapture
   capture text_light
-    render 'contrast-color', base: text, bg: bg, target: 4.6
+    render 'contrast-color', base: text, bg: bg, target: 5.2
   endcapture
   capture border_strong
     render 'contrast-color', base: text, bg: bg, target: 3.2
@@ -161,7 +166,7 @@
   endcomment
   assign surface_6 = text | color_mix: bg, 6
   capture text_light_surface
-    render 'contrast-color', base: text, bg: surface_6, target: 4.6
+    render 'contrast-color', base: text, bg: surface_6, target: 5.2
   endcapture
 
   assign white_on_accent = c_accent | color_contrast: '#ffffff'

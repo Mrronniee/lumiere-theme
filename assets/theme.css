@@ -1446,6 +1446,10 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
 .cart-items__product-remove,
 .mini-cart__item-remove,
 .lookbook__item-link,
+.collection-filters__title {
+  min-height: 24px;
+}
+
 /* Filtres actifs repris au-dessus de la liste (snippets/facet-filters.liquid) :
    seulement quand le panneau est un tiroir (sous 990 px). La bande defile de
    cote ; le fondu de droite signale qu'il y a d'autres filtres. */
@@ -1478,10 +1482,6 @@ body:has(> main > .shopify-section:first-child [data-header-overlay]) .header--t
     min-height: 44px;
     white-space: nowrap;
   }
-}
-
-.collection-filters__title {
-  min-height: 24px;
 }
 
 /* Les champs, cases et liens mesures sous 24 px en 1.5.2 : tri d'une

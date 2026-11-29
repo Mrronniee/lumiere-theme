@@ -57,10 +57,17 @@
     assign bg_is_dark = true
   endif
 
+  comment
+    5,2 et non 4,6 : un texte de 12 a 15 px a 4,6:1 en CSS se mesure de 4,1 a
+    4,4:1 au pixel (lissage des glyphes fins, fond reel d'une section ;
+    mesure 1.10.1-67a469b : sur-titres « New arrivals » 4,19, comptages de la
+    liste des collections 4,14, extraits du journal 4,33). La marge garde le
+    texte au-dessus de 4,5:1 tel qu'il s'affiche.
+  endcomment
   assign c_accent_text = c_accent
   for i in (1..24)
     assign ratio = c_accent_text | color_contrast: c_bg
-    if ratio >= 4.6
+    if ratio >= 5.2
       break
     endif
     if bg_is_dark
@@ -157,7 +164,7 @@
   assign c_text_light = c_text | color_mix: c_bg, light_weight
   for i in (1..15)
     assign ratio = c_text_light | color_contrast: c_bg
-    if ratio >= 4.6
+    if ratio >= 5.2
       break
     endif
     assign light_weight = light_weight | plus: 3
@@ -230,7 +237,7 @@
 
   assign surface_6 = c_text | color_mix: c_bg, 6
   capture c_text_light_surface
-    render 'contrast-color', base: c_text, bg: surface_6, target: 4.6
+    render 'contrast-color', base: c_text, bg: surface_6, target: 5.2
   endcapture
   assign c_text_light_surface = c_text_light_surface | strip
 

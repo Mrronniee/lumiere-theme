@@ -102,8 +102,16 @@
           {%- for item in search.results -%}
             {%- if item.object_type == 'product' -%}
               {%- liquid
+                comment
+                  Deux cartes en chargement immediat, pas quatre : en mobile
+                  (deux colonnes) les cartes 3 et 4 sont sous le premier ecran
+                  et partaient quand meme au chargement (mesure 1.10.1-67a469b,
+                  recherche a 412 px : 2 images, 25,3 Kio, regle offscreen-images
+                  de Lighthouse). En bureau, une image lazy deja dans la fenetre
+                  part tout de suite : la premiere garde sa priorite haute.
+                endcomment
                 assign card_lazy = true
-                if forloop.index <= 4
+                if forloop.index <= 2
                   assign card_lazy = false
                 endif
                 assign card_priority = forloop.first
