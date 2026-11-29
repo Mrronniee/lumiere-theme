@@ -351,23 +351,6 @@
       transform: translateX(0);
       visibility: visible;
     }
-    /* Barre de tri et de filtres collee sous l'en-tete : le bouton Filtres
-       reste a portee en faisant defiler la liste. */
-    .collection-grid__header {
-      position: sticky;
-      top: var(--header-height, 71px);
-      z-index: 4;
-      padding-block: 0.5rem;
-      background: var(--color-background);
-    }
-    /* La barre collee s'ajoute a l'en-tete au-dessus de la liste : la marge
-       de defilement de la page compte les deux, sinon un Maj+Tab ou un focus
-       qui fait defiler posait la carte SOUS la barre (WCAG 2.4.11, mesure
-       1.10.1-67a469b : 746 arrets masques sur collections/all de 320 a
-       400 %). Hauteur publiee par assets/theme.js (CollectionFilters). */
-    html:has(.collection-grid__header) {
-      scroll-padding-top: calc(var(--header-height, 71px) + var(--collection-toolbar-height, 4rem));
-    }
     .collection-filters__overlay.is-visible {
       display: block;
     }
@@ -384,6 +367,29 @@
        largeur, sans liste a demi visible derriere. */
     @media screen and (max-width: 749px) {
       .collection-filters { width: 100%; }
+    }
+  }
+
+  /* Barre de tri et de filtres collee sous l'en-tete : le bouton Filtres
+     reste a portee en faisant defiler la liste. Seulement quand la fenetre a
+     de la hauteur : a 400 % (360 x 256), en-tete, barre et bandeau de marche
+     ne laissaient presque rien a la liste, et le tri passait sous le bandeau
+     (mesure 1.10.1-81c2fbe, 66 arrets masques). */
+  @media screen and (max-width: 989px) and (min-height: 500px) {
+    .collection-grid__header {
+      position: sticky;
+      top: var(--header-height, 71px);
+      z-index: 4;
+      padding-block: 0.5rem;
+      background: var(--color-background);
+    }
+    /* La barre collee s'ajoute a l'en-tete au-dessus de la liste : la marge
+       de defilement de la page compte les deux, sinon un Maj+Tab ou un focus
+       qui fait defiler posait la carte SOUS la barre (WCAG 2.4.11, mesure
+       1.10.1-67a469b : 746 arrets masques sur collections/all de 320 a
+       400 %). Hauteur publiee par assets/theme.js (CollectionFilters). */
+    html:has(.collection-grid__header) {
+      scroll-padding-top: calc(var(--header-height, 71px) + var(--collection-toolbar-height, 4rem));
     }
   }
 
