@@ -1,10 +1,10 @@
 {
  "slug": "lumiere",
- "version": "1.10.0",
- "commit": "db13f8c",
+ "version": "1.10.1",
+ "commit": "6ed3531",
  "demo": "195172106566",
  "essai": true,
- "date": "2026-11-27T23:32:28",
+ "date": "2026-11-29T03:16:19",
  "pages": [
   "accueil",
   "collections/all",
@@ -16,7 +16,11 @@
   "blogs/journal/the-two-minute-morning",
   "pages/lumiere-contact",
   "pages/lumiere-wishlist",
-  "pages/lumiere-all-sections"
+  "pages/lumiere-all-sections",
+  "pages/kiosk-mesure-introuvable-404",
+  "pages/lumiere-story",
+  "search?q=shirt",
+  "search?q=kiosk-aucun-resultat"
  ],
  "pages_perf": [
   "accueil",
@@ -30,22 +34,62 @@
   "blogs/journal/the-two-minute-morning",
   "pages/lumiere-contact",
   "pages/lumiere-wishlist",
-  "pages/lumiere-all-sections"
+  "pages/lumiere-all-sections",
+  "pages/kiosk-mesure-introuvable-404",
+  "pages/lumiere-story",
+  "search?q=shirt",
+  "search?q=kiosk-aucun-resultat"
  ],
  "ecrans_perf": [
   "mobile",
   "bureau",
   "large"
  ],
+ "gabarits": [
+  "404",
+  "article",
+  "blog",
+  "cart",
+  "collection",
+  "index",
+  "list-collections",
+  "page",
+  "page.contact",
+  "page.toutes-sections",
+  "page.wishlist",
+  "product",
+  "search"
+ ],
+ "gabarits_pages": {
+  "404": "pages/kiosk-mesure-introuvable-404",
+  "article": "blogs/journal/the-two-minute-morning",
+  "blog": "blogs/journal",
+  "cart": "cart",
+  "collection": "collections/all",
+  "index": "accueil",
+  "list-collections": "collections",
+  "page": "pages/lumiere-story",
+  "page.contact": "pages/lumiere-contact",
+  "page.toutes-sections": "pages/lumiere-all-sections",
+  "page.wishlist": "pages/lumiere-wishlist",
+  "product": "products/field-jacket",
+  "search": "search?q=shirt",
+  "search (sans résultat)": "search?q=kiosk-aucun-resultat"
+ },
+ "gabarits_sans_page": [],
  "complet": true,
  "incomplets": [],
  "reference": "lumiere",
  "regressions": [
+  "perf products/field-jacket mobile : images affichées 6 → 5",
+  "perf products/field-jacket bureau : images affichées 10 → 9",
+  "perf products/field-jacket large : images affichées 10 → 9",
+  "perf search?q=*&type=product large : élément LCP <img> → <h1> (lot-huila.png → [main] div.page-shell__header > h1.page-shell__title)",
   "perf pages/lumiere-contact mobile : élément LCP <h1> → <p> ([main] div.contact__header > h1.contact__title → [main] form#ContactForm-template--29089476346182__main > p.form__privacy)"
  ],
  "absolus": [],
  "variantes": {
-  "mesurees": 173,
+  "mesurees": 203,
   "non_reproductibles": 2,
   "refusees": 0
  }

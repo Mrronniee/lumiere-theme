@@ -1,5 +1,88 @@
 # Changelog
 
+## 1.11.0 — 2026-11-29
+
+### Added
+- **Show password button** next to every password field: sign in, create
+  account, reset password, activate account and the password page.
+- **Load more products** under the collection grid. The page address follows
+  the products loaded; without JavaScript the numbered pagination stays.
+- **Color swatches on product cards**: every color of the product, on several
+  lines if needed, unavailable colors struck through. Color filter values that
+  have a swatch in Shopify show it next to their name.
+- **View in your space** button for 3D models, on devices that support
+  augmented reality.
+- **Quick view thumbnails**: up to four images of the product.
+- **Matching collections** on the search results page (from 10 results).
+- **Mobile filters**: the filter drawer covers the screen, the sort and filter
+  bar stays under the header while scrolling, the apply button shows the number
+  of results, and active filters are listed above the products.
+- **Cart quantities**: the cart drawer shows the unit price when a line holds
+  more than one item, and the product page says how many of the variant are
+  already in the cart.
+- **Shopify standard events and cart actions.** The theme sends Shopify's
+  storefront events (page, product and collection views, variant selection,
+  filters, search, cart view, cart lines and cart note updates), and Shopify's
+  update cart and open cart actions use the theme's cart drawer.
+- **Sharing and search tags**: the other published language
+  (`og:locale:alternate`), `product:price` tags, a `WebSite` structured data
+  block on the home page, and sharing tags on the password page.
+
+### Changed
+- Header, close and quantity buttons are at least 44px to tap (48px in the
+  header).
+- The browser Back button closes the quick view, the cart drawer and the filter
+  drawer instead of leaving the page.
+- Errors stay on screen until closed. Cart and product form errors appear next
+  to the field concerned, form error summaries link to each field, the page
+  title starts with "Error:" after a refused form, and the browser's field
+  messages follow the page language.
+- On the product page, the new price is announced to screen readers when a
+  variant is selected, and the gallery shows that variant's image.
+- Variant swatches use the swatch set on the product option in Shopify first,
+  then the color mapping; a value with neither shows its name.
+- Menu: dropdowns open after a short hover and stay open a moment when the
+  pointer leaves; the current page is marked for screen readers; the mobile
+  menu is built the first time it opens; without JavaScript, small screens
+  show the menu under the logo.
+- Predictive search: the active suggestion has a filled background, its text
+  goes into the field as you move with the arrow keys, and more suggestions fit
+  on small screens.
+- Countdown: a countdown without a target date is hidden in the store (the
+  theme editor shows a reminder).
+- A collection with no products says so, instead of the message for filters
+  without results.
+- Printing a page leaves out the header, menus, drawers, footer and videos.
+- Browsers no longer darken the theme on their own (automatic dark mode).
+- Default texts use plain wording, without idioms or claims of origin.
+- Secondary text (counts, excerpts, dates) and small accent-colored text such
+  as eyebrows are slightly darker, so they stay readable on every background.
+
+### Fixed
+- French texts: a non-breaking space between a number and the word it counts,
+  in the storefront and in the theme editor.
+- The newsletter field follows the "Input text" color setting; quantity fields
+  use the field background and text colors.
+- The sticky header and product gallery keep sticking; the variant dropdown
+  follows the global field style; forced colors mode shows the selected
+  variant; form fields are at least 16px on phones, so iOS no longer zooms in.
+- Gift card page: the Apple Wallet link is `nofollow`, and "Continue shopping"
+  keeps the store language.
+- Cart page: the order note appears once; bundle lines are indented under
+  their parent with a smaller image.
+- No image without a source: the zoom image is created when first opened, the
+  footer logo has a source set, and the mobile crops of the video banner and
+  map carry their size.
+- Third-party video players are removed when marketing cookies are refused
+  later; reloading a section in the theme editor no longer piles up keyboard
+  listeners.
+- Countdown: the digits slide in without fading, so they stay readable while
+  they change.
+- Search results: on phones, only the first two product images load right
+  away; the others load as you scroll.
+- The 1.10.0 notes below now say what to do when updating from 1.9.x or
+  earlier.
+
 ## 1.10.1 — 2026-11-27
 
 ### Fixed
@@ -89,6 +172,18 @@
   see. The "Sort" button of collections stays on screen at 320px. The note on
   required fields uses the text color.
 - License: termination clause added in English and French.
+
+Action required if you are updating over 1.9.x or earlier (note added in
+1.11.0: these settings were removed in 1.10.0):
+- **Custom CSS** (Theme settings): move your CSS to Shopify's own Custom CSS
+  field in the theme editor.
+- **Hide unavailable variants** (Theme settings → Variant pickers): unavailable
+  values now always stay visible, struck through.
+- **Show vendor** on the product page: the vendor is now a block of the product
+  information; remove the Vendor block to hide it.
+- **Verified** on the review blocks of the Customer reviews section: removed,
+  as these reviews are typed in the editor and cannot be checked as verified
+  purchases.
 
 ## 1.9.11 — 2026-11-15
 
