@@ -2700,7 +2700,10 @@
       "etat": "corrige",
       "ou": "layout/theme.liquid:13",
       "commit": "53450a0",
-      "raison": "meta color-scheme « only light » (theme.liquid:13, password.liquid:6, gift_card.liquid:7) et :root { color-scheme: only light } (css-variables.liquid) : le navigateur n'assombrit plus le thème de lui-même. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "meta color-scheme « only light » (theme.liquid:13, password.liquid:6, gift_card.liquid:7) et :root { color-scheme: only light } (css-variables.liquid) : le navigateur n'assombrit plus le thème de lui-même. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE :root { color-scheme } est posé par snippets/css-variables.liquid:268 : avant « light » (le mode sombre automatique du navigateur pouvait assombrir le thème), après « only light ».",
+      "mesure_sur": [
+        "snippets/css-variables.liquid:268"
+      ]
     },
     {
       "id": "connu-a90f0274",
@@ -2716,7 +2719,13 @@
       "etat": "corrige",
       "ou": "snippets/product-card.liquid:225",
       "commit": "53450a0",
-      "raison": "aperçu rapide (quick_view_title), ajout rapide (quick_add_title) et favori (add_to/remove_from_wishlist_title) nomment le produit ; Modifier et Supprimer d'une adresse portent l'adresse en texte masqué ; les +/− du panier et du tiroir nommaient déjà le produit. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "aperçu rapide (quick_view_title), ajout rapide (quick_add_title) et favori (add_to/remove_from_wishlist_title) nomment le produit ; Modifier et Supprimer d'une adresse portent l'adresse en texte masqué ; les +/− du panier et du tiroir nommaient déjà le produit. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Même correction dans snippets/wishlist-button.liquid:20 et :23, mesurée sur collections/all à 1440 en EN : avant « Add to wishlist » sur toutes les cartes, après « Add Amino Acid Cleansing Gel to wishlist » ; et dans sections/main-customers-addresses.liquid:32 et :50 : Modifier et Supprimer suivis de l'adresse en texte masqué (page de compte non mesurable sur la démo, relu).",
+      "mesure_sur": [
+        "sections/main-customers-addresses.liquid:32",
+        "sections/main-customers-addresses.liquid:50",
+        "snippets/wishlist-button.liquid:20",
+        "snippets/wishlist-button.liquid:23"
+      ]
     },
     {
       "id": "connu-48f0dd8a",
@@ -2836,7 +2845,10 @@
       "etat": "corrige",
       "ou": "layout/theme.liquid:190",
       "commit": "53450a0",
-      "raison": "le script en ligne pose animations-on et, après 4 s sans la marque animations-ready que pose assets/theme.js (Animations.init), ajoute animations-off qui lève l'état caché (theme.css et featured-collection.liquid). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "le script en ligne pose animations-on et, après 4 s sans la marque animations-ready que pose assets/theme.js (Animations.init), ajoute animations-off qui lève l'état caché (theme.css et featured-collection.liquid). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Même repli dans sections/featured-collection.liquid:65 : avant, « .js.animations-on .featured-collection__product[data-animate] » gardait les produits 5 et suivants à l'opacité 0 si theme.js ne démarrait pas ; après, la règle exige :not(.animations-off), classe posée par le délai de 4 s du layout ; mesure entière 6ed3531 : 0 défaut sur l'accueil en EN et FR, 5 formats.",
+      "mesure_sur": [
+        "sections/featured-collection.liquid:65"
+      ]
     },
     {
       "id": "connu-ddcac168",
@@ -2876,7 +2888,17 @@
       "etat": "corrige",
       "ou": "snippets/form-errors.liquid:30",
       "commit": "53450a0",
-      "raison": "form-errors : role=alert passe sur le titre (enfant), chaque erreur est un lien href=#id vers son champ (paramètre champs passé par les 8 formulaires), le conteneur garde tabindex=-1 et reçoit le focus. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "form-errors : role=alert passe sur le titre (enfant), chaque erreur est un lien href=#id vers son champ (paramètre champs passé par les 8 formulaires), le conteneur garde tabindex=-1 et reçoit le focus. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Le paramètre champs est passé par chaque formulaire : sections/main-article.liquid:120, sections/main-contact.liquid:220, sections/main-customers-login.liquid:18 et :44, sections/main-customers-register.liquid:14, sections/main-customers-reset_password.liquid:10, sections/main-customers-activate_account.liquid:10, snippets/address-fields.liquid:26. Avant : la liste des erreurs sans lien ; après : chaque erreur est un lien vers l'id de son champ (relu : les 22 ids nommés existent dans le <input> du même fichier).",
+      "mesure_sur": [
+        "sections/main-article.liquid:120",
+        "sections/main-contact.liquid:220",
+        "sections/main-customers-activate_account.liquid:10",
+        "sections/main-customers-login.liquid:18",
+        "sections/main-customers-login.liquid:44",
+        "sections/main-customers-register.liquid:14",
+        "sections/main-customers-reset_password.liquid:10",
+        "snippets/address-fields.liquid:26"
+      ]
     },
     {
       "id": "connu-b724083c",
@@ -2932,7 +2954,10 @@
       "etat": "corrige",
       "ou": "snippets/product-variant-picker.liquid:100",
       "commit": "53450a0",
-      "raison": "pastille : value.swatch.image, puis value.swatch.color (lus depuis 1.10.0), puis la ligne du réglage Color mapping ; une valeur sans rien de tout cela affiche son nom en texte (plus de nom comme couleur CSS ni de nom masqué). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "pastille : value.swatch.image, puis value.swatch.color (lus depuis 1.10.0), puis la ligne du réglage Color mapping ; une valeur sans rien de tout cela affiche son nom en texte (plus de nom comme couleur CSS ni de nom masqué). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Même correction dans locales/en.default.schema.json:470 : le texte d'aide du réglage Color mapping disait « Names not listed fall back to neutral gray », faux depuis la correction ; il dit maintenant « A value with no swatch set in Shopify and no line here shows its name » (relu dans le fichier livré).",
+      "mesure_sur": [
+        "locales/en.default.schema.json:470"
+      ]
     },
     {
       "id": "connu-eecb75aa",
@@ -3068,7 +3093,10 @@
       "etat": "corrige",
       "ou": "sections/quick-view-product.liquid:53",
       "commit": "53450a0",
-      "raison": "l'aperçu rapide montre jusqu'à 4 images du produit en vignettes (48 × 60, aria-pressed), la grande image change au clic ; Retour ferme l'aperçu (HistoryOverlay). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "l'aperçu rapide montre jusqu'à 4 images du produit en vignettes (48 × 60, aria-pressed), la grande image change au clic ; Retour ferme l'aperçu (HistoryOverlay). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Les vignettes sont mises en page par sections/quick-view.liquid:99 ; mesure sur la démo, recherche « field jacket », aperçu rapide à 1440 et 390 en EN : avant une seule image (relevé), après 2 vignettes de 48 × 60 nommées « Show image 1 of 2 » et « Show image 2 of 2 », aria-pressed passé à la vignette cliquée.",
+      "mesure_sur": [
+        "sections/quick-view.liquid:99"
+      ]
     },
     {
       "id": "connu-8b28eb9c",
@@ -3132,7 +3160,11 @@
       "etat": "corrige",
       "ou": "snippets/product-card.liquid:69",
       "commit": "53450a0",
-      "raison": "les cartes des grilles de collection, de recherche et des recommandations portent un élément de vue (createViewEventElement du module Shopify) déclenché en 'intersect', contexte collection / search / recommendation, selectedVariant null. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "les cartes des grilles de collection, de recherche et des recommandations portent un élément de vue (createViewEventElement du module Shopify) déclenché en 'intersect', contexte collection / search / recommendation, selectedVariant null. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Les cartes des produits associés passent view_context 'recommendation' dans sections/related-products.liquid:89 et :119 ; mesure sur products/field-jacket à 1440 en EN : avant aucun élément de vue, après 4 cartes dont la charge d'événement porte le contexte « recommendation ».",
+      "mesure_sur": [
+        "sections/related-products.liquid:119",
+        "sections/related-products.liquid:89"
+      ]
     },
     {
       "id": "connu-2b30905b",
@@ -3228,7 +3260,16 @@
       "etat": "corrige",
       "ou": "snippets/password-toggle.liquid:15",
       "commit": "53450a0",
-      "raison": "un bouton « Afficher le mot de passe » / « Show password » (type=button, aria-pressed, aria-controls) suit chacun des 7 champs de mot de passe (connexion, inscription, réinitialisation ×2, activation ×2, page mot de passe) et bascule le champ en texte clair. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "un bouton « Afficher le mot de passe » / « Show password » (type=button, aria-pressed, aria-controls) suit chacun des 7 champs de mot de passe (connexion, inscription, réinitialisation ×2, activation ×2, page mot de passe) et bascule le champ en texte clair. Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Le bouton est rendu sous chacun des 7 champs : sections/main-customers-login.liquid:77, sections/main-customers-register.liquid:75, sections/main-customers-reset_password.liquid:29 et :44, sections/main-customers-activate_account.liquid:29 et :44, sections/main-password.liquid:68 (avant : aucun bouton ; après : 7 appels de snippets/password-toggle.liquid, aria-controls égal à l'id du champ, relu). Pages de compte non mesurables sur la démo : /account/login quitte la vitrine (comptes clients de Shopify).",
+      "mesure_sur": [
+        "sections/main-customers-activate_account.liquid:29",
+        "sections/main-customers-activate_account.liquid:44",
+        "sections/main-customers-login.liquid:77",
+        "sections/main-customers-register.liquid:75",
+        "sections/main-customers-reset_password.liquid:29",
+        "sections/main-customers-reset_password.liquid:44",
+        "sections/main-password.liquid:68"
+      ]
     },
     {
       "id": "connu-b8ed3684",
@@ -3361,7 +3402,11 @@
       "etat": "corrige",
       "ou": "sections/trust-badges.liquid:348",
       "commit": "53450a0",
-      "raison": "« Our team is on hand… » devient « Our team answers Monday to Friday. » (trust-badges et gabarit de démo, FR « Notre équipe répond du lundi au vendredi. ») ; « A first taste of the house » devient « Our everyday range » (comparison ×2 et gabarit). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "« Our team is on hand… » devient « Our team answers Monday to Friday. » (trust-badges et gabarit de démo, FR « Notre équipe répond du lundi au vendredi. ») ; « A first taste of the house » devient « Our everyday range » (comparison ×2 et gabarit). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Même métaphore retirée de sections/comparison.liquid:646 et :756 (défaut du réglage et préréglage) : avant « A first taste of the house », après « Our everyday range » (relu dans le schéma livré).",
+      "mesure_sur": [
+        "sections/comparison.liquid:646",
+        "sections/comparison.liquid:756"
+      ]
     },
     {
       "id": "connu-904c5b88",
@@ -3369,7 +3414,10 @@
       "etat": "corrige",
       "ou": "sections/slideshow.liquid:1386",
       "commit": "53450a0",
-      "raison": "plus aucune origine affirmée : « Made in Europe » devient « Made to last » (préréglage slideshow et gabarit), le texte « made in partner ateliers » devient « finished with care », et l'onglet Composition dit « 70% merino wool, 30% cashmere. Hand wash cold and dry flat. » (tabs et gabarit). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE"
+      "raison": "plus aucune origine affirmée : « Made in Europe » devient « Made to last » (préréglage slideshow et gabarit), le texte « made in partner ateliers » devient « finished with care », et l'onglet Composition dit « 70% merino wool, 30% cashmere. Hand wash cold and dry flat. » (tabs et gabarit). Mesure : mesure entière non-regression.py 1.10.1-6ed3531-essai-195172106566 sur la démo 195172106566 (47 étapes : a11y C15 sur 15 pages en EN et FR à 1440, 390, 320, 200 % et 400 % avec palettes et états, 12 parcours, interactions, perf mobile, bureau et large ; verdict complet) : 0 défaut absolu (773 sur la mesure précédente 67a469b), restent 3 groupes de régression perf qui ne sont pas des défauts (mesure-014a19d2, mesure-96f68411, mesure-111e574f) ; contrôle du code complet verifier-theme.py au commit 6ed3531 et à la version 4d0384f : code 0, 264 [OK], 0 ÉCHEC, 0 ALERTE Même affirmation d'origine retirée de sections/tabs.liquid:609 (onglet Composition du préréglage) : avant « Woven in Italy, made up in Portugal by a partner atelier of ten years », après « Hand wash cold and dry flat » (relu dans le schéma livré).",
+      "mesure_sur": [
+        "sections/tabs.liquid:609"
+      ]
     },
     {
       "id": "connu-20a914ed",
@@ -3484,6 +3532,20 @@
       "etat": "pas_un_defaut",
       "ou": "snippets/privacy-notice.liquid:21",
       "raison": "Même groupe que mesure-111e574f@1.10.0-e43bed7-202611272019, jugé pas un défaut en 1.10.1 : la LCP de contact sur mobile est le paragraphe de la mention de confidentialité au point de collecte (RGPD art. 13, contrôle T1197, rendue par sections/main-contact.liquid), texte, 308 ms non bridé sur 6ed3531 (référence 1.9.5 : h1.contact__title, 412 ms)."
+    },
+    {
+      "id": "correction-1.11.0-encres-discretes",
+      "version": "1.11.0",
+      "etat": "corrige",
+      "ou": "snippets/css-variables.liquid:70",
+      "commit": "81c2fbe",
+      "mesure_sur": [
+        "snippets/css-variables.liquid:167",
+        "snippets/section-tokens.liquid:89",
+        "snippets/section-tokens.liquid:92",
+        "snippets/section-tokens.liquid:169"
+      ],
+      "raison": "Petits textes discrets (gris secondaire, accent en texte) visés à 4,6:1 en CSS mais mesurés sous 4,5:1 au pixel ; cible relevée à 5,2:1 dans snippets/css-variables.liquid:70 et :167 et snippets/section-tokens.liquid:89, :92 et :169. Avant (mesure entière 1.10.1-67a469b, a11y.cjs, EN) : blogs/journal à 320 p.blog-card__excerpt 4,33:1, collections à 1440 span.collections-list__count 4,14:1, accueil à 320 p.featured-collection__pretitle 4,19:1. Après (a11y.cjs sur la démo, mêmes pages, mêmes largeurs, EN) : 5,25:1, 5,02:1 et 4,75:1, 0 texte sous le seuil ; mesure entière 6ed3531 : 0 texte sous le seuil sur 15 pages en EN et FR."
     }
   ]
 }
