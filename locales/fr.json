@@ -17,8 +17,8 @@
       "suggestions_label": "Suggestions de recherche",
       "suggestions_hint": "Des suggestions s’affichent pendant la saisie. Utilisez les flèches haut et bas pour les parcourir et Entrée pour en ouvrir une.",
       "suggestions_count": {
-        "one": "{{ count }} suggestion pour « {{ terms }} »",
-        "other": "{{ count }} suggestions pour « {{ terms }} »"
+        "one": "{{ count }} suggestion pour « {{ terms }} »",
+        "other": "{{ count }} suggestions pour « {{ terms }} »"
       },
       "suggestions_empty": "Aucune suggestion pour « {{ terms }} »",
       "products": "Produits",
@@ -338,9 +338,9 @@
       "free_shipping_success": "Expédition gratuite débloquée !",
       "cart_error": "Votre panier n’a pas pu être mis à jour. Réessayez dans un instant.",
       "quantity_limited": {
-        "one": "Seulement {{ count }} exemplaire de cet article est disponible. Votre panier a été mis à jour.",
-        "many": "Seulement {{ count }} exemplaires de cet article sont disponibles. Votre panier a été mis à jour.",
-        "other": "Seulement {{ count }} exemplaires de cet article sont disponibles. Votre panier a été mis à jour."
+        "one": "Seulement {{ count }} exemplaire de cet article est disponible. Votre panier a été mis à jour.",
+        "many": "Seulement {{ count }} exemplaires de cet article sont disponibles. Votre panier a été mis à jour.",
+        "other": "Seulement {{ count }} exemplaires de cet article sont disponibles. Votre panier a été mis à jour."
       },
       "count_announce": {
         "one": "{{ count }} article dans le panier",
@@ -381,8 +381,8 @@
       "view_details": "Voir la fiche complète",
       "sku": "Référence",
       "stock_left": {
-        "one": "{{ count }} restant en stock",
-        "other": "{{ count }} restants en stock"
+        "one": "{{ count }} restant en stock",
+        "other": "{{ count }} restants en stock"
       },
       "from_price_html": "À partir de {{ price }}",
       "include_taxes": "Taxes incluses",
@@ -399,8 +399,8 @@
       "pickup_available_at": "Retrait possible à {{ location }}",
       "pickup_unavailable_at": "Retrait indisponible à {{ location }}",
       "pickup_other_stores": {
-        "one": "Voir la disponibilité dans {{ count }} magasin",
-        "other": "Voir la disponibilité dans {{ count }} magasins"
+        "one": "Voir la disponibilité dans {{ count }} magasin",
+        "other": "Voir la disponibilité dans {{ count }} magasins"
       },
       "pickup_available": "Disponible",
       "pickup_unavailable": "Indisponible pour le moment",
@@ -463,8 +463,8 @@
     "link_copied": "Lien copié !",
     "load_error": "Certains favoris n’ont pas pu être chargés. Vérifiez votre connexion, puis rechargez la page.",
     "removed_unavailable": {
-      "one": "{{ count }} favori n’est plus disponible et a été retiré de votre liste.",
-      "other": "{{ count }} favoris ne sont plus disponibles et ont été retirés de votre liste."
+      "one": "{{ count }} favori n’est plus disponible et a été retiré de votre liste.",
+      "other": "{{ count }} favoris ne sont plus disponibles et ont été retirés de votre liste."
     },
     "link_copy_error": "Le lien n’a pas pu être copié. Réessayez ou copiez-le depuis la barre d’adresse.",
     "keep": "Garder les favoris"
